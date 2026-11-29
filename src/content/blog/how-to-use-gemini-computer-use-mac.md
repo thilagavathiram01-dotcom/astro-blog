@@ -1,108 +1,81 @@
 ---
-title: "How to Use Gemini Computer Use on Your Mac"
-description: "Complete guide to Gemini computer use on Mac. Requirements, setup steps, starting tasks, safety controls, and practical examples for automation."
-pubDate: 2026-11-23T14:00:00
-heroImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "tutorials", "how-to", "ai-tools", "productivity"]
+title: "How to Use Gemini Computer Use on Mac: Full Guide"
+description: "Step-by-step guide to Gemini computer use on Mac. Set up permissions, start tasks with @Computer use, and keep control of your apps."
+pubDate: 2026-11-29T09:00:00
+heroImage: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "gemini", "tutorials", "how-to"]
 noindex: false
 ---
 
-Google has added computer use to the Gemini app for Mac. You describe a multi-step task, and Gemini clicks, types, navigates menus, and fills forms across your desktop apps, local files, and the web. It runs in an isolated background window with a live preview in your chat, so your main screen and cursor stay free.
+Google added computer use to the Gemini app for Mac on 19 November 2026. You describe a multi-step task in plain language. Gemini clicks, types, navigates menus and fills forms across local files, desktop apps and websites. It runs in an isolated background window with a live preview in your chat. Your main screen and cursor stay free.<grok type="render_inline_citation" citation_id="1050" />
 
-This feature started rolling out on 19 November 2026 in English for personal Google accounts in the United States. It requires a Google AI Plus, Pro, or Ultra subscription and an Apple Silicon Mac running macOS Sequoia 15.0 or later. Work and school accounts are not eligible yet.
+This guide shows eligibility, setup, how to start a task, practical examples and the limits that matter.
 
-If you already use free Gemini Tasks on mobile or the web, computer use extends similar agent capabilities to desktop apps on Mac. See our earlier guide on [how to use free Gemini Tasks](/blog/free-gemini-tasks-personal-assistance-guide/) for the mobile and web version.
+![MacBook on a wooden desk with mouse and plant](https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80)
 
-## What you need before you start
+## Who can use computer use right now
 
-Computer use has specific requirements. Check these first:
+You need an Apple Silicon Mac running macOS Sequoia 15.0 or later. Intel Macs are not supported. You must be 18 or older and signed in with a personal Google Account. Work and school accounts are excluded.<grok type="render_inline_citation" citation_id="1091" />
 
-- An Apple Silicon Mac (M1, M2, M3, or later) running macOS Sequoia 15.0 or newer. Intel Macs are not supported.
-- At least 8 GB of RAM and 200 MB of free disk space for the Gemini Mac app.
-- A personal Google Account for someone aged 18 or older.
-- A Google AI Plus, Pro, or Ultra subscription. The free Gemini tier does not include computer use.
-- Gemini used in English while located in the United States.
+A Google AI Plus, Pro or Ultra subscription is required. The free Gemini tier does not include it. The feature rolls out in English. Google’s help page lists availability for personal accounts in the United States, India, Japan and Korea when used in English.<grok type="render_inline_citation" citation_id="1091" />
 
-Download the Gemini app for Mac from gemini.google/mac if you do not already have it. Sign in with your personal account.
+Google recommends selecting Gemini 4 Hydrogen or a newer model for better results on these tasks.<grok type="render_inline_citation" citation_id="1091" />
 
-![MacBook open on a desk with code on screen](https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80)
+## Set up computer use on your Mac
 
-## How to enable computer use
+Download the Gemini app for Mac from gemini.google/mac if you do not already have it. Open the app and sign in with your eligible account.
 
-Open the Gemini app on your Mac and follow these steps:
-
-1. Go to Settings (or press Command + comma).
-2. Select Computer use in the side menu.
+1. Click Gemini in the menu bar, then Settings (or press ⌘ + ,).
+2. Select Computer use in the sidebar.
 3. Turn on Allow Gemini to work with your Mac.
-4. Grant the required macOS permissions: Accessibility and Screen & System Audio Recording. You can find these in System Settings > Privacy & Security.
+4. If prompted, enable the macOS Accessibility and Screen & System Audio Recording permissions. These let Gemini see and interact with apps in its background window.<grok type="render_inline_citation" citation_id="1091" />
 
-The first time Gemini needs access to a specific app, it will ask you to deny, allow once, or always allow that app. Allowed apps appear in your settings list. You can change this later.
+You can later review or revoke app-level permissions inside the same Computer use settings. The first time Gemini needs a specific app, it asks whether to deny access, allow once, or always allow.<grok type="render_inline_citation" citation_id="1052" />
 
-Google recommends using Gemini 4 Hydrogen or a newer model for better results on longer tasks.
+## Start a computer use task
 
-## How to start a computer use task
+1. Open the Gemini app.
+2. Click Task below the chat box.
+3. Type @Computer use followed by a clear description of the job. Include the apps or folders involved and the desired outcome.
+4. Watch the live preview in the chat while Gemini works in its isolated window. Your own cursor and screen remain available.
+5. Approve any sensitive actions when prompted. Pause or stop the task at any time with the controls in the chat.<grok type="render_inline_citation" citation_id="1091" />
 
-Switch to Task mode if needed, then type your request and include @Computer use. Be specific about the goal, the apps involved, and the desired output.
+Gemini pauses for logins and payments. It asks for confirmation before many irreversible or high-impact steps.<grok type="render_inline_citation" citation_id="1050" />
 
-Example prompts:
+## Practical examples that match Google’s demos
 
-- Could you take my kid’s butterfly sketch, model it and rig it for me in Blender? @Computer use
-- Extract the shipping details from the PDFs in my Downloads folder and fill out the quote form on the carrier’s website. @Computer use
-- Pull last week’s metrics from the dashboard and create a summary slide deck in Google Slides. @Computer use
+Google highlighted several starting points:
 
-Gemini plans the steps, then works in the background window. You see a live preview in the chat. You can pause or stop the task at any time. It pauses for logins, payments, and other sensitive actions so you can approve them.
+- Batch colour-grade photos or set up 3D scenes in design software.
+- Extract weights, dimensions and addresses from local PDFs and fill multi-box shipping quote forms.
+- Pull metrics and screenshots from live dashboards and build a Google Slides presentation.
+- Analyse clothing photos in a local folder, research pricing and stage resale listings.<grok type="render_inline_citation" citation_id="1050" />
 
-While it runs, you can continue using your Mac normally. The background window keeps the work separate.
+In the official demo, a user asks Gemini to take a child’s butterfly sketch, model it and rig it in Blender. The agent works through the steps in the background while the user continues other work. The same pattern applies to any multi-step workflow that involves clicking through menus, typing into fields or moving data between local apps and the web.<grok type="render_inline_citation" citation_id="1081" />
 
-![Person working at a dual-monitor setup with laptop](https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80)
+![Laptop and smartphone on a wooden desk](https://images.unsplash.com/photo-1781871522095-3bb9439f3bbe?auto=format&fit=crop&w=800&q=80)
 
-## Practical examples
+## Tips for reliable results
 
-Here are scenarios Google highlighted and others that fit the design:
+Write specific prompts. Name the apps, the source files or folders, and the exact output you want. Vague requests produce incomplete runs.
 
-**Creative workflows.** Batch color-grade a folder of photos in your editing app, or build and texture a 3D model from a sketch in Blender. The demo video shows Gemini turning a child’s drawing into a rigged butterfly model.
+Start with small, reversible tasks while you learn the permission model. Always-allow lists save time later, but they also expand the surface Gemini can reach. Review them periodically in settings.
 
-**Data entry.** Read measurements, addresses, or item details from local PDFs or spreadsheets and complete multi-field web forms.
+Keep Gemini History turned on if your account requires it for agent features. Prefer Gemini 4 Hydrogen or newer when the model selector is available.
 
-**Reporting.** Collect screenshots and numbers from several dashboards, then assemble a presentation in Google Slides or another tool.
+Because the agent can see on-screen content, including MFA codes, avoid leaving sensitive codes visible while a task runs. Google notes that untrusted content in one allowed app could influence actions in another.<grok type="render_inline_citation" citation_id="1056" />
 
-**Listing items.** Review product photos, research prices, and prepare listings on resale sites.
+## Limitations you should know
 
-Start with small, low-stakes tasks while you learn how it behaves. Watch the live preview the first few times.
+Computer use is not free. It requires a paid Google AI plan. Availability is limited to English on personal accounts in the listed countries. It does not support work or school accounts at launch.
 
-## Safety and control features
+It runs only on Apple Silicon Macs with macOS Sequoia 15.0 or later. Windows, Intel Macs and other platforms are not included yet.
 
-Google built in several controls:
+The feature is distinct from Gemini Tasks (formerly Spark). Tasks handles many cloud-based multi-step jobs and is free in several countries. Computer use is the local Mac desktop agent and remains paid-only.<grok type="render_inline_citation" citation_id="1041" />
 
-- You choose which apps Gemini can access.
-- A live preview shows every step.
-- You can pause or stop at any moment.
-- Sensitive actions require your approval.
-- It attempts to back up files before changing them (backups last 24 hours or until the next prompt).
+Rollout is gradual. Eligible users may not see the Computer use settings or the @Computer use mention immediately.
 
-It can see content in signed-in apps and on-screen information, so avoid tasks that involve highly sensitive data until you are comfortable. Review the official help page for the latest privacy details.
-
-## Tips for better results
-
-Write clear, complete prompts. Include the goal, the specific apps or files, and what “done” looks like. Vague requests often lead to clarifying questions.
-
-Break very long jobs into stages if the first attempt struggles. Use the output of one task as the input for the next.
-
-Keep the Gemini app updated. New connectors for desktop apps such as Blender and Autodesk Fusion appear under Customize > Connectors.
-
-If a task fails or behaves unexpectedly, check the permissions for that app and try a simpler version of the request.
-
-## Limitations to know
-
-Availability is currently limited to English in the United States for personal accounts on paid plans. It is not on Windows, Chromebooks, or Intel Macs. Work and school accounts cannot use it yet.
-
-It is designed for repetitive multi-step work rather than fully open-ended exploration. Complex creative or research tasks may still need your input.
-
-Usage limits apply according to your subscription tier. Higher plans allow more frequent or longer tasks.
-
-## Watch it in action
-
-Google released a short demo showing the butterfly sketch workflow in Blender.
+## Watch the official demo
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/dp9x8EMAE9I"
@@ -112,16 +85,19 @@ Google released a short demo showing the butterfly sketch workflow in Blender.
     allowfullscreen loading="lazy"></iframe>
 </div>
 
+## Related reading
+
+For model selection and thinking-level controls that improve agent quality, see our guide on [how to use Gemini 4 Neon](/blog/how-to-use-gemini-4-neon/).
+
 ## Conclusion
 
-Gemini computer use on Mac lets you hand off repetitive desktop chores while you keep working. It requires an Apple Silicon Mac, a paid Google AI plan, and a personal account in the US, but the setup is straightforward once those are in place.
+Gemini computer use turns the Mac app into a local agent that clicks and types for you while you keep working. Enable the feature in settings, grant the two macOS permissions, switch to Task mode, and include @Computer use in your prompt. You choose the apps, watch every step and approve sensitive actions.
 
-Start with a clear, low-risk task, watch the preview, and expand from there. Combined with free Gemini Tasks on other devices, it covers more of your daily automation needs.
+Eligible users with a Google AI Plus, Pro or Ultra plan on an Apple Silicon Mac can try it today in supported English regions. Start with one clear, low-risk workflow so you can judge the quality and the control model for yourself.
 
-Check Google’s blog post and help documentation for the latest eligibility and feature updates, as rollouts continue.
+## Sources
 
-**Sources**
-
-- Google blog: Automate Mac tasks with Gemini computer use (19 November 2026)
-- Gemini Apps Help documentation on computer use and Mac app requirements
-- Official Google Gemini YouTube demo
+- [Let Gemini tackle repetitive chores on your Mac](https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/) — Google Blog, 19 November 2026
+- [Use Gemini to work with apps on your Mac](https://support.google.com/gemini/answer/18956635) — Gemini Apps Help
+- [Turn a Sketch Into a Rigged 3D Model With Computer Use in the Gemini App for Mac](https://www.youtube.com/watch?v=dp9x8EMAE9I) — Google Gemini on YouTube
+- [Gemini for Mac adds computer use to control desktop apps](https://www.androidauthority.com/gemini-mac-computer-use-3737396/) — Android Authority, 19 November 2026
