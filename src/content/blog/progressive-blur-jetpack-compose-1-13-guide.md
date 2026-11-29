@@ -1,33 +1,37 @@
 ---
-title: "How to Add Progressive Blur in Jetpack Compose 1.13"
-description: "Step-by-step guide to progressive blur effects in Jetpack Compose 1.13 using Modifier.blur and BlurRadiusSpec for modern Android UIs."
-pubDate: 2026-11-22T14:00:00
-heroImage: "https://images.unsplash.com/photo-1788788042182-273c0215d967?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["android", "tutorials", "how-to", "developer"]
+title: "Progressive Blur in Jetpack Compose 1.13 Guide"
+description: "Learn how to add progressive blur effects in Jetpack Compose 1.13 using Modifier.blur and BlurRadiusSpec for depth-of-field UI."
+pubDate: 2026-11-29T10:00:00
+heroImage: "https://images.unsplash.com/photo-1758244241026-08b30ca8f293?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["tutorials", "android", "how-to", "developer"]
 noindex: false
 ---
 
-Jetpack Compose 1.13 adds progressive blur so you can fade content from sharp to blurred without custom shaders or third-party libraries. The feature ships in the November 2026 stable release and works with a simple Modifier.blur lambda plus BlurRadiusSpec.<grok type="render_inline_citation" citation_id="90" />
+Jetpack Compose 1.13, released as stable in the November 2026 BOM, brings progressive blur as a built-in graphics feature. You can now create depth-of-field effects that fade content from sharp to blurred without custom shaders or third-party libraries.
 
-You need the Compose BOM 2026.11.01, Kotlin 2.2 or newer, and compileSdk 37.1. Progressive blur requires Android 13 (API 33) or higher; on older devices the modifier leaves content unblurred.<grok type="render_inline_citation" citation_id="103" />
+This guide shows how to update your project and apply progressive blur with practical examples for images, lists, and interactive elements.
 
-This guide shows how to apply linear, vertical, and radial progressive blurs, plus tips for common patterns like header fades and scrolling lists.
+## Update Your Project for Compose 1.13
 
-![Abstract motion blur with blue and orange streaks](https://images.unsplash.com/photo-1788788042182-273c0215d967?auto=format&fit=crop&w=800&q=80)
+The November 2026 release uses Compose BOM version 2026.11.01. It requires Kotlin 2.2 or newer and compileSdk 37.1.
 
-## Update your project
-
-Add or update the BOM in your module-level build.gradle.kts:
+Add the BOM to your app-level build.gradle.kts:
 
 ```kotlin
 implementation(platform("androidx.compose:compose-bom:2026.11.01"))
 ```
 
-Sync the project. Confirm you are on Material 3 if you plan to combine the blur with dialogs or other components that received related updates in the same release.<grok type="render_inline_citation" citation_id="90" />
+Then declare the modules you need without versions. Progressive blur lives in the UI graphics APIs, so the standard Compose dependencies cover it.
 
-## Apply a vertical progressive blur
+After syncing, rebuild. Existing blur calls that used a fixed radius continue to work. The new progressive overloads appear alongside them.
 
-The simplest case keeps the top of an image sharp and increases blur toward the bottom. Use BlurRadiusSpec.verticalGradient:
+![Abstract motion blur landscape representing progressive visual effects](https://images.unsplash.com/photo-1758244241026-08b30ca8f293?auto=format&fit=crop&w=800&q=80)
+
+## Apply Progressive Blur with Modifier.blur
+
+Progressive blur uses a lambda form of Modifier.blur. Inside the lambda you set a BlurRadiusSpec that describes how the blur radius changes across the composable.
+
+A simple vertical gradient keeps the top sharp and blurs toward the bottom:
 
 ```kotlin
 Image(
@@ -46,66 +50,15 @@ Image(
 )
 ```
 
-The startRadius applies at the top edge and endRadius at the bottom. You can reverse the values for a bottom-to-top fade. The official docs show this pattern blending a header image into a background.<grok type="render_inline_citation" citation_id="90" />
+The startRadius applies at the top edge and endRadius at the bottom. Values are in Dp and scale with density. Spatially varying blurs are capped at 150 pixels.
 
-## Use multi-stop linear gradients
+You can also use horizontalGradient or linearGradient for diagonal transitions. The linearGradient factory takes start and end offsets plus optional stops.
 
-For more control, supply explicit BlurStop entries. This keeps the upper half sharp and ramps the blur only in the lower portion:
+## Multi-Stop Gradients and Radial Effects
 
-```kotlin
-Modifier.blur {
-    blurRadiusSpec = BlurRadiusSpec.linearGradient(
-        start = DpOffset.Zero,
-        end = DpOffset(size.width, size.height),
-        stops = listOf(
-            BlurStop(fraction = 0f, radius = 0.dp),
-            BlurStop(fraction = 0.5f, radius = 0.dp),
-            BlurStop(fraction = 0.75f, radius = 14.dp),
-            BlurStop(fraction = 1f, radius = 28.dp)
-        )
-    )
-}
-```
+For more control, pass a list of BlurStop entries. Each stop defines a fraction (0f to 1f) and a radius.
 
-The lambda receives a BlurScope so you can read size and compute dynamic stops. Set edgeTreatment = BlurredEdgeTreatment.Unbounded when you want the blur to sample outside the composable bounds, useful for seamless header blends.<grok type="render_inline_citation" citation_id="90" />
-
-![Blurred plant stems behind textured glass](https://images.unsplash.com/photo-1787826109648-60ac36302632?auto=format&fit=crop&w=800&q=80)
-
-## Create radial spotlight effects
-
-Radial gradients center the sharp region and increase blur outward. Track pointer input or a fixed focal point:
-
-```kotlin
-var touchOffset by remember { mutableStateOf(Offset.Unspecified) }
-
-Box(
-    modifier = Modifier
-        .fillMaxSize()
-        .pointerInput(Unit) {
-            detectTapGestures { offset ->
-                touchOffset = offset
-            }
-        }
-        .blur {
-            if (touchOffset != Offset.Unspecified) {
-                blurRadiusSpec = BlurRadiusSpec.radialGradient(
-                    center = touchOffset,
-                    radius = 120.dp,
-                    startRadius = 0.dp,
-                    endRadius = 20.dp
-                )
-            }
-        }
-) {
-    // content
-}
-```
-
-This produces a focal spotlight that follows interaction. The docs note radial gradients work well for premium depth-of-field effects.<grok type="render_inline_citation" citation_id="90" />
-
-## Soften edges on scrolling lists
-
-Apply progressive blur to a LazyColumn so items fade near the top and bottom while the center stays sharp. Use multiple BlurStop values on a vertical gradient:
+This pattern keeps a center region sharp while softening the edges of a scrolling list:
 
 ```kotlin
 LazyColumn(
@@ -114,12 +67,12 @@ LazyColumn(
         .blur {
             blurRadiusSpec = BlurRadiusSpec.verticalGradient(
                 stops = listOf(
-                    BlurStop(0.00f, 16.dp),
-                    BlurStop(0.20f, 4.dp),
-                    BlurStop(0.40f, 0.dp),
-                    BlurStop(0.60f, 0.dp),
-                    BlurStop(0.80f, 4.dp),
-                    BlurStop(1.00f, 16.dp)
+                    BlurStop(0.0f, 20.dp),
+                    BlurStop(0.2f, 8.dp),
+                    BlurStop(0.4f, 0.dp),
+                    BlurStop(0.6f, 0.dp),
+                    BlurStop(0.8f, 8.dp),
+                    BlurStop(1.0f, 20.dp)
                 )
             )
         }
@@ -130,35 +83,54 @@ LazyColumn(
 }
 ```
 
-This pattern keeps the active region readable while softening content entering and leaving the viewport. The official examples page demonstrates the same approach for song lyrics and carousels.<grok type="render_inline_citation" citation_id="105" />
+Radial gradients create spotlight effects. Combine them with pointer input to follow a touch point and blur everything outside a focal circle.
 
-## Performance and compatibility notes
+![Soft motion-blurred tulips illustrating gradient depth](https://images.unsplash.com/photo-1773829629580-5ec8cb1f814a?auto=format&fit=crop&w=800&q=80)
 
-Progressive blur renders the composable into a separate graphics layer. Keep radii reasonable; spatially varying blurs cap at 150 pixels after conversion. Reuse ImageVector instances for icons to benefit from the new draw-cache sharing in Compose 1.13.<grok type="render_inline_citation" citation_id="90" />
+## Edge Treatment and Dialog Blur
 
-Test on API 33+ devices. On lower APIs the effect is skipped. Combine with the new dialog and popup blur properties when you need background blur behind overlays.
+BlurredEdgeTreatment controls how the blur behaves at the boundaries. Unbounded lets the blur extend past the composable, useful for blending a header image into the background below it.
+
+You can also set blur properties directly on DialogProperties and PopupProperties. The new parameters include blurBehindRadius, backgroundBlurRadius, scrimAlpha, and windowShape.
+
+This lets dialogs and popups use system-level cross-window blur when the device supports it. Query WindowInfo.isCrossWindowBlurEnabled to check availability at runtime.
+
+## Performance Notes and Compatibility
+
+Progressive blur requires Android 13 (API 33) or newer for the full spatial effect. On older devices the modifier falls back to no blur, so test on a range of API levels.
+
+Because the blur runs on the draw phase, it stays efficient for static or slowly changing content. Avoid applying heavy multi-stop or shader-driven blurs to rapidly animating items, as that increases GPU load.
+
+Vector icons and static ImageVectors benefit from the new draw-cache sharing in Compose 1.13, which reduces allocations when the same graphic appears multiple times.
+
+If you already use adaptive layouts, progressive blur pairs well with them. See our guide on [adaptive layouts with MediaQuery in Jetpack Compose](/blog/adaptive-layouts-mediaquery-jetpack-compose-guide/) for related techniques.
+
+## Tips for Production Use
+
+Start with small radii (8–16.dp) and increase only where the design needs stronger depth. Large radii consume more memory and can look muddy on high-density screens.
+
+Prefer multi-stop gradients over custom RuntimeShaders unless you need procedural patterns. Built-in specs are optimized and easier to maintain.
+
+Always provide a contentDescription or mark decorative images as null. Progressive blur does not change accessibility semantics.
+
+Test with TalkBack and different font scales. The blur itself is visual only, so text contrast must remain sufficient even when partially blurred.
+
+## Conclusion
+
+Progressive blur in Jetpack Compose 1.13 removes the need for custom blur implementations in most cases. A single Modifier.blur lambda with BlurRadiusSpec handles vertical fades, edge softening, and radial spotlights.
+
+Update to BOM 2026.11.01, apply the examples above, and verify on API 33+ devices. The result is cleaner, more performant UI with built-in depth effects.
+
+## Sources
+
+- [What's new in the Jetpack Compose November '26 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release) – Android Developers Blog
+- [Blurring in Compose](https://developer.android.com/develop/ui/compose/graphics/blur/overview) – Android Developers documentation
+- [Common blur use cases](https://developer.android.com/develop/ui/compose/graphics/blur/examples) – Android Developers documentation
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/TirZPDPV8Dw"
-    title="Graphics features in Jetpack Compose that can elevate your app"
+  <iframe src="https://www.youtube.com/embed/R2425qOL7Fg"
+    title="Create visual depth with progressive blur in Jetpack Compose"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
-
-## Tips for production use
-
-Start with vertical or linear gradients for headers and cards. Move to multi-stop or radial only when you need precise control. Measure with the new recomposition tracing in Perfetto if blur affects scroll performance.
-
-For related adaptive layouts on large screens, see our guide to adaptive list-detail layouts with Navigation 3 on Googlebook.
-
-## Conclusion
-
-Progressive blur in Jetpack Compose 1.13 lets you create depth and focus with a few lines of code. Update the BOM, apply Modifier.blur with a BlurRadiusSpec, and test the fade on real devices. The same release also stabilizes polygon shapes and improves text field state handling, so review those changes if you are already migrating.
-
-## Sources
-
-- [What's new in the Jetpack Compose November '26 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release) — Android Developers Blog
-- [Blurring in Compose](https://developer.android.com/develop/ui/compose/graphics/blur/overview) — Android Developers
-- [Common blur use cases](https://developer.android.com/develop/ui/compose/graphics/blur/examples) — Android Developers
-- Android Dev Summit 2026 talk: Graphics features in Jetpack Compose
