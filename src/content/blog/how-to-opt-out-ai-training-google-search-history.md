@@ -1,112 +1,102 @@
 ---
 title: "How to Opt Out of AI Training on Google Search History"
-description: "Keep Search Services History on while stopping future activity from training Google AI models. Step-by-step for the new November 2026 control."
+description: "New Google control lets you keep Search Services History while opting out of AI model training. Step-by-step guide for Search, Maps, and Shopping."
 pubDate: 2026-11-30T22:30:00
-heroImage: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&h=630&q=80"
+heroImage: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&h=630&q=80"
 tags: ["google", "security", "how-to", "tutorials"]
 noindex: false
 ---
 
-Google announced on 30 November 2026 a new model training control for Search Services History. You can now keep your search history saved for personal use while opting out of having future activity used to train generative AI models.
+Google rolled out a new model training control for Search Services History on 30 November 2026. You can now keep your search, Maps, and Shopping history enabled while stopping future activity from training generative AI models.
 
-The setting covers activity in Google Search, Maps, and Shopping. It rolls out globally over the coming months. Until it reaches your account, older controls may still apply.
+This gives more granular control than turning history off completely. The setting is rolling out globally over the coming months. Check your account now so you can decide before more of your activity is included.
 
-This guide shows how to find the option, what it changes, and practical steps to review related settings.
+## What the New Control Changes
 
-## What the new control does
+Previously, turning Search Services History on also allowed the activity to help improve Google services, including generative AI models. The new option separates those choices.
 
-Search Services History stores queries, results you view, places in Maps, and shopping activity when you are signed in. Previously, turning history on also allowed that data to help train generative AI models.
+With Search Services History left on, you can opt out of using future activity in Search services for generative AI training. Covered services include Google Search, Maps, and Shopping. Related activity from Flights, Hotels, Translate, and News can also fall under the same history controls.
 
-The update separates the two. You can leave history on so Google remembers useful details for your own results and recommendations. At the same time, you can stop future activity from being used for model training.
+Opting out applies to future activity only. Past activity that has already been used for training remains subject to Google’s existing retention rules. Training data is typically disconnected from your account and can be retained for up to four years.
 
-Google notes that the opt-out applies to future activity. Past data already used for training is not affected by this switch. Training data is disconnected from your account and kept for up to four years in some cases.
+Turning the entire Search Services History setting off already prevents future activity from being used for generative AI training (except when you provide feedback). The new control simply lets you keep the history benefits while still opting out of training.
 
-When Search Services History is fully off, future activity is not used for training unless you provide feedback. The new option lets you retain the history itself.
+![Person adjusting privacy settings on a laptop](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80)
 
-Educational accounts are excluded from training use of this data.
+## How to Access the Setting
 
-![Person reviewing privacy settings on a laptop](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80)
+Open a browser and go to [myactivity.google.com/search-services/settings](https://myactivity.google.com/search-services/settings). Sign in with the Google Account you want to manage.
 
-## Find and change the setting
+You can also reach it through myactivity.google.com → Search Services History → Settings (or the gear icon).
 
-Sign in to the Google Account you use for Search.
+Look for the new model training control. It lets you keep history on while opting out of generative AI model training for future activity in the covered Search services.
 
-1. Go to [myactivity.google.com/search-services/settings](https://myactivity.google.com/search-services/settings).
-2. Or open [myactivity.google.com](https://myactivity.google.com), then select Search Services History.
-3. Look for the new training control. It may appear as an option to opt out of using future activity for generative AI models while history stays on.
-4. Adjust the toggle or checkbox according to the interface that appears for your account.
-5. Confirm the change if a dialog appears.
+If you do not see the new option yet, the rollout is still in progress. Check again in a few days. In the meantime, review the existing Save Media toggle and auto-delete options on the same page.
 
-You can also set an automatic deletion period of 3, 18, or 36 months. The default varies by account age.
+## Step-by-Step: Opt Out While Keeping History
 
-A separate Save Media option may still exist for images, audio, and video you upload through Search services such as Lens or Translate. Uncheck it if you do not want those saved for any purpose, including training.
+1. Go to [myactivity.google.com/search-services/settings](https://myactivity.google.com/search-services/settings) and sign in.
+2. Confirm Search Services History is set to On if you want to keep your history.
+3. Locate the control that decides whether future activity is used to train generative AI models.
+4. Switch the training option off (or select the equivalent opt-out choice shown in your account).
+5. Review any confirmation dialog and save the change.
+6. Optionally set auto-delete to 3 months, 18 months, or 36 months, or leave it on manual delete.
+7. Open “View and delete saved history” to review and remove older items if desired.
 
-Changes apply to the account across devices. The interface can differ slightly while the rollout continues.
+Changes take effect for new activity going forward. Existing saved history stays until you delete it or it expires under your auto-delete setting.
 
-## What happens after you opt out
+## What Changes After You Opt Out
 
-Future searches, Maps activity, and Shopping interactions remain in your history if you leave that setting on. They continue to support personalization features such as relevant suggestions and remembered places.
+Future searches, Maps activity, and Shopping interactions will no longer be used to train generative AI models. Your history remains available for personal use, such as revisiting past searches or places.
 
-Those same future items are no longer used to train generative AI models.
+Personalization features that rely on your history continue to work while the setting stays on. Separate controls still govern Personalized Recommendations and other Google products.
 
-Existing training data already collected is not deleted by this change. You can still manually delete items from your activity list at any time.
+Media-related activity (images, files, audio, video from Lens, Search Live, voice searches, Translate, etc.) is controlled by the Save Media toggle on the same page. Turning Save Media off is an additional step if you want to limit those inputs specifically.
 
-Human reviewers may still examine activity for safety and abuse prevention in limited cases, consistent with Google’s privacy policy.
+![Close-up of a digital lock symbolizing privacy controls](https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80)
 
-If you later turn Search Services History completely off, new activity stops being saved and is not used for training (except feedback).
+## Related Settings Worth Checking
 
-![Close-up of a smartphone showing account controls](https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80)
+Search Services History is separate from Gemini Apps Activity. Gemini has its own History and training controls. You can keep Gemini chat history while opting out of training on chat content. See the guide on [Gemini History training controls](/blog/gemini-history-training-controls-guide/) for those steps.
 
-## Related settings to review
+Other independent controls include:
+- Web & App Activity
+- YouTube History
+- Google Maps Timeline
+- Personalized Recommendations
 
-Check Personalized Recommendations in Search services. This controls whether activity is used for tailored ads and suggestions. It is separate from the training opt-out.
+Changes to one do not automatically affect the others. Review each if you want a consistent privacy setup across Google products.
 
-Web & App Activity is now distinct from Search Services History. Changes to one do not automatically affect the other. Review both if you previously managed everything under the older combined setting.
+## Auto-Delete and Manual Cleanup
 
-Gemini Apps Activity has its own history and training controls. See our guide on [controlling Gemini History and AI training settings](/blog/gemini-history-training-controls-guide/) for those steps.
+Even after opting out of training, existing history remains until deleted. Use the auto-delete options (3, 18, or 36 months) or delete items manually from the Search Services History page.
 
-YouTube History, Timeline, and Play History remain under their own pages. Adjust them independently if needed.
+Deleting activity from your account disconnects it from your profile. Any data already incorporated into training datasets follows Google’s longer retention policy for model improvement.
 
-## Tips for managing the control
+## Tips for Managing the Control
 
-Visit the Search Services History page after the global rollout reaches your account. Google indicates it will take months to complete.
+- Check the page periodically during the global rollout. The new option may appear for your account later than others.
+- If you mainly care about media uploads (Lens photos, voice recordings), also uncheck Save Media.
+- Work or school accounts may have settings managed by an administrator. Personal Google Accounts give full control.
+- Feedback you submit on AI responses can still allow limited use of related activity for improvement, even after opting out.
+- Combine this with short auto-delete periods if you want both history convenience and tighter data limits.
 
-Leave history on and use the training opt-out if you value personalized results but prefer not to contribute search activity to model improvement.
+## Conclusion
 
-Set auto-delete to 3 months for shorter retention while still keeping the feature useful.
+The November 30, 2026 update gives a clearer choice: keep Search Services History for your own use while stopping future activity from training generative AI models. Visit the Search Services History settings page, opt out of the training control, and review related options such as Save Media and auto-delete.
 
-Review and delete specific past items manually if any contain sensitive details. The activity page includes search and date filters.
+For Gemini-specific controls, use the separate guide linked above. Adjust the settings that match how you use Google Search, Maps, and Shopping.
 
-Provide feedback only when you intend for that context to be reviewed. Feedback can override some training restrictions.
+## Sources
 
-Avoid uploading unnecessary images or audio through Search tools if you have concerns about media retention.
+- Google Blog: [Opt out of AI training for Google Search history](https://blog.google/products-and-platforms/products/search/search-services-history-controls/) (30 November 2026)
+- Google My Activity: Search Services History settings page
+- Related reporting on the global rollout and four-year retention for training data
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/3pBIQ1eDf4E"
-    title="How to Delete and Manage Google My Activity (Step-by-Step)"
+  <iframe src="https://www.youtube.com/embed/0LdjA_pB2aM"
+    title="Google Can Use Your Photos & Voice to Train AI — Turn This OFF!"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
-
-## Practical checks after the change
-
-Open a new Search or Maps session and confirm history still records the activity if you left it on.
-
-Refresh the settings page on mobile and desktop. Rollout timing means the new control may appear on one device before another.
-
-If the training option is not visible yet, turn Search Services History off temporarily or use the Save Media control until the update arrives. Re-check weekly.
-
-Export or note any important past searches before bulk deletion. The history page is not a full backup of other Google services.
-
-## Conclusion
-
-The November 2026 update gives more precise control over Search Services History. You can keep the feature for personal convenience while stopping future activity from training generative AI models.
-
-Open the Search Services History page, adjust the new training option, and review auto-delete and related controls. Check back as the rollout finishes for your account.
-
-## Sources
-
-- Google Blog, Opt out of AI training for Google Search history, 30 November 2026: https://blog.google/products-and-platforms/products/search/search-services-history-controls/
-- Google Search Help, Find & manage Search Services History: https://support.google.com/websearch/answer/17024959
-- My Activity Search Services History settings page: https://myactivity.google.com/search-services/settings
