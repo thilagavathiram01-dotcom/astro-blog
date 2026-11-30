@@ -1,60 +1,45 @@
 ---
 title: "How to Use Progressive Blur in Jetpack Compose 1.13"
-description: "Step-by-step guide to add progressive blur, polygon shapes, and Material 3 1.5 features from the Jetpack Compose November 2026 release."
-pubDate: 2026-11-25T19:15:00
-heroImage: "https://images.unsplash.com/photo-1729353639043-ef1a0d662dba?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["android", "tutorials", "how-to", "developer"]
+description: "Step-by-step guide to upgrade to Jetpack Compose 1.13, implement progressive blur, polygon shapes, and new Material 3 components on Android."
+pubDate: 2026-11-30T19:30:00
+heroImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["android", "tutorials", "developer"]
 noindex: false
 ---
 
-Jetpack Compose 1.13 arrived stable on November 18, 2026 as part of the November BOM (2026.11.01). The release adds progressive blur, polygon shapes, and several Material 3 updates that let you create richer visual depth without custom shaders.
+Jetpack Compose 1.13 is now stable. The November 2026 release adds progressive blur, polygon shapes, and improved Material 3 components. These tools let you build richer Android UIs without extra libraries.
 
-This guide shows how to update your project and apply the new graphics APIs in practical UI patterns.
+This guide shows how to upgrade and use the new graphics features. It follows the official Android Developers Blog post from November 18, 2026.
 
-## Update to Compose 1.13
+## Why Upgrade to Compose 1.13
 
-Open your module-level `build.gradle.kts` (or `build.gradle`) and set the Compose BOM:
+Compose 1.13 ships in BOM 2026.11.01. It requires Kotlin 2.2 or newer and compileSdk 37.1. The update improves graphics performance and adds features that previously needed custom code.
+
+Progressive blur creates depth-of-field effects. Polygon shapes simplify stars and morphing icons. Material 3 1.5.0 graduates several components to stable.
+
+If you already use adaptive layouts, pair this upgrade with our [mediaQuery guide](/blog/adaptive-layouts-mediaquery-jetpack-compose-guide/).
+
+![Android developer workspace with code on screen](https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80)
+
+## Upgrade Steps
+
+1. Update your Compose BOM in `build.gradle.kts`:
 
 ```kotlin
 implementation(platform("androidx.compose:compose-bom:2026.11.01"))
 ```
 
-You also need Kotlin 2.2 or newer and `compileSdk 37.1`. After syncing, rebuild. Existing `Modifier.blur(radius)` calls continue to work for uniform blur; the new progressive path uses a lambda.
+2. Confirm Kotlin 2.2+ and `compileSdk = 37.1` in your module.
 
-![Android phone close-up with soft blur background](https://images.unsplash.com/photo-1739785890803-7a2191a37ef5?auto=format&fit=crop&w=800&q=80)
+3. Sync the project. Fix any deprecation warnings for value-based TextFields.
 
-## Add a progressive blur to an image
+The release deprecates the old string-based BasicTextField. Prefer the state-based TextFieldState API for better performance.
 
-Progressive blur varies the radius across a composable. It works on Android 13+ (API 33). On older versions the modifier is a no-op.
+## Implement Progressive Blur
 
-Import the new types:
+Progressive blur varies the radius across a composable. Use `Modifier.blur` with a `BlurRadiusSpec`.
 
-```kotlin
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.graphics.blur.BlurRadiusSpec
-import androidx.compose.ui.graphics.blur.BlurStop
-import androidx.compose.ui.unit.DpOffset
-```
-
-Apply a vertical gradient that stays sharp at the top and blurs toward the bottom:
-
-```kotlin
-Image(
-    painter = painterResource(R.drawable.header),
-    contentDescription = null,
-    modifier = Modifier
-        .fillMaxWidth()
-        .height(200.dp)
-        .blur {
-            blurRadiusSpec = BlurRadiusSpec.verticalGradient(
-                startRadius = 0.dp,
-                endRadius = 16.dp
-            )
-        }
-)
-```
-
-For a multi-stop linear gradient that keeps the center sharp:
+Example for a linear gradient that stays sharp at the top and blurs at the bottom:
 
 ```kotlin
 Modifier.blur {
@@ -62,78 +47,20 @@ Modifier.blur {
         start = DpOffset.Zero,
         end = DpOffset(size.width, size.height),
         stops = listOf(
-            BlurStop(0f, 0.dp),
-            BlurStop(0.5f, 0.dp),
-            BlurStop(0.75f, 14.dp),
-            BlurStop(1f, 28.dp)
-        )
-    )
-}
-```
-
-You can also pass a custom AGSL `RuntimeShader` for fully procedural maps. Use `BlurredEdgeTreatment.Unbounded` when you want the blur to fade into a background rather than clip at the edges.
-
-## Morph between polygon shapes
-
-`PolygonShape` and `MorphPolygonShape` now live in `androidx.compose.foundation`. You no longer need a separate graphics-shapes dependency for basic use.
-
-Create a button that morphs from a circle to a star:
-
-```kotlin
-var recording by remember { mutableStateOf(false) }
-val progress by animateFloatAsState(if (recording) 1f else 0f)
-
-val shape = remember {
-    MorphPolygonShape(
-        start = PolygonShape.circle(),
-        end = PolygonShape.star(
-            numPoints = 9,
-            innerRadiusRatio = 0.8f,
-            outerRounding = CornerRounding.fraction(0.5f)
+            BlurStop(fraction = 0f, radius = 0.dp),
+            BlurStop(fraction = 0.5f, radius = 0.dp),
+            BlurStop(fraction = 0.75f, radius = 14.dp),
+            BlurStop(fraction = 1f, radius = 28.dp),
         ),
-        progress = { progress }
     )
-}
-
-Box(
-    modifier = Modifier
-        .size(96.dp)
-        .clip(shape)
-        .background(MaterialTheme.colorScheme.primary)
-        .clickable { recording = !recording }
-)
-```
-
-The progress lambda is read at draw time, so the morph does not trigger recomposition on every frame.
-
-## Configure dialog and popup blur
-
-`DialogProperties` now accepts `blurBehindRadius`, `backgroundBlurRadius`, `scrimAlpha`, and `windowShape`. `PopupProperties` gains `blurBehindRadius` and `scrimAlpha`.
-
-```kotlin
-Dialog(
-    onDismissRequest = { /* ... */ },
-    properties = DialogProperties(
-        blurBehindRadius = 8.dp,
-        backgroundBlurRadius = 12.dp,
-        scrimAlpha = 0.3f
-    )
-) {
-    // dialog content
 }
 ```
 
-Query system support with `WindowInfo.isCrossWindowBlurEnabled`.
+This works on Android 13+ (API 33). On older devices the modifier leaves content sharp.
 
-## Practical tips
+You can also use radial gradients or custom AGSL RuntimeShaders for spotlight effects.
 
-- Prefer progressive blur for header images and bottom sheets rather than full-screen overlays; the effect is most noticeable on large surfaces.
-- Cap maximum radius around 16–28.dp for readability. Spatially varying blurs are limited to 150 pixels after conversion.
-- Combine with `computedStateOf` (new in 1.13) when blur intensity depends on scroll or animation progress. It is lighter than `derivedStateOf` for simple calculations.
-- Material 3 1.5.0 ships with the same BOM. Migrate remaining Material 2 components; the library is now deprecated.
-- Value-based `BasicTextField` and Material 2 `TextField` are deprecated. Prefer the state-based overloads that accept `TextFieldState`.
-
-If you already use adaptive layouts, pair the new shapes with [adaptive layouts and MediaQuery in Jetpack Compose](/blog/adaptive-layouts-mediaquery-jetpack-compose-guide/).
+DialogProperties now accept `blurBehindRadius`, `backgroundBlurRadius`, and `windowShape` so you can clip blurs to rounded corners.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/R2425qOL7Fg"
@@ -143,60 +70,57 @@ If you already use adaptive layouts, pair the new shapes with [adaptive layouts 
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-![JavaScript code on screen with motion blur](https://images.unsplash.com/photo-1794674187169-9c6a7726f3cd?auto=format&fit=crop&w=800&q=80)
+## Add Polygon Shapes and Morphing
 
-## Conclusion
+`PolygonShape` and `MorphPolygonShape` now live in `androidx.compose.foundation`. You no longer need a separate graphics-shapes dependency for basic use.
 
-Compose 1.13 makes progressive blur and polygon morphing first-class citizens. Update the BOM, apply the lambda-based `Modifier.blur`, and test on API 33+ devices. The same release stabilizes more Material 3 expressive components and improves text field performance.
-
-Start with a single header image, measure the visual impact, then expand to dialogs and interactive shapes.
-
-## Sources
-
-- [What's new in the Jetpack Compose November '26 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release) – Android Developers Blog, November 18, 2026
-- [Blurring in Compose](https://developer.android.com/develop/ui/compose/graphics/blur/overview) – Android Developers documentation
-- [Create visual depth with progressive blur in Jetpack Compose](https://www.youtube.com/watch?v=R2425qOL7Fg) – Android Developers YouTube, November 23, 2026
-
-## Handle multilingual text with per-line height
-
-Mixed scripts often collide when line height is fixed. Compose 1.13 adds `LineHeightStyle.Mode.PerLine`:
+Example that morphs a circle into a star:
 
 ```kotlin
-Text(
-    text = "English text mixed with Thai: สวัสดี",
-    style = TextStyle(
-        lineHeightStyle = LineHeightStyle(
-            alignment = LineHeightStyle.Alignment.Center,
-            trim = LineHeightStyle.Trim.None,
-            mode = LineHeightStyle.Mode.PerLine
-        )
+var recording by remember { mutableStateOf(false) }
+val progress by animateFloatAsState(if (recording) 1f else 0f)
+val shape = remember {
+    MorphPolygonShape(
+        start = PolygonShape.circle(),
+        end = PolygonShape.star(
+            numPoints = 9,
+            innerRadiusRatio = 0.8f,
+            outerRounding = CornerRounding.fraction(0.5f),
+        ),
+        progress = { progress },
     )
+}
+Box(
+    Modifier
+        .size(96.dp)
+        .clip(shape)
+        .background(MaterialTheme.colorScheme.primary)
+        .clickable { recording = !recording }
 )
 ```
 
-Each line sizes itself to its tallest glyph. This prevents clipping without increasing overall spacing.
+The morph runs at draw time, so it does not trigger recomposition.
 
-## Use computedStateOf for lighter state
+![Code editor showing Kotlin and Compose files](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80)
 
-When a blur radius or shape progress depends on scroll offset, prefer the new `computedStateOf`:
+## Material 3 1.5.0 Highlights
 
-```kotlin
-val scrollState = rememberScrollState()
-val blurRadius by computedStateOf {
-    (scrollState.value / 20).coerceIn(0, 16).dp
-}
-```
+- Slider and RangeSlider use the new SliderState.
+- ToggleButtons, WavyProgressIndicators, and TimePickers are stable.
+- BottomAppBar and TopAppBar variants graduated.
 
-It skips caching, so it has lower overhead than `derivedStateOf` for cheap calculations. Reserve `derivedStateOf` for expensive work.
+Material 2 is deprecated. Migrate to Material 3 for ongoing fixes.
 
-## Migration checklist
+## Performance Tips
 
-1. Bump Compose BOM to `2026.11.01`.
-2. Confirm Kotlin 2.2+ and `compileSdk 37.1`.
-3. Replace custom progressive-blur shaders with `Modifier.blur { }` where possible.
-4. Switch value-based text fields to `TextFieldState` overloads.
-5. Move any remaining Material 2 usage to Material 3 1.5.0.
-6. Test progressive blur on API 33+ and verify fallback on older devices.
-7. Run the new Compose performance static-analysis skill via Android CLI for a quick audit.
+- Use `computedStateOf` instead of `derivedStateOf` for lightweight calculations such as scroll thresholds.
+- Enable recomposition tracing in Perfetto only while debugging; it adds overhead.
+- Reuse ImageVector instances so VectorPainter can share raster caches.
 
-These steps keep the upgrade small while unlocking the visual and performance gains in 1.13.
+## Sources
+
+- Android Developers Blog: What’s new in the Jetpack Compose November ’26 release (November 18, 2026)
+- Official Compose blur documentation
+- Material 3 1.5.0 release notes
+
+Upgrade today to take advantage of these graphics tools. Your next Android app can look more polished with less custom drawing code.
