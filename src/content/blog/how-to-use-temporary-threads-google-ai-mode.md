@@ -64,7 +64,7 @@ If you share a computer, temporary threads keep your queries from appearing in t
 
 Check Google’s Search Help page for the latest details, because product behavior can change. The official announcement and help documentation remain the authoritative sources.
 
-For related Search features, see our guide on connecting apps for Personal Intelligence in AI Mode.
+For related Search features, see our guide on [connecting Google Wallet, Drive and Gemini to AI Mode Personal Intelligence](/blog/connect-wallet-drive-gemini-ai-mode-personal-intelligence/).
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/xX61I7sEvyU"
