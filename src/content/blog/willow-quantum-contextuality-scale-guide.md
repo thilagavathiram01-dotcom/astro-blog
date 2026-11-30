@@ -13,11 +13,11 @@ Contextuality means a measurement outcome can depend on which other compatible m
 
 ## The Magic Square Game Result
 
-The team ran the Mermin-Peres magic square game on Willow. Two players receive a row and a column from a 3	imes3 grid. They must fill their line so each row multiplies to +1 and each column multiplies to −1. They win if their answers match at the shared square. Any pre-written classical table succeeds on at most eight of the nine possible assignments, or 88.9% of rounds.
+The team ran the Mermin-Peres magic square game on Willow. Two players receive a row and a column from a 3×3 grid. They must fill their line so each row multiplies to +1 and each column multiplies to −1. They win if their answers match at the shared square. Any pre-written classical table succeeds on at most eight of the nine possible assignments, or 88.9% of rounds.
 
 Willow used two shared Bell pairs and measured according to a prearranged plan. The team executed each of the nine input pairs 100,000 times, for a total of 900,000 rounds. The qubits won 98.30% ± 0.0001 of the rounds. Noise caused roughly one loss in sixty. The result exceeds the classical ceiling by a statistically significant margin.
 
-![Close-up of a computer chip under blue lighting](https://images.unsplash.com/photo-1728042153273-8f9eefe78590?auto=format&fit=crop&w=800&q=80)
+![Silicon wafer showing microscopic chip patterns](https://images.unsplash.com/photo-1597207837475-ea1f19435b50?auto=format&fit=crop&w=800&q=80)
 
 ## Measuring Contextuality with a Bell-Kochen-Specker Inequality
 
