@@ -1,50 +1,36 @@
 ---
-title: "How to Use Tool Retrieval in the Gemini API"
-description: "Step-by-step guide to Tool Retrieval in the Gemini Interactions API. Load tool schemas on demand to cut tokens and scale agents."
-pubDate: 2026-11-20T14:00:00
-heroImage: "https://images.unsplash.com/photo-1753715613434-9c7cb58876b9?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "tutorials", "gemini", "developer"]
+title: "How to Use Gemini API Tool Retrieval to Cut Token Costs"
+description: "Step-by-step guide to Gemini API Tool Retrieval. Defer tool schemas, reduce input tokens, and scale agents with Gemini 4 models."
+pubDate: 2026-11-30T12:00:00
+heroImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "tutorials", "gemini", "ai", "developer"]
 noindex: false
 ---
 
-Agents that call dozens of tools hit a hard limit. Sending every full parameter schema with each request inflates input tokens, slows responses, and confuses tool selection. Google solved this on November 19, 2026, with Tool Retrieval in the Gemini Interactions API.
+Agents that call dozens of tools pay a steep price. Every full parameter schema rides along on every request. Input tokens climb. Latency rises. Tool selection accuracy falls as the list grows.
 
-Tool Retrieval keeps your full tool library on standby. The model sees only names and descriptions until it needs a specific schema. The API loads that schema on demand inside the same request. This keeps token counts low while agents scale.
+Google released Tool Retrieval in preview on 19 November 2026 for the Gemini Interactions API. It lets the model see every tool name and description while loading the full schema only when it needs that tool. All of this happens inside a single API call.<grok type="render_inline_citation" citation_id="20" />
 
-## Why Tool Retrieval matters for agent builders
+This guide shows how to enable it, when to use server-side versus client-side mode, and how it works with Gemini 4 models.
 
-Large tool libraries are common in production agents. Customer support bots, coding assistants, and enterprise workflows often expose 50 or more functions. Prefixing every call with full schemas wastes money and context window space.
+## Why Tool Retrieval Exists
 
-Tool Retrieval removes that waste. Deferred tools stay out of the initial prompt. Loaded schemas appear only when used and can still benefit from prefix caching on later turns. The feature works with Gemini 3.6 and later models, including all Gemini 4 models, and carries no separate charge.
+A typical enterprise agent may expose 50–200 functions: refunds, inventory checks, calendar updates, CRM lookups, and more. Sending every schema on every turn wastes tokens on tools the current task never touches.
 
-## How Tool Retrieval works
+Tool Retrieval keeps the active set small. The model still knows what exists. It requests a schema by name only when required. Google runs the search on the server by default, so you build no index.<grok type="render_inline_citation" citation_id="40" />
 
-Add a `tool_search` tool to your request. Set `defer_loading: true` on the functions you want to hold back. The model still knows every deferred tool exists. When it needs one, it issues a search, the API injects the schema, and the model emits the function call. All of this happens in a single Interactions API call.
+It works with Gemini 3.6 and later, including all Gemini 4 models (Hydrogen, Neon, Argon, Carbon), exclusively on the Interactions API. The older generateContent endpoint does not support it.<grok type="render_inline_citation" citation_id="51" />
 
-You can leave frequently used tools undeferred so they stay in context. The long tail of rare tools stays deferred. There is no index to build or host. Gemini runs the search on the server.
+## Enable Server-Side Tool Retrieval
 
+Server-side mode is the default and the simplest. Add one tool of type `tool_search` and set `defer_loading: true` on the functions you want to hold back. Keep your most frequent tools loaded normally.
 
-![Developer workspace with multiple monitors showing code](https://images.unsplash.com/photo-1754548930550-be9fa88874f4?auto=format&fit=crop&w=800&q=80)
-
-
-## Step-by-step: enable Tool Retrieval
-
-1. Install or upgrade the Google GenAI SDK: `pip install -U google-genai`.
-
-2. Create a client with your API key.
-
-3. Define tools. Include one `tool_search` entry and mark the rest with `defer_loading: true`.
-
-4. Call `client.interactions.create` with the model, input, and tools list.
-
-5. Inspect `interaction.steps` to see the search, the loaded schema, and the final function call.
-
-Here is the minimal Python pattern from the official announcement:
+Here is the minimal Python pattern from Google’s documentation:
 
 ```python
 from google import genai
 
-client = genai.Client()
+client = genai.Client(http_options={"api_version": "v1beta"})
 
 tools = [
     {"type": "tool_search"},
@@ -62,6 +48,7 @@ tools = [
             "required": ["order_id", "amount"],
         },
     },
+    # ... additional deferred tools
 ]
 
 interaction = client.interactions.create(
@@ -71,37 +58,57 @@ interaction = client.interactions.create(
 )
 ```
 
-The response steps show the search, the result with the full schema, and the function call with arguments. Your code then executes the function and returns a `function_result` on the next turn.
+Inside that single request the model issues a `tool_search_call`, receives the schema in `tool_search_result`, then emits the `function_call`. All three steps appear in `interaction.steps` for debugging.<grok type="render_inline_citation" citation_id="40" />
 
-## Client-side retrieval option
+![Developer reviewing code on dual monitors](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80)
 
-If you maintain your own registry, permission filter, or embedding index, set the `tool_search` tool to `"execution": "client"`. Define your own search parameters. When the model calls your search tool, your application returns matching function schemas in the function result. This adds one round trip but gives you full control over which tools appear for each user.
+You can also set `defer_loading: true` on an entire remote MCP server. Every tool that server exposes then loads on demand. This avoids listing hundreds of tools one by one.
 
-You can also expose new tools mid-conversation when a user connects an integration. Tools do not need to be declared upfront in the client-side path.
+## Pricing and Token Behaviour
 
+There is no separate charge for Tool Retrieval. You pay the standard input and output rates of the model you call. Enabling `tool_search` adds a small fixed block of input tokens. Each schema the model actually loads is billed as input for the remainder of the conversation—the same as if you had declared it up front.
 
-![Abstract digital code and glitch texture representing API schemas](https://images.unsplash.com/photo-1765445665883-085301570c87?auto=format&fit=crop&w=800&q=80)
+You save tokens when the schemas you never load outweigh the ones you do. Google recommends measuring this against your own traffic. Deferred schemas also play well with prefix caching: they appear later in the conversation, so the cached prefix stays stable across turns.<grok type="render_inline_citation" citation_id="40" />
 
+## Client-Side Retrieval for Custom Registries
 
-## MCP servers and remote tools
+If you maintain your own tool registry, embedding index, or per-user permission filter, declare the search tool with `"execution": "client"`. Your application then performs the lookup and returns the matching function declarations.
 
-Tool Retrieval works with remote MCP servers connected through the Gemini API. Set `defer_loading: true` on an `mcp_server` tool. Every tool that server exposes loads on demand. You connect a large MCP server without listing every function individually in your request.
+```python
+tools = [{
+    "type": "tool_search",
+    "execution": "client",
+    "name": "search_tools",
+    "description": "Search the internal tool registry for functions.",
+    "parameters": {
+        "type": "object",
+        "properties": {"query": {"type": "string"}},
+        "required": ["query"],
+    },
+}]
+```
 
-This is useful when agents need access to external systems that change frequently. The model discovers and loads only the tools required for the current task.
+When the model calls `search_tools`, you run your lookup and send the results back as a `function_result`. Tools do not need to be declared up front, so you can introduce new ones mid-conversation—for example when a user connects a new integration. This mode adds one extra round trip per search.<grok type="render_inline_citation" citation_id="51" />
 
-## Pricing and practical tips
+## Practical Tips for Production Agents
 
-Tool Retrieval adds a small fixed block of input tokens for the search tool. Each schema the model loads is billed as normal input for the rest of the conversation. You save tokens whenever the schemas you never load outweigh the ones you do. Measure against your own traffic before and after.
+Keep the three to five tools used in nearly every conversation loaded (no `defer_loading`). Defer the long tail.
 
-Keep high-frequency tools undeferred. Write clear, distinct descriptions for deferred tools so the model selects the right one. Check `interaction.steps` when debugging. The steps list shows exactly which tools the model considered.
+Write clear names and descriptions. The model sees only these for deferred tools. Place the service or action first in the name. Use a short first sentence that states what the tool does. A separate `short_description` field is available if the full description is long.
 
-Prefix caching still works. Deferred schemas stay out of the cached prefix. Loaded schemas appear later, so the prefix remains stable across turns.
+Test with Gemini 4 Hydrogen or Neon first. Both support the feature and balance speed with capability. Monitor `interaction.steps` to confirm which tools the model requested.
 
-For related setup on Android with Firebase AI Logic, see our guide to [adding Gemini 4 Hydrogen to Android apps](/blog/add-gemini-4-hydrogen-android-firebase-ai-logic/).
+Combine Tool Retrieval with other Gemini capabilities. For example, you can still use built-in tools such as Google Search alongside deferred custom functions in the same interaction.
+
+If you are already using Gemini on Android or with Firebase AI Logic, the same models that support Tool Retrieval are available there. See our guide on [adding Gemini 4 Hydrogen to Android with Firebase AI Logic](/blog/add-gemini-4-hydrogen-android-firebase-ai-logic/) for the mobile side of the stack.
+
+![Laptop showing software development environment](https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80)
+
+## Watch a Walkthrough
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/8aVbXXvJUY4"
-    title="An Interaction Is All You Need — Ivan Leo, Google DeepMind"
+  <iframe src="https://www.youtube.com/embed/qawTEqGYhRM"
+    title="Gemini API Tool Retrieval: Tool Schemas Load On Demand"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
@@ -109,10 +116,14 @@ For related setup on Android with Firebase AI Logic, see our guide to [adding Ge
 
 ## Conclusion
 
-Tool Retrieval removes the token tax of large tool libraries. Agents stay accurate, responses stay fast, and costs stay predictable as the number of available tools grows. Start with the Interactions API, mark the long tail of tools as deferred, and measure the difference on your next agent run.
+Tool Retrieval removes a practical bottleneck for agents that grow beyond a handful of functions. By deferring parameter schemas you reduce input tokens, keep selection accurate, and avoid building your own search index for the common case.
 
-## Sources
+Start with server-side mode on Gemini 4 Hydrogen or Neon. Measure token usage on your traffic, keep frequent tools loaded, and defer the rest. For dynamic or permission-sensitive registries, switch to client-side execution.
 
-- [Introducing Tool Retrieval in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/) — Google, November 19, 2026
-- [Tool Retrieval documentation](https://aistudio.google.com/docs/tool-retrieval) — Google AI for Developers
-- [Function calling with the Gemini API](https://ai.google.dev/gemini-api/docs/function-calling) — Google AI for Developers
+The feature is still in preview and requires the v1beta API version, so expect the surface to evolve. Official documentation and the Google AI Studio docs remain the best references as it moves toward general availability.
+
+**Sources**
+
+- [Introducing Tool Retrieval in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/) — Google Blog, 19 November 2026
+- [Tool retrieval documentation](https://aistudio.google.com/docs/tool-retrieval) — Google AI Studio
+- [Gemini API Tools overview](https://ai.google.dev/gemini-api/docs/tools)
