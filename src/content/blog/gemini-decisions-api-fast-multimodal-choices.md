@@ -1,61 +1,84 @@
 ---
-title: "How to Use the Gemini Decisions API for Fast Choices"
-description: "Step-by-step guide to the Gemini Decisions API. Evaluate yes/no, choice, and score questions on multimodal inputs with zero output tokens and low latency."
-pubDate: 2026-11-30T14:00:00
-heroImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "ai-tools", "tutorials", "developer"]
+title: "How to Use the Gemini Decisions API for Fast Multimodal Choices"
+description: "Step-by-step guide to the Gemini Decisions API: run yes/no, choice, and score decisions on text, images, audio, and PDFs with low latency and zero output tokens."
+pubDate: 2026-11-30T15:00:00
+heroImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "gemini", "tutorials", "how-to"]
 noindex: false
 ---
 
-Most AI calls generate text you then parse. When your code only needs a yes/no check, a single choice from a list, or a rubric score, that extra generation adds latency and cost. On November 11, 2026, Google released the Gemini Decisions API powered by the gemini-decision-1 model.
+Developers often waste tokens and time asking generative models for simple classifications. The Gemini Decisions API, launched November 11 2026, solves this with a dedicated endpoint powered by the gemini-decision-1 model.
 
-The endpoint scores up to 1,000 independent questions against one shared multimodal input in a single forward pass. It returns calibrated probabilities and confidence scores with zero output tokens billed. End-to-end latency stays in the 150-250 ms range for typical requests.
+It evaluates up to 1,000 independent questions against one shared multimodal input in a single forward pass. Latency stays in the 150-250 ms range end-to-end, and you pay only for input tokens at $0.10 per million with zero output tokens billed.
 
-![Analytics dashboard showing charts and metrics on a screen](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80)
+This guide shows how to call it from Python, mix question types, handle multimodal inputs, and apply confidence thresholds for production routing.
 
-## What the Decisions API Does
+## What the Decisions API actually returns
 
-Gemini Decision 1 processes text, images, audio, video, and PDFs up to a 262,144-token context window. You supply one shared input plus a map of questions. The model scores every question without decoding text tokens.
+Gemini Decision 1 does not generate free-form text. It scores closed-set options and returns probabilities plus a confidence score between 0 and 1.
 
 Three question types exist:
 
-- **noul** (yes/no): Returns the probability that the condition holds, between 0.01 and 0.99, plus a confidence score.
-- **choice**: Selects one winner from 2 to 255 options and returns normalized probabilities for all of them.
-- **score**: Rates against an ordered rubric of 2 to 255 levels and returns a continuous weighted score plus per-level probabilities.
+- **noul** (yes/no): probability that a condition holds, typically between 0.01 and 0.99.
+- **choice**: selects among 2-255 options and returns the winner plus normalized probabilities for every candidate.
+- **score**: grades against an ordered rubric starting at 0 and returns a continuous weighted score plus per-level probabilities.
 
-Every answer includes a confidence value from 0 to 1 so you can route uncertain cases to a human or fallback model. Pricing is $0.10 per million input tokens with $0 for output. The shared input is billed once regardless of how many questions you attach.
+The shared input (text, image, audio, video, or PDF up to 256K tokens) is billed once no matter how many questions you attach. Each question only adds its own instruction and criteria tokens.
 
-## Setup and First Request
+![Abstract AI technology visualization](https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80)
 
-Install or update the Google GenAI SDK to version 3.2 or later. Create a client with the v1beta API version and an API key from Google AI Studio. A no-cost tier is available for prototyping.
+## Install the client and make your first call
 
-Here is a minimal yes/no check on a customer message:
+Install the official Google GenAI Python SDK if you have not already:
+
+```bash
+pip install -U google-genai
+```
+
+Set your API key as an environment variable, then create a client that targets the v1beta endpoint:
 
 ```python
 from google import genai
+import os
 
-client = genai.Client(http_options={"api_version": "v1beta"})
-
-result = client.decisions.create(
-    model="gemini-decision-1",
-    input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
-    questions={
-        "is_damaged": {
-            "type": "noul",
-            "instructions": "Did the item arrive damaged?",
-        },
-    },
+client = genai.Client(
+    api_key=os.environ["GEMINI_API_KEY"],
+    http_options={"api_version": "v1beta"}
 )
-
-answer = result.answers["is_damaged"]
-print(f"P(yes)={answer.noul:.2f} confidence={answer.confidence:.2f}")
 ```
 
-The response contains an answers map keyed by your question IDs and a usage block that always shows zero output tokens.
+A minimal text-only example routes a support ticket:
 
-## Multimodal Example with All Three Types
+```python
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input="Where is my order #19028? It still has not arrived.",
+    questions={
+        "department": {
+            "type": "choice",
+            "instructions": "Which queue should handle this message?",
+            "criteria": {
+                "order_status": "Tracking or delivery questions.",
+                "billing": "Charges, refunds, or invoices.",
+                "other": "Anything else."
+            }
+        },
+        "urgent": {
+            "type": "noul",
+            "instructions": "Does the customer indicate the issue is urgent?"
+        }
+    }
+)
 
-You can mix modalities in the shared input and evaluate different question types in one call. The official announcement uses a breakroom photo plus a text note:
+print(result.answers["department"])
+print(result.answers["urgent"].noul)
+```
+
+The response object contains an `answers` dictionary. For choice questions you receive the selected option and probabilities; for noul you receive the raw probability. Your code decides the threshold (for example, auto-handle only if noul >= 0.80).
+
+## Combine text and image inputs
+
+The input field accepts the same Content blocks used by the Interactions API. Pass a list that mixes types. The official spill example demonstrates all three question types against one image plus a text note:
 
 ```python
 result = client.decisions.create(
@@ -80,8 +103,8 @@ result = client.decisions.create(
             "type": "choice",
             "instructions": "Which cleanup action fits the scene?",
             "criteria": {
-                "wipe_with_cloth": "Small counter spill with a cloth or towel already nearby.",
-                "dispatch_janitorial": "Large floor hazard, broken glass, or active leak.",
+                "wipe_with_cloth": "Small counter spill with a cloth nearby.",
+                "dispatch_janitorial": "Large floor hazard or broken glass.",
                 "ready_for_meeting": "Counter is clean and ready.",
             },
         },
@@ -98,40 +121,51 @@ result = client.decisions.create(
 )
 ```
 
-You can also pass media through the Files API, HTTPS URLs, or inline base64 (up to 100 MB per request, 50 MB for PDFs). YouTube URLs and direct gs:// Cloud Storage URIs are not accepted.
+You can adjust image or video resolution (low, medium, high) inside the content block to trade visual detail for lower token cost. Audio and PDF inputs work the same way; the model processes them natively without a separate transcription or OCR step.
 
-![Developer coding on a laptop with code visible on screen](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80)
+![Circuit board close-up representing model routing](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80)
 
-## Practical Tips
+## Production patterns that teams already use
 
-Use noul for policy or safety gates, choice for routing or tool selection, and score for grading or ranking. Keep the most frequent tools or rules undeferred if you also use tool retrieval, and let the Decisions API handle the bounded checks.
+Google’s own products treat the Decisions API as a low-latency control plane:
 
-Measure latency on your own traffic. Google reports median model compute of 50-100 ms that stays nearly flat from 1 to 100 questions. Because there are no output tokens and no thinking tokens, the cost stays predictable.
+- Gemini Notebook routes each query to the right model tier and thinking level in milliseconds, cutting latency up to 40 % on everyday requests.
+- Stitch’s rapid canvas experiment generates playable wireframes and applies voice or tap edits almost instantly.
+- CC picks emoji reactions from more than 200 options in a fraction of a second.
+- Search uses it as a safety layer that detects adversarial content inside the latency budget.
 
-The API currently runs only on the Gemini Developer API (v1beta). Context caching, the Batch API, and Flex/Priority inference are not supported, so repeated identical inputs are billed fully each time. Ecosystem support is rolling out to LangChain, Vercel AI SDK, LiteLLM, Pydantic AI, and others.
+A practical agent pattern is model routing. Ask one choice question whose options are the model names or thinking levels you support. Use the returned probability to decide whether to fall back to a human or a stronger model when confidence is low.
 
-If you already slice large files before sending them to Gemini, the Decisions API pairs well with that pattern: inspect only the relevant pages or frames, then run many checks in one low-latency call. See our guide on [Gemini API file slicing](/blog/gemini-api-file-slicing-guide/) for the complementary controls.
+You can also run safety gates in parallel. Send a shared user message and attach separate noul questions for prompt-injection risk, leaked secrets, and toxicity. Your code inspects the highest-risk score first and blocks or escalates before any downstream action.
 
-## Watch a Demo
+## Tips for reliable results
+
+Write criteria that are mutually exclusive and cover the expected distribution of real traffic. Adding an explicit “other” or “none of the above” option reduces forced misclassifications.
+
+Tune thresholds on a labeled sample of your own data rather than using a universal 0.5 cutoff. The API returns raw probabilities; the cutoff lives in your application.
+
+Because the input is billed once, batch related questions into a single request. Measure input-token counts with `result.usage` to confirm savings versus a generative call that would produce explanatory text.
+
+Prefix caching still works. The shared input stays at the start of the prompt, so later turns that only change the questions reuse the cache.
+
+## Watch a walkthrough
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/oX4VKtH6NsM"
-    title="Gemini Decisions API: Google's First System 1 Model | Explained with Full Demo"
+  <iframe src="https://www.youtube.com/embed/-On9ZKGiMfA"
+    title="Gemini Decision 1: You Don’t Need an LLM to Make a Decision"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Conclusion
+## When to choose Decisions over a generative call
 
-The Gemini Decisions API removes the need to generate and parse text when you only need a closed-set decision. You get calibrated probabilities, confidence scores, multimodal inputs, and zero output-token cost in a single fast request. It is available today through the Gemini API in Google AI Studio.
+Use the Decisions API when the output space is known in advance and you need speed or cost predictability. Tool selection, policy checks, content grading, and routing all fit. Keep a generative model for open-ended reasoning, drafting, or tasks that require explanations.
 
-Start by testing a simple noul or choice question in the Decisions Playground. Then move the same pattern into your routing, policy, or grading code. The token and latency savings appear on the first production call.
+Pair this with other Gemini features such as [file slicing for large documents](/blog/how-to-use-file-slicing-in-the-gemini-api-for-lower-token-costs/) or tool retrieval when your agent library grows.
 
-**Sources**
+## Sources
 
-- [Gemini Decisions API: Fast, calibrated multimodal decisions](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) (November 11, 2026)
-- [Decisions API documentation](https://aistudio.google.com/docs/decisions-api)
-- [Gemini Decision 1 model page](https://aistudio.google.com/docs/models/gemini-decision-1)
-
-Ready to replace brittle text parsing with direct decisions? Grab an API key and try the playground today.
+- Google blog: Introducing the Gemini Decisions API (November 11 2026)
+- Google AI Studio documentation: Decisions API overview and code samples
+- Official pricing and model page for gemini-decision-1
