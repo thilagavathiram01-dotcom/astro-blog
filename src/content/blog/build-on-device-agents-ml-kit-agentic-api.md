@@ -1,46 +1,48 @@
 ---
 title: "How to Build On-Device Agents with ML Kit Agentic API"
-description: "Step-by-step guide to creating private on-device AI agents in Android apps using ML Kit GenAI Agentic API and Gemini Nano 4."
-pubDate: 2026-11-30T12:05:00
+description: "Step-by-step guide to creating private on-device AI agents in Android apps using ML Kit GenAI Agentic API, Gemini Nano, and AppFunctions."
+pubDate: 2026-11-30T12:00:00
 heroImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["android", "ai-tools", "tutorials"]
+tags: ["android", "ai-tools", "tutorials", "gemini"]
 noindex: false
 ---
 
-Users want apps that act on natural language requests without sending every prompt to the cloud. ML Kit’s Agentic API lets you build that experience on-device with Gemini Nano 4. The AgentRunner class handles the multi-turn loop, tool calls, conversation history, and guardrails so you focus on your app’s logic.
+Android developers can now ship private, low-latency AI agents that run entirely on-device with Gemini Nano. The ML Kit GenAI Agentic API (`com.google.mlkit:genai-agent`) turns natural language into multi-step actions inside your app without sending prompts to the cloud.
 
-This guide walks through setup, a basic agent, sessions, and tool integration. It follows the official ML Kit GenAI documentation for the alpha library.
+This guide shows how to add an on-device agent, run multi-turn conversations, and connect tools with AppFunctions. All reasoning stays on the device.
 
-![Android phone showing code on screen next to a laptop](https://images.unsplash.com/photo-1650234083227-74c0700b295a?auto=format&fit=crop&w=800&q=80)
+![Android developer workspace with laptop and phone](https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80)
 
 ## Prerequisites
 
-Your project needs Android 14 (API 34) or higher. The device must be enrolled in the AICore Developer Preview program so Gemini Nano 4 is available. Check the supported-devices list on the ML Kit GenAI page for exact model versions.
+You need:
 
-Set minSdk to 26 or higher. Use Kotlin 2.3 or newer. These requirements come from the get-started guide for agentic workflows.
+- Android 14 (API 34) or higher enrolled in the AICore Developer Preview program
+- A supported device with Gemini Nano (check the official device list)
+- minSdk 26+
+- Kotlin 2.3 or higher
 
-If you plan to expose app capabilities as tools, also prepare AppFunctions. Our earlier guide covers [adding AppFunctions to an Android app](/blog/add-appfunctions-to-android-app/).
+Enroll in the AICore preview so the system service can load Gemini Nano models.
 
 ## Add the dependencies
 
-Open your module’s `build.gradle.kts` and add the alpha library:
+In your module `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    // Gemini Nano agentic workflows
     implementation("com.google.mlkit:genai-agent:1.0.0-alpha1")
 
-    // Optional: only needed when defining tools with AppFunctions
+    // Optional: for AppFunctions tools
     implementation("androidx.appfunctions:appfunctions:1.0.0-alpha13")
     ksp("androidx.appfunctions:appfunctions-compiler:1.0.0-alpha13")
 }
 ```
 
-Sync the project. The library is currently in alpha, so expect API changes as it moves toward stable.
+Sync the project. The agent library talks to AICore under the hood.
 
-## Create your first agent
+## Create the agent and runner
 
-An agent consists of a definition (name and instructions) and a runner that talks to AICore.
+Define the agent with instructions, then create an `AgentRunner`:
 
 ```kotlin
 import com.google.mlkit.genai.agent.Agent
@@ -48,79 +50,82 @@ import com.google.mlkit.genai.agent.AgentRunner
 
 val agent = Agent.builder()
     .setName("Assistant")
-    .setInstructions("You are a helpful on-device assistant. Keep answers short and accurate.")
+    .setInstructions("You are a helpful on-device assistant. Keep answers short and actionable.")
     .build()
 
 val runner = AgentRunner(agent)
 ```
 
-The instructions become the system prompt. Keep them focused so the model stays on task.
-
-## Run conversations and sessions
-
-For multi-turn chat, create or retrieve an `AgentSession`. Wrap user text in a `Content` object and collect the stream of tokens.
+The runner manages sessions and communicates with Gemini Nano through AICore. Close it when the ViewModel or Activity is destroyed:
 
 ```kotlin
+runner.close()
+```
+
+## Run a multi-turn conversation
+
+Use an `AgentSession` to keep history. Stream tokens with coroutines:
+
+```kotlin
+import com.google.mlkit.genai.agent.textTokens
 import com.google.mlkit.genai.prompt.Content
 import kotlinx.coroutines.launch
 
 val session = runner.getOrCreateSession("chat_session")
 
 val prompt = Content.builder()
-    .text("Hello! Can you help me organize my day?")
+    .text("Help me plan a short morning routine.")
     .build()
 
 lifecycleScope.launch {
     session.runAsync(prompt)
         .textTokens()
         .collect { token ->
-            // Append token to your UI
-            Log.d("Agent", token)
+            // Append token to your chat UI
         }
 }
 ```
 
-Sessions keep history across turns. For one-shot queries that do not need history, call `runner.runSingleTurnAsync(prompt)` instead.
+For one-off queries that do not need history, call `runner.runSingleTurnAsync(prompt)` instead.
 
-Close the runner when the ViewModel or Activity is destroyed:
-
-```kotlin
-runner.close()
-```
-
-This releases sessions and cancels background work.
-
-![Smartphone displaying an Android home screen interface](https://images.unsplash.com/photo-1760900051041-90417b9c110e?auto=format&fit=crop&w=800&q=80)
+![Smartphone showing code next to a laptop](https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=800&q=80)
 
 ## Add tools with AppFunctions
 
-Tools let the agent query local data or trigger app actions. Enable automatic discovery of AppFunctions in the same package:
+AppFunctions let the agent call typed methods in your app. Annotate a public method:
+
+```kotlin
+import androidx.appfunctions.AppFunctionDeclaration
+
+@AppFunctionDeclaration(isDescribedByKDoc = true)
+fun addCalendarEvent(title: String, time: String): String {
+    // Save the event locally
+    return "Event '$title' added for $time"
+}
+```
+
+Enable discovery when building the agent:
 
 ```kotlin
 val agent = Agent.builder()
-    .setName("OrderAssistant")
-    .setInstructions("Assist users with order tracking. Use available tools to look up data.")
+    .setName("CalendarAssistant")
+    .setInstructions("You help with calendar tasks.")
     .enableAppFunctions(true)
-    .setMaxTurns(10)
+    .addAppFunctionIds("addCalendarEvent")
     .build()
-
-val runner = AgentRunner(agent)
 ```
 
-The runner intercepts function calls, executes the matching Kotlin function, and feeds the result back into the loop. Define clear KDoc on your AppFunctions so the model knows when to call them.
+The agent can now call the function during its reasoning loop. Tools stay on-device unless you explicitly make network calls inside them.
 
-You can also define tools manually if you prefer not to use AppFunctions. See the official “Define tools” page for the typed function declaration pattern.
+If you already use AppFunctions, see the existing guide on [adding AppFunctions to an Android app](/blog/add-appfunctions-to-android-app/).
 
-## Tips for production use
+## Production tips
 
-- Test on a physical device enrolled in the AICore preview. Emulators may not have the latest Nano 4 model.
-- Start with a low `maxTurns` value so runaway loops cannot drain battery.
-- Surface tool-call events in the UI so users see what the agent is doing.
-- Keep instructions and tool descriptions short. Longer context increases on-device latency.
-- Handle the case when Gemini Nano is not yet downloaded. Check feature status before starting a session.
-- Pair on-device agents with cloud models only when you need larger context or multimodal input. Firebase AI Logic can handle the hybrid path.
-
-The Android Dev Summit 2026 session “Unlock agentic capabilities in your app with ML Kit GenAI” walks through a Jetpacker sample that chains multi-step actions and manages isolated session contexts. Watch it for a full end-to-end example:
+- Check feature availability before starting a session. Function calling requires Gemini Nano 4 on supported devices.
+- Keep instructions clear and short. The model works best with focused, deterministic tasks.
+- Store sessions in a ViewModel so they survive rotation.
+- Always close the runner to release AICore resources.
+- Test on real hardware enrolled in the AICore preview. Emulators do not run Gemini Nano.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/tAy7IifZXG0"
@@ -132,10 +137,13 @@ The Android Dev Summit 2026 session “Unlock agentic capabilities in your app w
 
 ## Conclusion
 
-The ML Kit Agentic API removes the boilerplate of building multi-turn, tool-using agents on-device. You define the agent once, let AgentRunner manage the loop, and keep user data on the device. Start with a simple session, add AppFunctions for real actions, and expand from there.
+The ML Kit Agentic API gives you private, multi-step agents powered by Gemini Nano. Start with a simple session, then add AppFunctions for real app actions. The entire loop stays on-device, so user prompts never leave the phone.
 
-Official sources:
+Enroll in the AICore preview, add the dependency, and ship your first agent today.
+
+**Sources**
+
 - [Get started with agentic workflows](https://developers.google.com/ml-kit/genai/agent/android/get-started)
 - [Build agentic workflows with Gemini Nano](https://developers.google.com/ml-kit/genai/agent/android)
-- [Define tools](https://developers.google.com/ml-kit/genai/agent/android/define-tools)
-- [Android Dev Summit 2026 intelligent apps overview](https://developer.android.com/blog/posts/android-intelligence-system-in-app-agents-ads)
+- [Local tools and function calling reference](https://developer.android.com/agents/skills/device-ai/mlkit-agent-api/references/tools_and_functions)
+- Android Developers YouTube: Unlock agentic capabilities in your app with ML Kit GenAI
