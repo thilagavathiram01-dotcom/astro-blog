@@ -1,121 +1,116 @@
 ---
-title: "How to Use Gemini 4 Neon in AI Studio and API"
-description: "Step-by-step guide to accessing Gemini 4 Neon in Google AI Studio and via the Gemini API, with thinking levels, pricing, and code examples."
-pubDate: 2026-11-19T14:00:00
-heroImage: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "ai-tools", "tutorials"]
+title: "How to Use Gemini 4 Neon: AI Studio and API Guide"
+description: "Step-by-step guide to Gemini 4 Neon in Google AI Studio and the API. Pricing, thinking levels, and code examples for developers."
+pubDate: 2026-12-01T14:00:00
+heroImage: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "gemini", "tutorials", "how-to", "developer"]
 noindex: false
 ---
 
-Google released Gemini 4 Neon on November 18, 2026. It sits between Gemini 4 Hydrogen and Gemini 4 Carbon. Neon delivers frontier-level reasoning for coding, knowledge work, and science at lower cost per task than larger models.
+Google released Gemini 4 Neon on 18 November 2026. It sits between the fast Hydrogen model and the deeper Carbon model. Neon delivers frontier-level reasoning for coding, knowledge work, and science at lower cost per task than Carbon.<grok type="render_inline_citation" citation_id="41" />
 
-This guide shows how to access Neon in Google AI Studio and the Gemini API. You need a paid API tier or Google AI Pro/Ultra subscription for full access.
+This guide shows how to access Neon in Google AI Studio and call it through the Gemini API. You need a paid Gemini API project or a Google AI Pro or Ultra plan for the Studio chat interface.
 
-## What is Gemini 4 Neon?
+![Laptop screen showing colorful code](https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=800&q=80)
 
-Neon is Google’s mid-tier Gemini 4 model. It uses the model ID `gemini-4-neon`. The context window is 1 million tokens shared across input, thinking, and output. Maximum output is 65,536 tokens by default, up to nearly 1 million with long decode.
+## What Gemini 4 Neon Offers
 
-Pricing on the paid tier is $3 per million input tokens, $0.15 per million cached input tokens, and $15 per million output tokens. Cached inputs get a 95% discount. There is no free API tier for Neon.
+Neon uses the model ID `gemini-4-neon`. It has a 1 million token context window shared across input, thinking, and output. Maximum synchronous output is 65,536 tokens, with long-decode support up to the full window.<grok type="render_inline_citation" citation_id="25" />
 
-Google reports Neon scores 61 on the Artificial Analysis Intelligence Index at its xhigh thinking level, ranking #3 overall. It ranks #2 on the Vals Index at 70.9%. At the default high thinking level, it delivers a high Intelligence Index score with 32% lower cost per task than Carbon.
+Pricing is $3 per million input tokens, $0.15 per million cached input tokens (95% discount), and $15 per million output tokens. Thinking levels are low, medium, high (default), and xhigh. Higher levels increase reasoning depth and token use.<grok type="render_inline_citation" citation_id="22" />
 
-It supports four thinking levels: low, medium, high (default), and xhigh. Higher levels increase reasoning depth and token use.
+Google positions Neon for complex, high-frequency workflows where Carbon’s full depth is unnecessary but Hydrogen’s speed is not enough. Internal tests show lower fabrication rates than prior models in Antigravity.<grok type="render_inline_citation" citation_id="41" />
 
-Neon accepts text, images, audio, video, and PDFs. Output is text only. It supports Google Search grounding, code execution, function calling, and structured outputs.
+## Access Neon in Google AI Studio
 
-![Neon lights abstract](https://images.unsplash.com/photo-1758058912273-b28757831022?auto=format&fit=crop&w=800&q=80)
+Open [Google AI Studio](https://aistudio.google.com). Sign in with a Google AI Pro or Ultra account. Neon appears in the model selector for paid users.
 
-## Access Gemini 4 Neon in Google AI Studio
+1. Start a new chat or prompt.
+2. Select Gemini 4 Neon from the model dropdown.
+3. Choose a thinking level if the UI exposes it (high is default).
+4. Enter your prompt and run it.
+5. Use “Get code” to export the request for your application.
 
-1. Go to [aistudio.google.com](https://aistudio.google.com).
-2. Sign in with a Google account that has paid API access or Google AI Pro/Ultra.
-3. Start a new chat. Select Gemini 4 Neon from the model picker. The direct link is `https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon`.
-4. In Run settings, set the Thinking level. Choose high for most coding and analysis tasks. Use xhigh for the hardest scientific or multi-step engineering work.
-5. Enable tools such as Google Search or code execution if needed.
-6. Enter your prompt and run it.
+Studio is useful for testing prompts before writing production code. Billing must be enabled on the associated API project for paid model use.
 
-Pro and Ultra subscribers can also select Neon in the Gemini app model drop-down and in Google Antigravity.
+For Android developers, Neon is also selectable in Android Studio when you have the right plan.<grok type="render_inline_citation" citation_id="22" />
 
-## Call Gemini 4 Neon via the Gemini API
+## Call Neon Through the Gemini API
 
-Install the Google GenAI SDK. For Python:
+Create an API key in Google AI Studio under your project. Enable billing. The paid tier is required for `gemini-4-neon`.
+
+Install the official SDK:
 
 ```bash
-pip install google-genai
+pip install -U google-genai
 ```
 
-Set your API key as the environment variable `GEMINI_API_KEY`.
-
-Basic example using the Interactions API:
+Here is a Python example that sets a high thinking level:
 
 ```python
 from google import genai
+from google.genai import types
 
 client = genai.Client()
 
-interaction = client.interactions.create(
+response = client.models.generate_content(
     model="gemini-4-neon",
-    input="Explain the difference between Gemini 4 Neon and Gemini 4 Hydrogen in three short points.",
-    generation_config={
-        "thinking_level": "high"
-    }
+    contents="Review this function and suggest a fix for edge cases:\ndef avg(xs): return sum(xs) / len(xs)",
+    config=types.GenerateContentConfig(
+        thinking_config=types.ThinkingConfig(thinking_level="HIGH"),
+    ),
 )
 
-print(interaction.output_text)
+print(response.text)
 ```
 
-To use xhigh thinking for deeper reasoning:
+The Interactions API also supports Neon. Use it for longer agent-style sessions:
 
 ```python
 interaction = client.interactions.create(
     model="gemini-4-neon",
-    input="Solve this multi-step coding problem and explain each decision: [your problem]",
-    generation_config={
-        "thinking_level": "xhigh",
-        "max_output_tokens": 8192
-    }
+    input="Build a single-file HTML rate-limiter simulator with live sliders.",
 )
+print(interaction.output_text)
 ```
 
-The shared 1M context means input + thinking + output cannot exceed 1,048,576 tokens. Lower the thinking level or reduce input size if you hit limits.
+REST calls work the same way. Place the key in the `x-goog-api-key` header and post to the generateContent or interactions endpoint.<grok type="render_inline_citation" citation_id="25" />
 
-For Android or Firebase AI Logic integration, see our earlier guide on [adding Gemini 4 Hydrogen to Android with Firebase AI Logic](/blog/add-gemini-4-hydrogen-android-firebase-ai-logic/).
+![Person coding on a laptop at night](https://images.unsplash.com/photo-1764452008254-eed469a4fad3?auto=format&fit=crop&w=800&q=80)
 
-## Thinking levels in practice
+## Choose the Right Thinking Level
 
-- **low**: Fastest, lowest token use. Good for simple classification or light editing.
-- **medium**: Balanced for routine coding and writing.
-- **high** (default): Recommended for complex code, agents, and analysis. Strong quality with reasonable cost.
-- **xhigh**: Deepest multi-step reasoning. Best for hard science, long-horizon engineering, and maximum accuracy. Higher latency and cost.
+Start with high for most coding and analysis tasks. Drop to medium or low when you need faster responses and lower cost. Switch to xhigh for the hardest reasoning problems where every extra step helps.
 
-Start at high. Test xhigh only when high falls short on quality. Measure cost and latency on your own prompts.
+Google reports that Neon at default high thinking costs less per completed task than Carbon while staying close on quality for many workflows. Test your own prompts to confirm.<grok type="render_inline_citation" citation_id="41" />
 
-## Tips for better results
+## Tips for Production Use
 
-Use clear, structured prompts. Break large tasks into steps. Provide examples when you need a specific output format. Enable code execution for debugging or math. Ground with Google Search when facts must be current. Monitor token usage because thinking tokens count toward the output price.
+- Cache repeated system prompts or large context to use the $0.15 cached-input rate.
+- Monitor token counts. Thinking tokens count toward the output price.
+- For multi-step agents, consider the Interactions API so state persists server-side.
+- Combine Neon with Hydrogen for mixed workloads: Neon for planning, Hydrogen for rapid execution. Antigravity’s Orchestrator already does this automatically.<grok type="render_inline_citation" citation_id="43" />
+- Review the official model card for known limitations and safety results before shipping customer-facing features.
 
-Neon works well as a standalone model or as an Orchestrator directing Hydrogen subagents in Antigravity for long agent workflows.
+If you already integrate other Gemini 4 models, switching to Neon usually requires only a model-ID change. Request schema stays the same.
 
-## Watch a demo
+## Watch a Hands-On Demo
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/Q0ShBenKyqo"
-    title="Gemini 4 Neon"
+    title="Gemini 4 Neon Is Here, And It’s a Beast!"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-![Developer coding on laptop](https://images.unsplash.com/photo-1529465230221-a0d10e46fcbb?auto=format&fit=crop&w=800&q=80)
+## Related Reading
 
-## Conclusion
+See how other Gemini 4 models fit Android apps in our [Gemini 4 Hydrogen Firebase AI Logic guide](/blog/add-gemini-4-hydrogen-android-firebase-ai-logic/).
 
-Gemini 4 Neon is available today in AI Studio and the paid Gemini API. It offers a practical balance of reasoning depth, speed, and cost for coding and analytical work. Set the model ID to `gemini-4-neon`, pick an appropriate thinking level, and start building.
+## Sources
 
-Check official pricing and model details in Google AI Studio documentation, as rates and availability can change.
-
-**Sources:**
-- Google blog: Introducing Gemini 4 Neon (November 18, 2026)
-- Google AI Studio model documentation
-
-Posted in: gemini ai-tools tutorials
+- Google blog: Introducing Gemini 4 Neon (18 November 2026)
+- Google AI Studio: What’s new in Gemini 4 Neon
+- Gemini 4 Neon model card, Google DeepMind
+- Gemini API pricing and documentation
