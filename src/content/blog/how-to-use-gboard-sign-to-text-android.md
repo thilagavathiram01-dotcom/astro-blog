@@ -1,70 +1,66 @@
 ---
-title: "How to Use Gboard Sign-to-Text on Android"
-description: "Step-by-step guide to enable Gboard sign-to-text and convert ASL into English text on supported Android phones with Gemini Intelligence."
-pubDate: 2026-12-02T15:00:00
-heroImage: "https://images.unsplash.com/photo-1544551763-8dd44758c2dd?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["android", "how-to", "tutorials", "gemini"]
+title: "How to Use Gboard Sign-to-Text on Android (2026 Guide)"
+description: "Step-by-step how-to for Gboard Sign-to-Text: turn American Sign Language into English text in real time on supported Android phones."
+pubDate: 2026-12-02T21:30:00
+heroImage: "https://images.unsplash.com/photo-1760349748488-bd2a7ef25ea0?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["android", "how-to", "tutorials", "google", "gemini"]
 noindex: false
 ---
 
-Google expanded Gboard’s sign-to-text feature in the December 2026 Android Drop. The tool uses your phone’s front camera to turn American Sign Language (ASL) into English text in real time.
+Google expanded Gboard’s Sign-to-Text feature in the December 2026 Android Drop. The tool uses your phone’s front camera to translate American Sign Language (ASL) into English text in real time. It works in any app that accepts Gboard input, from Messages to Gemini.
 
-It first launched on the Pixel 11 series in August 2026. Now it reaches select Motorola, Samsung, and Pixel phones that run Android 17 with Gemini Intelligence. The feature works in any app where Gboard appears, so you can sign messages, search queries, or prompts to Gemini.
+This guide shows exactly how to set it up and use it on eligible devices. Requirements include Android 17, Gemini Intelligence, the latest Gboard, and a keyboard language set to English (US) or English (Canada).
 
-## Check Device Compatibility
+## What Sign-to-Text Does
 
-Sign-to-text requires three conditions:
+Sign-to-Text analyzes hand shapes, facial expressions, and body movements. It supports one-handed and two-handed signing plus fingerspelling. Text appears live in the input field as you sign. Google developed the feature with input from the Deaf and hard-of-hearing community over several years.
+
+The feature launched first on Pixel 11 devices earlier in 2026. The December Drop brings it to select Pixel, Samsung, and Motorola phones that run Android 17 with Gemini Intelligence. Examples include recent Galaxy S26 and Z Fold 8 models plus the motorola signature 27.
+
+Google notes that Sign-to-Text can make mistakes and should not be used for emergency situations.
+
+![Hands typing on a smartphone keyboard](https://images.unsplash.com/photo-1760349748488-bd2a7ef25ea0?auto=format&fit=crop&w=800&q=80)
+
+## Device Requirements
+
+Confirm your phone meets these conditions before you start:
 
 - Android 17 or later
-- Gemini Intelligence support on your device
-- The latest version of the Gboard app
+- Gemini Intelligence support
+- Latest version of the Gboard app from the Play Store
+- Keyboard language set to English (US) or English (Canada)
 
-Supported phones include certain Pixel models (starting with Pixel 11 and expanding), Samsung Galaxy S26 series and recent foldables, and the Motorola Signature 27. Exact availability depends on your region and carrier. Update your system software first through Settings > System > System update.
+Update your system software under Settings > System > System update. Then open the Play Store, search for Gboard, and install any available update.
 
-If the Sign-to-text button does not appear after updating Gboard, your device may not yet support the feature.
+Eligible phones include Pixel models with Gemini Intelligence (Pixel 10 and 11 series after recent drops), select Samsung flagships from 2026, and the motorola signature 27. Check whether the Sign-to-Text button appears in Gboard after the update.
 
-## Update Gboard and Set Language
+## Step-by-Step Setup
 
-Open the Play Store and search for Gboard. Install any available update. Then set the keyboard language:
+Follow these steps to enable and use the feature.
 
-1. Open any app where you can type, such as Messages or Chrome.
-2. Tap a text field to bring up the keyboard.
-3. Tap the globe icon or hold the space bar and select Languages.
-4. Choose English (US) or English (Canada).
+1. Open any app where you can type, such as Messages or Gmail. Tap a text field so Gboard appears.
+2. Set the keyboard language if needed. Tap the globe icon or Menu, then choose English (US) or English (Canada).
+3. Look for the Sign-to-Text button in the Gboard toolbar. If it is missing, tap Menu (the three dots or hamburger icon), select Sign-to-Text, and optionally drag it onto the toolbar via Edit.
+4. Tap Sign-to-Text. Grant camera permission when the prompt appears. The front camera activates.
+5. Hold the phone so the front camera clearly sees your hands, upper body, and face. Good lighting helps. Landmarks may appear over your hands and face.
+6. Sign in ASL. Translated English text streams into the field in real time. Move your hands out of the camera view to finish a phrase.
+7. Edit the text if needed, then send or save it. Tap Sign-to-Text again to return to the regular keyboard.
 
-These are the only languages currently supported for sign-to-text. Switch back to your preferred typing language afterward if needed.
+You can use the same flow in Gemini, web search, notes, or social apps.
 
-![Hands interacting with a smartphone camera](https://images.unsplash.com/photo-1638154320403-1bc308a01398?auto=format&fit=crop&w=800&q=80)
+![Person holding a smartphone in both hands](https://images.unsplash.com/photo-1770739982427-3169499c332e?auto=format&fit=crop&w=800&q=80)
 
-## Enable Sign-to-Text in the Toolbar
+## Tips for Better Results
 
-Once the language is set:
+Position yourself in even lighting. Avoid strong backlight. Keep your hands in frame and sign at a natural pace. The system recognizes both one-handed and two-handed signing.
 
-1. Tap a text field to open Gboard.
-2. Look for the Sign-to-text icon in the toolbar above the keys. It often looks like a hand or camera symbol.
-3. If it is missing, tap the three-dot menu (or the overflow icon) and select Sign-to-text.
-4. You can drag the icon onto the toolbar via the Edit option for quicker access next time.
-5. Grant camera permission when the system asks.
+Fingerspelling works for names or words without standard signs. Review the output before you send important messages. Privacy note: processing extracts gesture data; check Google’s privacy policy for current details on how video is handled.
 
-The front camera preview appears. Hold your phone so the camera can see your hands, upper body, and face. Good lighting and a clear background improve recognition.
+If the button does not appear, confirm Android 17, Gemini Intelligence, and the Gboard update. Restart the phone or clear Gboard cache under Settings > Apps if needed.
 
-## Sign and Convert to Text
+## Related December Android Drop Features
 
-Sign in ASL using one hand or both hands. The feature also supports fingerspelling. Text appears in the input field as you sign.
-
-- Move your hands out of the camera view to finish a phrase.
-- Edit the resulting text before sending if needed.
-- Tap the Sign-to-text button again to return to the regular keyboard.
-
-The underlying model is Google DeepMind’s sign-language-to-text (SL2T). It analyzes hand shapes, facial expressions, and body movements. On-device processing extracts gesture data; the system then generates English text. Google developed the feature with input from the Deaf and hard-of-hearing community, including work with the National Technical Institute for the Deaf.
-
-You can use the transcribed text in Google Messages, search bars, email, notes, and Gemini conversations. In Live Transcribe, related options let you sign replies during face-to-face conversations.
-
-![Robot hand performing a sign gesture](https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=800&q=80)
-
-## Watch Sign-to-Text in Action
-
-This short demonstration from Made by Google shows the feature converting ASL to text on a Pixel device. The same workflow applies on newly supported phones.
+Sign-to-Text arrived alongside other accessibility and sharing tools. Tap to Share lets you send photos and contacts by touching two phones together, and it now works from Google Photos on more devices. Family Hub and Ask Family Link add parent controls. For a full overview of the seven features, see our guide to the [December 2026 Android Drop](/blog/december-2026-android-drop-features-guide/).
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/XOr2FvdoFTY"
@@ -74,30 +70,15 @@ This short demonstration from Made by Google shows the feature converting ASL to
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Tips for Better Results
-
-- Position the phone at chest height so both hands and your face stay in frame.
-- Use even indoor lighting; avoid strong backlighting.
-- Sign at a natural pace. Extremely fast or very small movements can reduce accuracy.
-- Fingerspelling works best when you hold each letter clearly for a moment.
-- If recognition drops, close and reopen the sign-to-text mode or restart Gboard.
-- Keep Gboard updated; Google rolls out model improvements through the app.
-
-The feature currently supports ASL to English only. Google has indicated that additional sign languages will follow later.
-
-## Related Android 17 Features
-
-The same December update that expanded sign-to-text also brought other accessibility and personalization tools. For example, you can now adjust hearing aids from the lock screen and control custom color hues. Read the full details in our [Android 17 December Update guide](/blog/android-17-december-update-color-auracast-guide/).
-
 ## Conclusion
 
-Gboard sign-to-text lets ASL users type by signing instead of tapping keys. After confirming your device runs Android 17 with Gemini Intelligence, update Gboard, set the language to English (US) or English (Canada), add the toolbar button, and grant camera access. Hold the phone so the front camera sees your hands and face, then sign. Text streams into the field in real time.
+Gboard Sign-to-Text gives ASL users a direct way to input English text without typing. Setup takes a few taps once your phone meets the requirements. Update Gboard, set the language, grant camera access, and sign. Test it in a low-stakes chat first, then use it for messages, searches, and Gemini prompts.
 
-The expansion beyond Pixel 11 devices makes the tool available on more flagship phones. Check for the system and Gboard updates, then try it in Messages or with Gemini. Clear lighting and a steady hold produce the most reliable results.
+Availability continues to expand with Android updates. Check your device’s Gboard toolbar after the next system update to see if the feature has reached you.
 
 ## Sources
 
-- [December Android Drop 2026: 7 new features – Google Blog](https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/)
-- [Putting sign language AI into users’ hands – Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/)
-- [How to use sign-to-text translation on Pixel 11 – Google Blog](https://blog.google/products-and-platforms/devices/pixel/american-sign-language-sign-to-text-pixel-11/)
-- [Introducing Sign-to-Text on Gboard & Live Transcribe – Google Accessibility Community](https://support.google.com/accessibility/thread/462599507/introducing-sign-to-text-on-gboard-live-transcribe)
+- [December Android Drop 2026: 7 new features](https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/) — Google Blog, December 1, 2026
+- [Use sign-to-text to translate American Sign Language (ASL) into English text in real time](https://support.google.com/pixelphone/answer/17468449) — Google Pixel Help
+- [Gboard sign-to-text expands to Motorola, Samsung, and more](https://www.androidauthority.com/gboard-sign-to-text-expand-3741829/) — Android Authority, December 1, 2026
+- [Introducing Sign-to-Text on Gboard & Live Transcribe](https://support.google.com/accessibility/thread/462599507/introducing-sign-to-text-on-gboard-live-transcribe) — Google Accessibility Community
