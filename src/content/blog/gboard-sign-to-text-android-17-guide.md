@@ -65,6 +65,8 @@ The feature can make mistakes. Always review the text before you send it. Google
 
 If the system detects high load, it may prompt you to close other apps so recognition stays responsive.
 
+![Hands interacting with a smartphone screen](https://images.unsplash.com/photo-1569323110215-7c47e05529bc?auto=format&fit=crop&w=800&q=80)
+
 ## Tips for Better Results
 
 - Position the phone at a comfortable distance so your hands and face stay fully in frame.
