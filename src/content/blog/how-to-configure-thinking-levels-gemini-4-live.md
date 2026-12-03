@@ -1,69 +1,58 @@
 ---
 title: "How to Configure Thinking Levels in Gemini 4 Live"
-description: "Step-by-step guide to set thinking levels on Gemini 4 Live for fast voice replies or multi-step reasoning in AI Studio and the API."
+description: "Set thinking_level in Gemini 4 Live for 0.39s fast voice replies or background reasoning on multi-step tasks via AI Studio and the Live API."
 pubDate: 2026-12-03T15:00:00
-heroImage: "https://images.unsplash.com/photo-1753715613434-9c7cb58876b9?auto=format&fit=crop&w=1200&h=630&q=80"
+heroImage: "https://images.unsplash.com/photo-1678298661282-127049e41eed?auto=format&fit=crop&w=1200&h=630&q=80"
 tags: ["gemini", "ai-tools", "tutorials", "how-to", "developer"]
 noindex: false
 ---
 
-Gemini 4 Live gives developers one endpoint for real-time voice. You can keep replies fast or add background reasoning for harder tasks. The control is `thinking_level`.
+Gemini 4 Live starts speaking in 0.39 seconds by default. Developers can raise the thinking level so the model reasons in the background on complex requests while still talking to the user. This guide shows exactly how to choose and set that level in Google AI Studio and the Live API.
 
-Google announced Gemini 4 Live on December 2, 2026. It cuts time to first audio by more than 3x compared with Gemini 3.8 Live, down to 0.39 seconds in the fast mode. At high thinking it scores 79.6% on the τ-Voice 2 test of agentic customer-service calls, up from 65.1% on the previous model.
+The model uses one endpoint, gemini-4-live. Omitting the thinking_level parameter or setting it to MINIMAL keeps the lowest latency. Setting it to LOW, MEDIUM, or HIGH enables background reasoning, conversational fillers, and non-blocking tools. Official docs confirm the 79.6% Tau Voice v2 score at high thinking, up from 65.1% on Gemini 3.8 Live.
 
-This guide shows how to choose and set the thinking level in Google AI Studio and with the Gemini API.
+## Understand the two modes
 
-## What the thinking levels do
+Fast default mode (MINIMAL or omitted) suits simple voice chats, quick commands, and tools that return in milliseconds. The model answers immediately. turnComplete signals the end of the turn.
 
-Gemini 4 Live uses a single model string: `gemini-4-live`. The `thinking_level` parameter switches modes on that endpoint.
+Deeper thinking mode (LOW, MEDIUM, or HIGH) fits multi-step support, booking agents, code tutoring, and any workflow with tools that take seconds. The model speaks updates such as “Checking options now” while it works. You track server_content.interaction_status instead of relying only on turnComplete. Status moves from IN_PROGRESS to IDLE when the full task finishes.
 
-- Omit `thinking_level` or set it to `MINIMAL` for the fastest replies. The model answers immediately. This mode supports both blocking and non-blocking function calls.
-- Set `LOW`, `MEDIUM`, or `HIGH` for background reasoning. The model speaks short updates while it plans or calls tools. You must declare functions as non-blocking and track `interaction_status`.
+![Person speaking into a microphone while wearing headphones](https://images.unsplash.com/photo-1694881227503-ddc502d4b4cc?auto=format&fit=crop&w=800&q=80)
 
-`XHIGH` and `thinking_budget` are not available on this model. Designed voices are also not supported; use the extended library of more than 2,000 preset voices or custom voice replication on Tier 3 projects.
+## Set thinking levels in AI Studio
 
-![Laptop with code and headphones on a desk](https://images.unsplash.com/photo-1763568258320-c954a19683e3?auto=format&fit=crop&w=800&q=80)
+1. Open [Google AI Studio Live](https://aistudio.google.com/live) and sign in.
+2. Select the gemini-4-live model.
+3. Look for the thinking level control. Leave it on the default fast setting or choose LOW, MEDIUM, or HIGH.
+4. Start a voice session. Speak a simple question first to hear the 0.39-second response. Then try a multi-step request such as “Find flights to Seattle for next week and compare two options.”
+5. With a higher thinking level the model acknowledges the request and continues speaking while it works.
 
-## Try it in Google AI Studio
+You can also audition any of the 2,000+ voices and toggle proactive video in the same interface. Proactive video is covered in more detail in our [proactive video guide](/blog/how-to-use-proactive-video-gemini-4-live/).
 
-The quickest way to hear the difference is in AI Studio.
+## Configure thinking levels in the Live API
 
-1. Open [Google AI Studio Live](https://aistudio.google.com/live).
-2. Select the Gemini 4 Live model if it is not already active.
-3. Choose a voice from the library.
-4. Look for the thinking level control. Start with the default (fast / MINIMAL) and ask a simple question.
-5. Switch to MEDIUM or HIGH and ask a multi-step question, such as “Compare three flight options to London for next Friday and pick the best one for a business trip.”
-6. Notice how the model keeps talking while it works.
-
-You can also toggle proactive video in the same surface. For a deeper look at that feature, see our guide to [using proactive video in Gemini 4 Live](/blog/how-to-use-proactive-video-gemini-4-live/).
-
-## Set thinking levels in the API
-
-Use the Google GenAI SDK. Install it with `pip install google-genai`.
-
-Here is the minimal session for the fast default mode:
+Use the GenAI SDK. For the fastest replies, omit thinking_level or set it to MINIMAL.
 
 ```python
-import asyncio
 from google import genai
-
-client = genai.Client(http_options={"api_version": "v1beta"})
-model = "gemini-4-live"
-config = {"response_modalities": ["AUDIO"]}
-
-async def main():
-    async with client.aio.live.connect(model=model, config=config) as session:
-        print("Fast session started")
-        # Send audio or text here
-
-asyncio.run(main())
-```
-
-To enable background reasoning, add a `thinking_config`:
-
-```python
 from google.genai import types
 
+client = genai.Client()
+
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+)
+
+async with client.aio.live.connect(model="gemini-4-live", config=config) as session:
+    await session.send_realtime_input(
+        audio=types.Blob(data=audio_bytes, mime_type="audio/pcm;rate=16000")
+    )
+    # Handle responses
+```
+
+For background reasoning, add a ThinkingConfig:
+
+```python
 config = types.LiveConnectConfig(
     response_modalities=["AUDIO"],
     thinking_config=types.ThinkingConfig(
@@ -72,40 +61,49 @@ config = types.LiveConnectConfig(
 )
 ```
 
-Valid string values are `MINIMAL`, `LOW`, `MEDIUM`, and `HIGH`. You can also pass the enum if your SDK version exposes it.
+Replace MEDIUM with LOW or HIGH as needed. thinking_budget and XHIGH are not supported on this model.
 
-![Desk with headphones and microphone](https://images.unsplash.com/photo-1656453169670-26dc71a63fe8?auto=format&fit=crop&w=800&q=80)
+![Close-up of a microphone and headphones in a recording setup](https://images.unsplash.com/photo-1638389746430-82c12a2d0bb2?auto=format&fit=crop&w=800&q=80)
 
 ## Handle tools and session state
 
-When you set thinking to LOW or higher, every function declaration must use `behavior="NON_BLOCKING"`. Blocking calls and response scheduling return errors.
+In deeper thinking mode every function declaration must use behavior="NON_BLOCKING". Blocking tools and function-response scheduling raise an error.
 
-Track the interaction status so your UI knows when the model is still working:
+```python
+search_flights = types.FunctionDeclaration(
+    name="search_flights",
+    description="Searches for available flights.",
+    behavior="NON_BLOCKING",
+    parameters={
+        "type": "OBJECT",
+        "properties": {
+            "destination": {"type": "STRING"},
+        },
+        "required": ["destination"],
+    },
+)
+```
+
+Track interaction status so your UI stays accurate:
 
 ```python
 if message.server_content:
     status = message.server_content.interaction_status
     if status == types.InteractionStatus.IDLE:
-        # Ready for the next user turn
         set_ui_state("listening")
     elif status == types.InteractionStatus.IN_PROGRESS:
-        # Model is reasoning or calling tools
         set_ui_state("thinking")
 ```
 
-In the fast mode, `turnComplete: true` is enough to know the session is idle. In thinking mode the model can emit several short spoken updates before it finishes, so rely on `interaction_status`.
+In fast mode you can still use both blocking and non-blocking tools plus response scheduling. The same gemini-4-live model string works for both modes.
 
-## Tips for production use
+## Choose the right level
 
-- Start every new agent on MINIMAL. Add thinking only after you measure latency and quality on real traffic.
-- Use HIGH for support, booking, or tutoring flows that need multi-step tool use. The model will fill silence with short status updates.
-- Audio input must be raw 16 kHz 16-bit PCM. Output is 24 kHz PCM.
-- Rate limits and pricing follow the standard Gemini API tiers. Thinking tokens are billed as output tokens.
-- For a full session walkthrough, read our [Gemini 4 Live AI Studio and API quickstart](/blog/how-to-start-gemini-4-live-session-ai-studio-api/).
+Start with MINIMAL for customer triage, language practice, or sensor-style tools. Move to LOW when you need light planning. Use MEDIUM for typical multi-step agents. Reserve HIGH for complex diagnostics or parallel tool workflows where the 79.6% Tau Voice v2 result matters.
 
-## Watch a real test
+Higher levels increase output tokens because thinking tokens are billed as output. Test your real prompts at each level and keep the lowest setting that meets quality needs. Latency stays low because the model speaks fillers instead of going silent.
 
-The video below runs seven practical tests, including thinking levels, voice library size, and proactive video.
+For a broader look at starting sessions, see our [Gemini 4 Live real-time voice guide](/blog/gemini-4-live-real-time-voice-guide/).
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/J9ATZajHujo"
@@ -115,16 +113,24 @@ The video below runs seven practical tests, including thinking levels, voice lib
     allowfullscreen loading="lazy"></iframe>
 </div>
 
+## Tips for production
+
+- Always declare tools as NON_BLOCKING when thinking_level is LOW or higher.
+- Update UI based on interaction_status, not only turnComplete.
+- Monitor token usage; thinking tokens count toward output pricing.
+- Combine with the 2,000+ voice library by setting speechConfig.voiceConfig.
+- For custom brand voices, Tier 3 projects can use voice replication after consent checks.
+- Roll out gradually: keep most sessions on MINIMAL and raise the level only for complex intents.
+
 ## Conclusion
 
-Gemini 4 Live removes the old choice between a fast voice model and a slower thinking model. Set `thinking_level` to match the task. Keep MINIMAL for everyday conversation. Raise it when the agent must plan or call tools. The same endpoint, the same voices, and the same low latency when you need it.
+Gemini 4 Live removes the old tradeoff between speed and reasoning. Set thinking_level to MINIMAL for the 0.39-second replies, or raise it to LOW, MEDIUM, or HIGH when the agent must plan and call tools. The same model and API handle both cases once you track interaction status and use non-blocking functions.
 
-Test a short session in AI Studio today, then move the working config into your API code.
+Open AI Studio, try the levels with a multi-step request, then copy the config into your Live API code. The result is a voice agent that stays conversational while it works.
 
 ## Sources
 
-- [Introducing Gemini 4 Live and Gemini 4 Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) — Google Blog, December 2, 2026
-- [Thinking in the Live API](https://aistudio.google.com/docs/live-api/thinking) — Google AI
-- [Gemini 4 Live model page](https://aistudio.google.com/docs/models/gemini-4-live) — Google AI
-- [Live API capabilities guide](https://aistudio.google.com/docs/live-api/capabilities) — Google AI
-- [Get started with Live API](https://ai.google.dev/gemini-api/docs/live) — Google AI
+- [Introducing Gemini 4 Live and Gemini 4 Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) — Google, 2 December 2026
+- [Thinking in the Live API](https://aistudio.google.com/docs/live-api/thinking) — Google AI Studio documentation
+- [Gemini 4 Live model page](https://aistudio.google.com/docs/models/gemini-4-live) — Google AI Studio
+- [Live API capabilities](https://aistudio.google.com/docs/live-api/capabilities) — Google AI Studio
