@@ -1,42 +1,38 @@
 ---
 title: "How to Use Mid-Conversation System Instructions in Gemini API"
-description: "Learn how to update system instructions and tools mid-conversation in the Gemini Interactions API with system_input while keeping the prompt cache intact."
-pubDate: 2026-12-04T10:00:00
-heroImage: "https://images.unsplash.com/photo-1730130054404-c2bd8e7038c2?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "gemini", "developer", "tutorials", "how-to"]
+description: "Step-by-step guide to update system instructions and function tools mid-conversation in the Gemini API without breaking the prompt cache."
+pubDate: 2026-12-04T09:00:00
+heroImage: "https://images.unsplash.com/photo-1780253256194-34e5867ccb8c?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["gemini", "ai-tools", "tutorials", "developer"]
 noindex: false
 ---
 
-Long-running Gemini agents often need new rules or different tools after the first turn. Until December 3, 2026, changing the top-level system instruction or tools list forced a full reprocess and broke the prompt cache. The Interactions API now supports a `system_input` step that appends instructions or tool updates while earlier turns stay cached.
+Google released mid-conversation system instructions for the Gemini API on December 3, 2026. Developers can now add or change rules and function tools during a long session while earlier conversation turns stay cached. This removes the need to rewrite the full system instruction or resend history.
 
-This feature is in public preview on the v1beta endpoint for all Gemini 4 models (neon, carbon, hydrogen). Tokens in the new step bill at standard input rates. Cached tokens from previous turns still receive the discounted rate. Support for Gemini Enterprise Agent Platform is planned.
+The feature lives in the Interactions API under the v1beta endpoint. It works with all Gemini 4 models, including Neon, Carbon, and Hydrogen. Each new instruction carries the same weight as the original system instruction and takes precedence over user messages.
 
-## Why mid-conversation updates matter
+![Developer typing code on a laptop](https://images.unsplash.com/photo-1780253256194-34e5867ccb8c?auto=format&fit=crop&w=800&q=80)
 
-Agents that run for dozens of turns hit changing constraints. A support bot may learn an account is under billing review. An ops assistant may receive a deployment freeze. Putting the new rule in a user message weakens its authority. Rewriting the system instruction invalidates the entire prefix and raises cost and latency.
+## Why This Feature Matters
 
-`system_input` carries the same weight as the original system instruction. It takes precedence over user messages. The original instruction and every prior `system_input` remain in context. When rules conflict, the model favors the most recent one.
+Long-running agents often need rule changes mid-session. A user logs in, a budget limit appears, or a service goes offline. Before this update, two options existed.
 
-![Developer focused on code at a dual-monitor setup](https://images.unsplash.com/photo-1730130054404-c2bd8e7038c2?auto=format&fit=crop&w=800&q=80)
+You could place the new rule inside a user message. The cache stayed intact, but the rule had less authority and users could try to override it. Or you rewrote the top-level system instruction or tools list. That gave full weight, yet it invalidated the prompt cache and forced the model to reprocess every prior turn.
 
-## Set up the client
+The new system_input step solves both problems. It appends at the current turn boundary. Earlier tokens remain identical, so the cache stays valid. Tokens inside the new step bill at the normal input rate.
 
-Use the Google GenAI SDK with the v1beta API version. Keep the same top-level `system_instruction` and tools list on every call so the prompt prefix stays cacheable.
+## How to Send a Mid-Conversation Instruction
+
+Use the Interactions API client. Keep the original system_instruction unchanged on every call. Pass the previous interaction ID, then place one system_input step directly before the user_input step.
+
+Here is a Python example that adds a deployment freeze rule:
 
 ```python
 from google import genai
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 system_instruction = "You are an infrastructure troubleshooting assistant."
-```
 
-You need a Gemini API key with access to Gemini 4 models. The feature works only with models that support the Interactions API on v1beta.
-
-## Send a system instruction mid-conversation
-
-Start a normal turn. Then chain the next turn with `previous_interaction_id` and place one `system_input` step immediately before `user_input`.
-
-```python
 turn1 = client.interactions.create(
   model="gemini-4-neon",
   system_instruction=system_instruction,
@@ -74,141 +70,52 @@ turn2 = client.interactions.create(
 print(turn2.output_text)
 ```
 
-The model now refuses the deploy command and suggests diagnostics instead. Each `system_input` appears as its own step when you call `client.interactions.get(id=turn2.id)`. This makes the full trace easy to audit.
+The model now follows the freeze rule even though the user asked for a deploy command. The original system instruction and all earlier turns remain in context.
 
-Rules that cover different topics stay active together. Only send text in the content array. One `system_input` per turn. It must sit directly before `user_input`. Violations return HTTP 400.
+![Hands typing on a keyboard with computer screens](https://images.unsplash.com/photo-1759662011366-8a743eae9649?auto=format&fit=crop&w=800&q=80)
 
-## Update function tools without breaking the cache
+## Updating Function Tools
 
-Tool declarations live at the start of the prompt. Changing the top-level tools list between turns invalidates the cache. Leave the original tools list unchanged and use `added_tools` and `removed_tools` inside `system_input`.
+You can also add or remove function tools without touching the top-level tools list. Keep the original tools declaration the same on every request. Inside system_input, use added_tools and removed_tools.
 
-Only function tools are supported. MCP server tools cannot be added or removed this way.
+Only function tools are supported. MCP server tools cannot be changed this way. The API processes removed_tools before added_tools in the same step.
 
-```python
-tools = [
-  {
-    "type": "function",
-    "name": "get_store_hours",
-    "description": "Look up opening hours for a store.",
-    "parameters": {
-      "type": "object",
-      "properties": {"store_id": {"type": "string"}},
-      "required": ["store_id"],
-    },
-  },
-  {
-    "type": "function",
-    "name": "issue_refund",
-    "description": "Refund an order.",
-    "parameters": {
-      "type": "object",
-      "properties": {"order_id": {"type": "string"}},
-      "required": ["order_id"],
-    },
-  },
-]
+If you retrieve the interaction later with client.interactions.get, every system_input appears in order alongside user and model steps. This gives a clear audit trail.
 
-turn1 = client.interactions.create(
-  model="gemini-4-neon",
-  input="Hi, I have a question about my order.",
-  tools=tools,
-)
+## Rules and Limits
 
-turn2 = client.interactions.create(
-  model="gemini-4-neon",
-  previous_interaction_id=turn1.id,
-  tools=tools,
-  input=[
-    {
-      "type": "system_input",
-      "content": [
-        {
-          "type": "text",
-          "text": (
-            "This account is under billing review. Explain "
-            "that refunds are paused and offer to escalate."
-          ),
-        }
-      ],
-      "removed_tools": [{"type": "function", "name": "issue_refund"}],
-      "added_tools": [
-        {
-          "type": "function",
-          "name": "create_escalation_ticket",
-          "description": "Escalate a billing review issue to support.",
-          "parameters": {
-            "type": "object",
-            "properties": {"order_id": {"type": "string"}},
-            "required": ["order_id"],
-          },
-        }
-      ],
-    },
-    {
-      "type": "user_input",
-      "content": [{"type": "text", "text": "Refund order 12345."}],
-    },
-  ],
-)
-print(turn2.output_text)
-```
+Send at most one system_input per turn. Place it directly before user_input. Do not send it alone or while returning a function result. Break these rules and the API returns HTTP 400.
 
-The API processes `removed_tools` before `added_tools`, so you can replace a tool definition in place. Tool updates remain in effect until a later `system_input` changes them. Always authorize function calls on your backend. Do not place untrusted user content inside `system_input`.
+Instructions accumulate. Non-conflicting rules stay active together. When two instructions conflict, the newest one wins. To reverse a rule, send a new system_input that explicitly cancels it.
 
-![Close-up of a developer typing on a laptop](https://images.unsplash.com/photo-1780253256194-34e5867ccb8c?auto=format&fit=crop&w=800&q=80)
-
-## Practical use cases
-
-Session-dependent constraints work well. Apply a spending limit or jurisdiction rule once the model discovers it. Re-emphasize formatting or policy rules deep in a long conversation so they do not fade.
-
-Dynamic permissions are another fit. Enable write tools after the user completes authentication, then remove them when the session returns to read-only mode. If a downstream service goes offline, remove the related tool and add a short note so the model can explain the limitation.
-
-For large tool catalogs, start with a small set and add more only when the task needs them. This keeps the initial prompt shorter and still preserves the cache.
-
-## Pricing and rules to remember
-
-There is no extra fee. Tokens inside `system_input` count as normal input tokens for the model you call. Earlier conversation turns remain eligible for cached-token rates because the prefix does not change.
-
-Key constraints:
-
-- Send at most one `system_input` per turn.
-- Place it directly before `user_input`.
-- Do not send it alone or while returning a function result.
-- Content must be text only.
-- Function tools only for add/remove.
-
-If you break any rule the API returns HTTP 400. Keep the top-level `system_instruction` and tools identical across turns.
-
-See our related guide on [using the Interactions API with Gemini 4 Argon for coding](/blog/how-to-use-gemini-4-argon-interactions-api-coding/) for more multi-turn patterns.
-
-## Watch a related overview
-
-This video covers the broader Interactions API, including server-side history and tool use:
+The feature is in public preview. The API surface may change before general availability. Enterprise agent platform support is announced but has no date yet.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/aZgH_wnmedQ"
-    title="The Gemini Interactions API"
+  <iframe src="https://www.youtube.com/embed/iK-JE0ZbCfg"
+    title="Access all Gemini models with the Interactions API"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Tips for production agents
+## Practical Tips
 
-State what changed when you add a new rule. The model sees the full history of instructions, but an explicit note reduces ambiguity. Retrieve the interaction after important turns and log the steps array for debugging.
+Start every long agent session with a clear top-level system instruction. Add mid-conversation updates only for temporary constraints or new permissions.
 
-Test conflict resolution. Create two opposing rules and confirm the later one wins. Monitor cache hit rates in your billing reports. Because the prefix stays stable, you should see high cache utilization on long sessions.
+Test cache behavior in Google AI Studio before production. Confirm that earlier turns still receive cached-token rates after a system_input.
 
-Handle errors cleanly. A 400 usually means the placement or count of `system_input` is wrong. Check the model ID and API version first. Store the interaction ID so you can resume or inspect later.
+For Android apps that call Gemini through Firebase AI Logic, the same pattern applies once the client SDK supports the Interactions API updates. See our guide on [adding Gemini 4 Hydrogen to Android with Firebase AI Logic](/blog/add-gemini-4-hydrogen-android-firebase-ai-logic/) for the base setup.
+
+Keep authorization checks on your backend. The model may suggest a tool call, but only your server decides whether it executes.
 
 ## Conclusion
 
-Mid-conversation system instructions let agents adapt rules and tools without sacrificing the prompt cache. Use `system_input` on the v1beta Interactions API with Gemini 4 models, keep the top-level instruction stable, and authorize every function call yourself. The feature is available in public preview as of December 3, 2026.
+Mid-conversation system instructions let agents adapt without paying the full cost of a cache miss. Pass the previous interaction ID, keep the original system instruction, and insert one system_input step before the next user message. Function tools update the same way with added_tools and removed_tools.
 
-Start with a simple instruction change, then add tool updates once the pattern is stable. The combination of preserved cache and system-level authority makes long-running agents more practical and cheaper.
+The preview is available now on the v1beta Interactions API for every Gemini 4 model. Developers building long-running agents can start using it today.
 
 ## Sources
 
-- [Introducing mid-conversation instructions in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/)
-- [Interactions API overview](https://ai.google.dev/gemini-api/docs/interactions-overview)
-- [Gemini API documentation](https://ai.google.dev/gemini-api/docs)
+- [Mid-conversation system instructions in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/) — Google Blog, December 3, 2026
+- [Mid-conversation system instructions documentation](https://aistudio.google.com/docs/mid-conversation-instructions) — Google AI Studio
+- [Interactions API overview](https://ai.google.dev/gemini-api/docs/interactions) — Google AI for Developers
