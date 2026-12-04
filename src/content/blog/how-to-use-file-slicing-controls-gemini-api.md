@@ -1,85 +1,67 @@
 ---
-title: "How to Use File Slicing Controls in the Gemini API"
-description: "Cut token costs with Gemini API file slicing: select pages, sheets, and clips from PDFs, Office files, audio, and video. Step-by-step Python examples."
-pubDate: 2026-11-27T16:30:00
-heroImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "ai-tools", "tutorials", "how-to", "developer"]
+title: "How to Use File Slicing Controls in Gemini API"
+description: "Cut token costs with Gemini API file slicing. Learn to process specific PDF pages, spreadsheet ranges, and video clips server-side."
+pubDate: 2026-12-04T16:00:00
+heroImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "tutorials", "gemini", "developer"]
 noindex: false
 ---
 
-Agents that process long PDFs, multi-tab workbooks, or hour-long recordings used to burn tokens on every page and every second. Google fixed that on November 23, 2026, with native file slicing controls in the Gemini API.
+Google added native file slicing controls to the Gemini API on November 23, 2026. You can now upload a large PDF, Word document, spreadsheet, audio, or video once, then ask the model to inspect only the pages, cells, or time segments you need.
 
-You upload a file once through the Files API. Then you tell the model exactly which pages, cell ranges, or time segments to inspect. Tokens are billed only for the slices Gemini actually sees. Early tests from LiteLLM showed 67 percent fewer prompt tokens on PDFs and 33 percent fewer on workbooks.
+Tokens are billed only for the slices Gemini actually sees. This removes the need to run local PDF renderers or ffmpeg in your agent harness.
 
-This guide shows how to use the controls with the official Python SDK, including a skim-then-zoom pattern that keeps costs low while preserving detail where it matters.
+## Why file slicing matters
 
-## What file slicing supports
+Knowledge work often lives in 300-page reports, multi-tab workbooks, and hour-long recordings. Sending the entire file wastes tokens and slows responses.
 
-The feature works across all Gemini 4 models (Carbon, Neon, Hydrogen, Argon) and also Gemini 3 models for documents. It covers:
+Previously, developers flattened files to text or pre-sliced them locally. The new controls handle slicing, rendering, and tokenization on Google's servers.
 
-- PDFs, Word, PowerPoint, and OpenDocument text/slides: page ranges (`start_page`, `end_page`), resolution (low/medium/high), and layers (`page_text` or `page_image`).
-- Spreadsheets (`.xlsx`, `.xls`, `.ods`): sheet index and A1-style cell ranges (`visible_cells`), plus data, formula, or visual layers.
-- Video: start/end offsets, frame rate, resolution, and layers (transcript, frames, or audio).
-- Audio: time interval offsets.
+The feature works across all Gemini 4 models in Google AI Studio and the Gemini platform. Existing file size and page limits still apply to the uploaded file.
 
-Limits still apply to the full uploaded file (50 MB, up to 2,000 pages for Office files, 1,000 for PDFs). Slicing happens server-side, so you avoid local PDF rendering or ffmpeg work.
-
-![Laptop showing code next to stacked documents](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80)
-
-## Set up the SDK
-
-Install the latest `google-genai` package and set your API key:
-
-```bash
-pip install -U google-genai
-export GEMINI_API_KEY="your-key-here"
-```
-
-Use the Interactions API. Initialize the client normally; slicing parameters go inside the input content blocks.
+![Laptop showing code and data charts on a desk](https://images.unsplash.com/photo-1763568258367-1c52beb60be7?auto=format&fit=crop&w=800&q=80)
 
 ## Upload once, slice across turns
 
-Upload the file with the Files API. Reuse the returned URI in later calls or even inside tool results.
+Use the Files API to upload the file. Reuse the returned URI in later requests or even inside function responses.
+
+Here is the official skim-then-zoom pattern from the Google blog. It first extracts text cheaply across the whole document, then zooms into one page at high resolution:
 
 ```python
 from google import genai
 
 client = genai.Client()
-doc = client.files.upload(file="quarterly_report.pdf")
-print(doc.uri)  # reuse this
-```
+doc = client.files.upload(file="quarterly_report.docx")
 
-## Skim cheaply, then zoom in
-
-A practical pattern is to first extract text from every page (cheap), locate the relevant section, then request a high-resolution image of only those pages.
-
-```python
-# Skim as text
+# 1. Skim the whole document cheaply as extracted text.
 skim = client.interactions.create(
     model="gemini-4-hydrogen",
     input=[
         {
             "type": "document",
             "uri": doc.uri,
-            "mime_type": "application/pdf",
+            "mime_type": doc.mime_type,
             "processing": {
                 "type": "static",
                 "page_options": {"content_layers": ["page_text"]},
             },
         },
-        {"type": "text", "text": "Which page contains the revenue bridge chart?"},
+        {
+            "type": "text",
+            "text": "Which page has the revenue bridge chart?",
+        },
     ],
 )
 print(skim.output_text)
 
-# Zoom on page 3 at high resolution
-zoom = client.interactions.create(
+# 2. Zoom into the target page at high resolution (reusing the same URI).
+detail = client.interactions.create(
     model="gemini-4-neon",
     input=[
         {
             "type": "document",
             "uri": doc.uri,
-            "mime_type": "application/pdf",
+            "mime_type": doc.mime_type,
             "resolution": "high",
             "processing": {
                 "type": "static",
@@ -90,78 +72,63 @@ zoom = client.interactions.create(
                 },
             },
         },
-        {"type": "text", "text": "Describe the revenue bridge chart and its footnotes."},
+        {
+            "type": "text",
+            "text": "Read the revenue bridge chart and footnotes on page 3.",
+        },
     ],
 )
-print(zoom.output_text)
+print(detail.output_text)
 ```
 
-The first call sees only extracted text. The second call bills only the tokens for one high-resolution page image.
+Pages are one-indexed and inclusive. When you omit processing options, documents default to layout-preserving page images.
 
-## Slice spreadsheets and media
+## Controls for different file types
 
-For a workbook, target a specific sheet and cell range:
+Documents and slides (PDF, Office, OpenDocument) accept:
 
-```python
-{
-    "type": "document",
-    "uri": workbook.uri,
-    "processing": {
-        "type": "static",
-        "spreadsheet_options": {
-            "sheet_index": 2,
-            "visible_cells": "A1:H40",
-            "content_layers": ["data", "formulas"],
-        },
-    },
-}
-```
+- `start_page` and `end_page` for the page range
+- `resolution` of low, medium, or high
+- `content_layers` of `page_text` or `page_image`
 
-For video, clip a short segment:
+Spreadsheets (.xlsx, .xls, .ods) accept:
 
-```python
-{
-    "type": "video",
-    "uri": video.uri,
-    "processing": {
-        "type": "static",
-        "start_offset": "420s",
-        "end_offset": "455s",
-        "fps": 2.0,
-        "content_layers": ["frames", "audio"],
-    },
-}
-```
+- `sheet_index` for the worksheet tab
+- `visible_cells` for the cell range (for example C3:F40)
+- Resolution and content layers of data, formulas, or visuals
 
-You can return these sliced blocks inside a `function_result` so an agent decides the next range itself. The model automatically receives total page counts and sheet names, so it can request narrower slices on later turns.
+Video supports time offsets (`start_offset`, `end_offset`), fps, resolution (low or high), and layers for transcript, frames, or audio. Audio uses the same time offsets.
 
-![Developer workspace with code on screen](https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80)
+You can place the same processing options inside a function response so an agent can request specific slices after its own tool calls.
 
-## Tips for lower token use
+![Close-up of a laptop keyboard and screen with code](https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80)
 
-- Prefer `page_text` or transcript layers for discovery, then switch to high-resolution images only for the pages that need visual detail.
-- Keep frequent small tools undeferred if you also use Tool Retrieval; pair both features for large agent systems.
-- Measure actual token counts in your traffic. Defaults process more than a requested slice when options are omitted.
-- Reuse the same Files API URI across an entire conversation or agent loop.
+## Practical tips for lower costs
 
-If you are building multi-step agents, see our guide to [building your first agent with ADK](/blog/build-first-agent-adk-agents-cli-gemini-platform/).
+Start with `page_text` or a transcript to locate the relevant section. Switch to high-resolution images only for charts, tables, or dense layouts that need visual detail.
+
+Reuse the same Files API URI across turns. This keeps the conversation cache intact and avoids re-uploading.
+
+For agent workflows, return the URI plus the processing options from a tool. The model can then decide which slice to request next without local preprocessing.
+
+File size and page limits apply to the original upload, not the slice. Plan for that when dealing with very large source files.
+
+## Related reading
+
+If you are building real-time voice agents, see our guide to [starting a Gemini 4 Live session in AI Studio and the API](/blog/how-to-start-gemini-4-live-session-ai-studio-api/).
+
+File slicing pairs well with the Interactions API for multi-turn document workflows.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/mVXrdvXplj0"
-    title="Function calling with the Gemini API"
+  <iframe src="https://www.youtube.com/embed/3C9K7B1dnGw"
+    title="Gemini API File Slicing Controls: Menos tokens y más eficiencia"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Conclusion
-
-File slicing controls turn large multimodal files into targeted, pay-only-for-what-you-inspect inputs. Upload once, skim with text layers, then zoom with high-resolution slices. The pattern works today in Google AI Studio and the Gemini platform across all Gemini 4 models.
-
-Start with a single PDF or workbook in your existing agent and compare token usage before and after. The savings compound quickly once agents start chaining multiple files.
-
 ## Sources
 
-- Google blog: Introducing file slicing controls in the Gemini API (November 23, 2026)
-- Google AI Studio documentation on document processing and file inspection options
-- Google for Developers announcement and customer reports (Vercel, LiteLLM)
+- [Introducing file slicing controls in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/) — Google Blog, November 23, 2026
+- [Document understanding (Interactions API)](https://ai.google.dev/gemini-api/docs/document-processing) — Google AI for Developers
+- [Gemini API Files documentation](https://ai.google.dev/gemini-api/docs) — Google AI for Developers
