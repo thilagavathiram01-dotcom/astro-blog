@@ -1,82 +1,97 @@
 ---
 title: "How to Use Gemini 4 Neon in Google Search AI Mode"
-description: "Step-by-step guide to switch to Gemini 4 Neon in AI Mode on Google Search for deeper multi-step analysis. For Pro and Ultra users."
-pubDate: 2026-12-06T10:00:00
-heroImage: "https://images.unsplash.com/photo-1745674684463-62f62cb88d4c?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "google", "tutorials", "ai-tools"]
+description: "Step-by-step guide to select Gemini 4 Neon in Google Search AI Mode for Pro and Ultra subscribers. Get deeper analysis on multi-step questions."
+pubDate: 2026-12-07T12:00:00
+heroImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "gemini", "google", "tutorials", "how-to"]
 noindex: false
 ---
 
-Google AI Pro and Ultra subscribers can now select Gemini 4 Neon directly inside AI Mode in Google Search. The rollout started around 4 December 2026 and is global. AI Mode still defaults to Gemini 4 Hydrogen for everyday questions. Neon is labeled “Deeper analysis” and is aimed at tougher, multi-step queries that need clearer structure, fresher web context, and direct answers with links.
+Google Search AI Mode now lets paid subscribers choose Gemini 4 Neon for tougher questions. Neon brings stronger reasoning to live web results without leaving the search bar. Free users stay on the default Gemini 4 Hydrogen model.
 
-This guide shows who can access it, the exact steps to switch models on mobile and desktop, when Neon is worth using, and practical tips for better results. All details come from Google’s announcements and confirmed reports.
+This guide shows exactly how to switch models if you have Google AI Pro or AI Ultra. It covers the steps on mobile and desktop, what to expect from Neon, and how it fits with other AI Mode tools.
 
-## Who gets Gemini 4 Neon in AI Mode
+## Who can use Gemini 4 Neon in AI Mode
 
-Only Google AI Pro and Google AI Ultra subscribers see Neon (and Carbon) in the Search model menu. Free accounts stay on Gemini 4 Hydrogen. Google has described the rollout as global for eligible plans; the option may appear in stages, so check again if it is missing after a day or two.
+Only Google AI Pro and Google AI Ultra subscribers see Neon as an option. The rollout started around December 4, 2026, and Google says it is global. Free accounts keep Hydrogen as the default for everyday help.
 
-The model menu in AI Mode now lists three choices:
-- 4 Hydrogen · Everyday help (default for everyone)
-- 4 Neon · Deeper analysis (Pro and Ultra)
-- 4 Carbon · Most complex work (Pro and Ultra)
+Neon sits between Hydrogen and Gemini 4 Carbon in the model menu. Hydrogen handles quick lookups. Neon targets multi-step questions that need clearer analysis and fresh links. Carbon is for the most complex work, often with tighter limits.
 
-Robby Stein, VP of Product for Google Search, noted that Neon provides fast help on tougher multi-step questions, with responses that are direct and clear and that include fresh information plus links to the web.
+Search VP Robby Stein described Neon answers as direct and clear, with current information and links back to the web.
 
-![Laptop screen showing a search interface](https://images.unsplash.com/photo-1745674684539-d90293d659a9?auto=format&fit=crop&w=800&q=80)
 
-## Step-by-step: switch to Neon in AI Mode
 
-You can switch from the Google app or any desktop browser (Chrome, etc.). The steps are the same on phone and computer.
+![Person working on a laptop in a modern workspace](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80)
 
-1. Sign in with the Google account that has your AI Pro or Ultra plan.
-2. Open Google Search (google.com or the Google app).
-3. Tap or click the “+” button in the search bar.
-4. In the menu that opens, look under Models.
-5. Select “4 Neon · Deeper analysis.” A check mark confirms the choice.
-6. Search automatically moves into AI Mode once you pick the model.
 
-That is the full switch. No extra settings or app updates are required beyond being signed in with an eligible plan. If the Neon option is not listed yet, wait for the staged rollout or confirm your subscription status in your Google account.
 
-## When to use Neon instead of Hydrogen
+## How to select Gemini 4 Neon in Search
 
-Hydrogen remains the faster, lower-cost default for simple lookups, quick facts, and everyday questions. Switch to Neon when the query involves multiple steps, comparison, analysis of documents or data, or when you want more structured reasoning with current web sources.
+Follow these steps on any device where you are signed in with your Pro or Ultra account.
 
-Examples that benefit from Neon:
-- Comparing product specs across several sources and then filtering by budget or features.
-- Summarizing a long public report or multi-page document and extracting key numbers with links.
-- Planning a multi-part research question (for example, “What are the main causes of X, what recent studies say, and which policy options have evidence”).
+1. Open Google Search in a browser or the Google app.
+2. Make sure you are signed in to the account that has your paid plan. Check the profile icon if you use multiple accounts.
+3. Tap or click the + button in the search bar. This opens the attachment and tools menu.
+4. Scroll to the Models section. You will see options labeled with short descriptions.
+5. Select "4 Neon · Deeper analysis". A checkmark confirms the choice.
+6. Type your question and press enter or the search button. Search switches to AI Mode automatically once you pick a model.
 
-Neon keeps a 1-million-token context window in supported surfaces and is positioned between Hydrogen (everyday) and Carbon (hardest long-horizon work). In Search AI Mode the practical difference is clearer multi-step answers with inline links rather than raw model speed.
+The same + menu works on desktop Chrome, mobile browsers, and the Google app. If Neon does not appear yet, wait a day or two. Rollouts reach accounts in stages.
 
-![Person working at a laptop with notes](https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80)
+## What changes when you pick Neon
 
-## Tips for clearer results with Neon in Search
+AI Mode still defaults to Hydrogen for speed on simple queries. Selecting Neon keeps you in the same conversational interface. You get the benefit of Neon’s reasoning on questions that span multiple steps, such as comparing options, summarizing research, or planning a process.
 
-- Be specific about the outcome. Instead of “tell me about electric cars,” try “compare range, charging time, and real-world cost for three mid-size EVs released in 2025–2026, with source links for each claim.”
-- Attach files or paste excerpts when the question depends on particular documents. Neon handles uploads more precisely than lighter models for analysis tasks.
-- Ask for links and structure. Phrases like “include inline links to primary sources” or “format as a short table then a summary” help the response stay useful.
-- Stay on the same model for the thread. Once you select Neon, that conversation continues with it even if you return later.
-- Combine with Favorites. Sites you mark as Favorites (the updated Preferred Sources feature) can appear with a blue badge in AI Mode answers. See our earlier guide on [adding the Google Preferred Sources button](/blog/add-google-preferred-sources-button/) if you publish content.
+Responses include links to source pages so you can verify details. This matches the style of other AI Mode answers while using a model built for deeper analysis. Neon launched in November 2026 with a 1 million-token context window and strong performance on reasoning benchmarks.
+
+If you also use Personal Intelligence features, Neon works with connected apps such as Google Drive. See our guide on [connecting Google Drive to AI Mode Personal Intelligence](/blog/connect-google-drive-ai-mode-personal-intelligence/) for the full setup.
+
+
+
+![Smartphone showing a search interface on a keyboard](https://images.unsplash.com/photo-1762340277299-6addc78d0548?auto=format&fit=crop&w=800&q=80)
+
+
+
+## Tips for better Neon results in AI Mode
+
+Write clear, multi-part questions. Instead of a single keyword, describe the goal, any constraints, and the format you want. Neon handles these better than the default model.
+
+Follow up in the same thread. AI Mode keeps context, so you can refine the answer or ask for more detail without starting over.
+
+Check the sources. Neon pulls fresh web information, but you should open the linked pages for important decisions.
+
+Switch back to Hydrogen for quick facts. The model menu lets you change at any time. Carbon remains available for the hardest research tasks if your plan includes higher limits.
+
+If the option is missing, confirm you are on the correct account and that your subscription is active. Restart the app or clear the browser cache if the menu looks outdated.
+
+## When to use Neon versus other models
+
+Use Hydrogen for everyday lookups such as weather, quick definitions, or simple directions. It is the fastest and available to everyone.
+
+Choose Neon when the question needs steps, comparisons, or synthesis of several sources. Examples include planning a trip with constraints, analyzing product options, or drafting an outline from recent news.
+
+Reserve Carbon for the longest or most technical work. Google positions it for the most complex tasks, and usage may have stricter daily caps on some plans.
+
+This choice is unique to AI Mode in Search. The Gemini app has its own model picker where Neon is also available for Pro and Ultra users.
+
+## Conclusion
+
+Gemini 4 Neon gives Google AI Pro and Ultra subscribers a stronger option inside Search AI Mode. The switch takes a few taps on the + button, and Search moves into AI Mode automatically.
+
+Start with a multi-step question you would normally research across several pages. Compare the response to what Hydrogen produces on the same prompt. Most users will find Neon useful for work that benefits from clearer structure and up-to-date links.
+
+The feature continues to roll out, so check the Models menu if it is not visible today.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/JvIcxJIzonA"
-    title="How to Use Gemini 4 Neon in Gemini"
+  <iframe src="https://www.youtube.com/embed/9g0cyeNwwFA"
+    title="Gemini 4 Neon Is Now in Google AI Mode"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## What does not change
-
-AI Mode still defaults to Hydrogen for new searches unless you pick another model. Free users do not gain access through this rollout. Carbon remains available to the same paid plans for the most complex work, with the usual plan limits. No public change to pricing was announced for Pro or Ultra specifically for Search.
-
-## Conclusion
-
-Gemini 4 Neon gives Pro and Ultra subscribers a practical middle option inside Google Search AI Mode: deeper multi-step analysis without always jumping to the heaviest model. Sign in, open the “+” menu, select 4 Neon under Models, and the search switches to AI Mode. Use it for questions that need structure, current sources, and clear links; keep Hydrogen for quick everyday lookups. The option is rolling out now, so check the model menu if you do not see it immediately.
-
 ## Sources
 
-- Google / News from Google and Robby Stein announcements on X (4 December 2026)
-- 9to5Google, “Gemini 4 Neon now available for AI Mode in Google Search” (4 December 2026)
-- Google blog on Gemini 4 Neon (November 2026 model introduction)
-- Confirmed reports from Chrome Geek, ShiftDelete.Net, and Business Upturn (December 2026)
+- 9to5Google: [Gemini 4 Neon now available for AI Mode in Google Search](https://9to5google.com/2026/12/04/gemini-4-neon-now-available-for-ai-mode-in-google-search/) (December 4, 2026)
+- Google blog: [Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) (November 18, 2026)
+- Robby Stein confirmation via multiple reports citing his X post on the Search rollout
