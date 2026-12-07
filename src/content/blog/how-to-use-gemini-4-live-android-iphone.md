@@ -9,7 +9,15 @@ noindex: false
 
 Google rolled out Gemini 4 Live on December 2, 2026. The new native audio model responds more than three times faster than Gemini 3.8 Live, with time to first audio dropping to 0.39 seconds. It also adds optional high thinking for multi-step tasks, more than 2,000 voices, local accent options, and proactive video for developers.
 
-This guide shows how to start using Gemini 4 Live in the Gemini app on Android and iPhone. You will learn the basic steps, how to share your camera or screen, how to switch voices, and practical tips for better results.
+This guide shows how to start using Gemini 4 Live in the Gemini app on Android and iPhone. You will learn the basic steps, how to share your camera or screen, how to switch voices, how Live Translate works, and practical tips for better results in everyday use.
+
+## Why Gemini 4 Live Feels Different
+
+Previous Live models often paused while they processed complex requests. Gemini 4 Live keeps the conversation going. When a request needs multi-step tool use, the model acknowledges you right away and continues speaking while the work finishes in the background.
+
+At the high thinking level it reaches 79.6% on the Tau Voice v2 benchmark, up from 65.1% on Gemini 3.8 Live. Everyday users notice the difference as shorter silences and more reliable follow-through on multi-part questions.
+
+The same model also brings new local accent voices for users in the United States, United Kingdom, India, Indonesia, South Korea, and Brazil. These voices are available directly in the Gemini app voice picker.
 
 ## Update the Gemini App First
 
@@ -17,7 +25,7 @@ Gemini 4 Live rolls out gradually. Update the app so your account can receive th
 
 On Android, open the Play Store, search for Gemini, and tap Update if available. On iPhone, open the App Store, tap your profile picture, and update Gemini. Sign in with your Google account after the update.
 
-The upgrade may take a few days to reach every account even after you update the app. If Live still feels like the previous version, check again later.
+The upgrade may take a few days to reach every account even after you update the app. If Live still feels like the previous version, check again later or restart the app.
 
 ![Person smiling while talking on a smartphone](https://images.unsplash.com/photo-1758611970051-69f179d83cba?auto=format&fit=crop&w=800&q=80)
 
@@ -30,7 +38,7 @@ Once the app is updated, starting a voice chat takes only a few taps.
 3. Speak naturally. You do not need to tap anything between turns.
 4. Interrupt at any time if you want to change direction. Gemini 4 Live handles interruptions the same way a normal conversation does.
 
-The model can now keep the conversation moving while it works on longer tasks in the background. At higher thinking levels it scores 79.6% on Tau Voice v2, up from 65.1% on the previous Live model.
+You can ask for step-by-step help, summaries, or quick facts. Try saying “Walk me through making a simple pasta sauce, one step at a time” and notice how the model keeps the dialogue flowing.
 
 ## Share Your Camera or Screen
 
@@ -39,8 +47,11 @@ Gemini Live can see what you see. This helps with questions like “What plant i
 1. Start a Live conversation.
 2. Tap the camera button to share your rear or front camera, or the screen-share button to share your display.
 3. Point the camera at the object or screen you want help with and ask your question.
+4. Move the camera slowly if the model asks for a clearer view.
 
 For developers, Google AI Studio and the Gemini Live API also offer proactive video. The model can watch a live camera or screen feed and speak up when the scene changes. Everyday users get the standard camera and screen share features inside the Gemini app.
+
+Aira, a service that helps blind and low-vision users, is already testing the proactive video feature to describe surroundings and identify objects as they enter the frame.
 
 ![Man wearing headphones while using a phone](https://images.unsplash.com/photo-1631642130860-4ee662475333?auto=format&fit=crop&w=800&q=80)
 
@@ -48,7 +59,9 @@ For developers, Google AI Studio and the Gemini Live API also offer proactive vi
 
 Gemini 4 Live adds new voices with local accents for users in the United States, United Kingdom, India, Indonesia, South Korea, and Brazil. You can switch voices directly in the Gemini voice picker.
 
-Open a Live session, then look for the voice selector. Try different options until you find one that sounds natural for your region. The expanded library includes more than 2,000 preset voices overall, plus custom voice replication for paid developers.
+Open a Live session, then look for the voice selector. Try different options until you find one that sounds natural for your region. The expanded library includes more than 2,000 preset voices overall, plus custom voice replication for paid developers who use the API.
+
+Switching voices mid-conversation is not always seamless, so pick your preferred voice at the start of a session.
 
 ## Use Live Translate in Google Translate
 
@@ -56,15 +69,19 @@ Gemini 4 Live Translate cuts the wait before a spoken translation begins nearly 
 
 Open the Google Translate app on Android or iOS. Start a live translation session and pair any headphones. The feature works globally and does not require a specific device model beyond a recent Translate app update.
 
+In Google Meet, eligible Google AI subscribers can also use speech translation powered by the same model. On the new intelligent eyewear launching December 10, Live Translate starts in the United States and Korea.
+
 ## Tips for Better Results
 
 Keep requests short when you want the fastest replies. For multi-step tasks, the high thinking level improves reliability without long silent pauses.
 
-Speak clearly and stay close to the microphone. Live needs a stable internet connection. If responses feel delayed, check your Wi-Fi or mobile data.
+Speak clearly and stay close to the microphone. Live needs a stable internet connection. If responses feel delayed, check your Wi-Fi or mobile data and try moving closer to your router.
 
 Try camera share for visual questions and screen share when you need help with an app setting. For translation, use headphones to reduce echo during two-way conversations.
 
-If you develop apps, test the model in Google AI Studio. The Live page lets you audition the full voice library and toggle proactive video.
+If you develop apps, test the model in Google AI Studio. The Live page lets you audition the full voice library and toggle proactive video. The model name for the API is gemini-4-live.
+
+Set thinking_level to minimal or omit it for the lowest latency. Use low, medium, or high when you need stronger multi-step reasoning.
 
 ## What Comes Next
 
