@@ -1,122 +1,97 @@
 ---
-title: "How to Use Tap to Share on Android (December 2026)"
-description: "Step-by-step guide to using Tap to Share on Android after the December 2026 expansion. Share photos, contacts, and files easily on more phones."
-pubDate: 2026-12-06T17:00:00
-heroImage: "https://images.unsplash.com/photo-1724323224408-e24e732e56af?auto=format&fit=crop&w=1200&h=630&q=80"
+title: "How to Use Tap to Share on Android Phones in 2026"
+description: "Step-by-step guide to Tap to Share on Android. Share photos, contacts and files by tapping phones together on Pixel, Xiaomi, Oppo and more."
+pubDate: 2026-12-08T12:00:00
+heroImage: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&h=630&q=80"
 tags: ["android", "tutorials", "how-to", "google", "pixel"]
 noindex: false
 ---
 
-Google expanded Tap to Share in the December 2026 Android Drop. You can now send photos, videos, contact cards, and more by bringing two compatible phones together. The feature started on Pixel 6 and newer devices. It now reaches select Xiaomi, Oppo, and Motorola phones too.
+Tap to Share lets you send photos, videos, contact cards, links and files between compatible Android phones by simply holding them together. Google first launched it for Pixel 6 and newer devices in August 2026. The December Android Drop expanded it to select Xiaomi, Oppo and Motorola phones, and added direct support from Google Photos.
 
-This guide shows exactly how to use it. You need NFC enabled on both phones. Both devices must be unlocked. Samsung support is listed as coming soon.
+No menus to dig through. No waiting for a device list to populate. You unlock both phones, bring the tops together until the screens glow, and the transfer starts.
 
-## What is Tap to Share?
+This guide shows exactly how to set it up and use it on supported devices.
 
-Tap to Share is part of Quick Share. It uses NFC and proximity so you skip the share menu and device list. Overlap the tops of two phones with screens facing up. Hold them until the screens glow. Then choose what to send.
+## What Tap to Share Does
 
-It works for contact cards from the home screen. For photos, videos, links, or files, open the content first or use the share sheet. Google Photos now lets you share a photo directly by tapping phones while viewing it.
+Tap to Share builds on Quick Share, Android’s built-in nearby sharing system. NFC detects when two phones touch. Quick Share then handles the actual file or contact transfer over Wi-Fi or Bluetooth.
 
-Received files land in the Files app under Downloads > Quick Share.
+You can exchange contact information from the home screen, or send specific content after opening the share sheet (or directly from Google Photos). Both phones must be unlocked with screens facing up. The feature is on by default for personal accounts.
 
-![Two smartphones placed side by side](https://images.unsplash.com/photo-1727132527153-683df2c70cd6?auto=format&fit=crop&w=800&q=80)
+It does not work with iPhones or with most Android phones that are not on the current supported list. Samsung support is listed as coming soon.
 
-## Which phones support it in December 2026?
+![Hands holding a smartphone](https://images.unsplash.com/photo-1659512245639-60fcfdeeb26c?auto=format&fit=crop&w=800&q=80)
 
-According to Google’s support page and the official Android Drop announcement:
+## Supported Devices
 
-- Pixel 6 and newer (including A-series and Fold models)
-- Xiaomi 17, 17 Ultra, 18 Pro, and 18 Pro Max
+Google’s official list (as of the December 2026 Android Drop) includes:
+
+- Pixel 6 and newer (including A-series, Fold and Pro models)
+- Xiaomi 17, 17 Ultra, 18 Pro and 18 Pro Max
 - Oppo Find X10 and Find X10 Pro
 - Motorola Signature 27
 
-Samsung Galaxy devices are not on the current list. Google says support is coming soon. Some reports indicate it appears in the One UI 9.5 beta on certain S26 models.
+Samsung Galaxy devices are expected later. Check Settings > Google > Quick Share on your phone, or Google’s support page, for the latest list. Both phones need the feature and NFC turned on.
 
-Both phones must support the feature. It does not work with iPhones. It is unavailable for apps running in a Work Profile.
+For related Android 17 changes, see our guide to the [Android 17 December update with color customization and Auracast](/blog/android-17-december-update-color-auracast-guide/).
 
-For more on the broader Android 17 December updates, see our guide to the [Android 17 December color and Auracast changes](/blog/android-17-december-update-color-auracast-guide/).
+## How to Share Contact Information
 
-## How to share a contact card
-
-1. Unlock both phones.
+1. Unlock both phones and make sure NFC is enabled (search for “NFC” in Settings).
 2. Stay on the home screen on both devices.
-3. Overlap the top edges of the phones so screens face up and are visible.
-4. Hold them together until the edges glow and you hear a confirmation.
-5. Choose which fields from your contact card to share. You can also choose only to receive the other person’s card.
-6. Save the received card to Contacts if you want.
+3. Overlap the top portions of the phones with screens facing up.
+4. Hold them together until the screens glow and a contact card prompt appears.
+5. Choose which fields from your contact card to send (or choose receive-only).
+6. Accept or save the received card on the other phone.
 
-To cancel, simply move the phones apart.
+You can cancel at any time by separating the phones.
 
-## How to share photos, videos, or other content
+## How to Share Photos, Videos, Files and Links
 
-**From the share sheet:**
+1. Enable NFC on both phones and confirm Tap to Share is switched on under Settings > Google > Quick Share.
+2. Open the photo, video, file or link you want to send.
+3. Tap the Share button to open the system share sheet (you do not have to pick Quick Share manually).
+4. Overlap the tops of both unlocked phones, screens facing up.
+5. Keep them together until they glow.
+6. Wait for the other person to accept the request.
 
-1. Open the photo, video, file, or link you want to send.
-2. Tap Share.
-3. Overlap the tops of both unlocked phones with screens facing up.
-4. Hold until they glow.
-5. Wait for the other person to accept the request.
+Received files appear in the Files app under Downloads > Quick Share.
 
-**From Google Photos:**
+![Person holding a smartphone](https://images.unsplash.com/photo-1721988348117-01a350266d26?auto=format&fit=crop&w=800&q=80)
 
-1. Open the photo in Google Photos.
-2. Bring the other compatible phone close and tap.
-3. Confirm the share on the receiving device.
+## Share Directly from Google Photos
 
-**From the Quick Share page:**
+The December update adds a shortcut. Open a photo or video in Google Photos. With the image on screen, bring the other compatible phone close and overlap the tops until both screens glow. The share request appears without opening the share sheet first.
 
-1. Open Quick Share from Quick Settings or Settings > Google > Quick Share.
-2. Select the content.
-3. Overlap the phone tops until they glow.
-4. Accept on the other device.
+This works on the same supported devices listed above.
 
-![Person holding two smartphones](https://images.unsplash.com/photo-1706759755767-526cdaa02109?auto=format&fit=crop&w=800&q=80)
+## Tips and Troubleshooting
+
+- Remove thick cases if the phones do not connect. Try holding them back-to-back if the NFC antenna location differs.
+- Both phones must be unlocked and have NFC, Bluetooth and Wi-Fi available.
+- The feature is disabled by default on managed work profiles.
+- You can turn Tap to Share off at any time in Settings > Google > Quick Share.
+- For contact sharing, decide in advance which fields to include.
+
+If nothing happens, confirm both devices are on the supported list and running a recent Android version (Android 17 recommended for the newest expansions).
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/72e__ymnx10"
-    title="December Android Drop Review - Share moments with tap to share"
+  <iframe src="https://www.youtube.com/embed/MYk6qI7TUTM"
+    title="How To Use Tap To Share On Android - Full Guide"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Requirements and settings
-
-- Both phones must have NFC turned on. Search for NFC in Settings and enable it.
-- Tap to Share is on by default except on managed accounts. To check or turn it off: Settings > Google > Quick Share > Tap to share.
-- Screens must be unlocked.
-- Thick cases can block the signal. Remove them if it fails.
-- Try overlapping more of the phone or tapping back-to-back if the tops do not connect.
-
-## Troubleshooting tips
-
-If nothing happens:
-
-- Confirm both devices are on the supported list.
-- Ensure NFC is on for both.
-- Remove cases and try again.
-- Restart both phones.
-- Make sure you are not using a Work Profile app.
-- Check that the receiving phone is set to accept shares (visibility in Quick Share settings).
-
-Received content is always in Files > Downloads > Quick Share.
-
-## Tips for everyday use
-
-Use it at events to exchange contact details without typing numbers. Share a group photo straight from Google Photos after taking it. Send a link or location quickly when meeting someone.
-
-Because it relies on NFC, keep the phones close and steady for a second or two. Practice the gesture once so the glow appears reliably.
-
-Samsung users can continue using standard Quick Share until the Tap to Share gesture arrives.
-
 ## Conclusion
 
-Tap to Share removes friction from Android-to-Android transfers. The December 2026 expansion brings it to more popular phone lines beyond Pixel. Follow the steps above on a supported device and you can share in seconds.
+Tap to Share removes the friction from nearby transfers. Once NFC is on and both phones are supported, exchanging contacts or media takes seconds instead of minutes of menu navigation.
 
-Check Google’s official supported devices list for updates as more models gain the feature.
+The December 2026 expansion to more brands and the Google Photos shortcut make it more useful for everyday sharing. Keep an eye on Google’s support page for Samsung and further device additions.
 
 ## Sources
 
-- [December Android Drop 2026 announcement](https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/)
-- [Tap to share content with others (Android Help)](https://support.google.com/android/answer/17161144)
-- [Android 17 December release notes](https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/)
+- Google Blog: December Android Drop 2026
+- Google Blog: Share between Android devices with just a tap (August 2026)
+- Google Support documentation on Tap to Share and supported devices
