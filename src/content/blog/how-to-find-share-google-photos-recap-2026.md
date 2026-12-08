@@ -1,98 +1,90 @@
 ---
 title: "How to Find and Share Your Google Photos Recap 2026"
-description: "Step-by-step guide to locate Google Photos Recap 2026 in the app, customize photos and music, share clips, and troubleshoot if missing."
+description: "Locate, customize, and share your Google Photos Recap 2026 on Android and iPhone. Includes eligibility, editing tips, and troubleshooting."
 pubDate: 2026-12-08T14:00:00
 heroImage: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["tutorials", "how-to", "google", "gemini"]
+tags: ["google", "android", "how-to", "tutorials"]
 noindex: false
 ---
 
-Google Photos Recap 2026 started rolling out on December 7. It turns your library into a personalized video story of the year’s moments, stats, and people.
+Google Photos Recap 2026 started rolling out on December 7. It turns your library into a personalized year-in-review with stats, stories, and shareable highlights.
 
 This is the third annual edition. It builds automatically from the photos and videos you took in 2026. You get counts for total moments, selfies, and the people who appeared most often.
 
-If you have Gemini features turned on in Photos, the Recap adds personalized captions and themed stories. One example is a playful look at the career your photos suggest you qualify for.
+Users with Gemini features enabled also receive personalized captions and themed stories. One example is a playful look at the career you might qualify for based on your images.
 
-The feature is available only in the Google Photos app on Android and iOS. It does not appear on the desktop website.
+The feature appears in the Google Photos app on Android and iOS. It is not available on the web or desktop. Rollout continues over the next few days, so not every account sees it immediately.
 
-![Hand holding a smartphone displaying app icons](https://images.unsplash.com/photo-1744900647430-965ccc7a6078?auto=format&fit=crop&w=800&q=80)
+![Smartphone showing a photo gallery on screen](https://images.unsplash.com/photo-1588058365548-9efe5acb8077?auto=format&fit=crop&w=800&q=80)
 
-## Find Your Recap in the App
+## Find Your 2026 Recap
 
-Update Google Photos first. Open the Play Store on Android or the App Store on iPhone and install any available update.
+Update the Google Photos app first. Open the Play Store on Android or the App Store on iPhone and install any available update.
 
-Open the app and sign in to the Google Account that holds your 2026 photos.
+Sign in to the Google Account that holds your 2026 photos. Then follow these steps:
 
-Tap the Photos tab at the bottom. Look at the featured memories carousel at the top of the screen. The 2026 Recap tile sits at the front of that carousel.
+1. Open the Google Photos app.
+2. Tap **Photos** at the bottom of the screen.
+3. Look at the featured memories carousel at the top.
+4. Tap the 2026 Recap tile at the front of the carousel.
 
-Tap the tile to open the story. You can also find it later in the Collections tab.
+You can also find it later in the Collections tab. If notifications are enabled, the app sends a notification when your Recap is ready.
 
-If notifications are enabled for Google Photos, the app sends a notification when your Recap is ready.
+## Eligibility Requirements
 
-## Check Eligibility Requirements
+Google requires a few conditions for a full Recap:
 
-Google lists a few conditions for a full Recap:
-
-- Enough photos and videos from 2026 (exact number is not published)
+- Enough photos and videos from 2026 (exact number not published)
 - Backup turned on for those items
-- Face Groups enabled, with your own face selected
-- Latest version of the Google Photos app
+- Face Groups enabled, with your own face selected as “Me”
+- Latest version of the app
 
-Face Groups live under your profile picture → Photos settings → Privacy. Backup settings are under profile picture → Photos settings → Backup.
-
-Gemini captions require the Gemini features setting turned on inside Photos. That option is available only in select countries.
+If any of these are missing, the Recap may not appear or may be limited. Face Groups can be turned on in Photos settings under Privacy.
 
 ## Customize Before You Share
 
-You can refine the Recap before sharing it.
-
-Tap Edit next to the Share and Save buttons. A bottom sheet lets you:
+Open the Recap and look for the Edit option near Share and Save. You can:
 
 - Swap any photo with another from your library
-- Hide specific moments
-- Prevent photos of certain people from appearing
-- Choose a different soundtrack (featured track is the Austin Millz remix of Bill Withers’ “Lovely Day”)
+- Hide specific moments or remove them
+- Exclude photos of certain people entirely
+- Choose a soundtrack, including the featured Austin Millz remix of Bill Withers’ “Lovely Day”
 
-After changes, select Update my Recap video. Edits can take up to 24 hours to appear.
+Edits can take up to 24 hours to appear. After editing, tap Update my Recap video.
 
-In regions where CapCut is available, you can export to CapCut for further editing with Google Photos templates.
+In regions where CapCut is available, you can export to CapCut for additional templates and social-ready edits. In the US and Canada, an option to export to YouTube Shorts also appears.
 
-Users in the US or Canada can also export the Recap to YouTube Shorts.
+Gemini captions and stories only appear if you have Gemini features turned on in Photos.
 
-![Smartphone showing a colorful gradient screen](https://images.unsplash.com/photo-1721988348117-01a350266d26?auto=format&fit=crop&w=800&q=80)
+![Hands holding a phone displaying photo thumbnails](https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80)
 
-## Share Clips or the Full Video
+## Share and Save
 
-When you share, Google offers two choices: short clips or the full Recap video.
+When you are happy with the Recap, tap Share. You can choose a short clip or the full video. The end of the Recap also includes shareable souvenirs such as short clips and collages made for chats and social posts.
 
-The end of the Recap includes shareable souvenirs—short videos and collages sized for chats and social media.
+Save the Recap to Collections if you want to keep it after December. Google notes that it remains accessible in the December section of your photo grid into the new year, but manual saving is recommended for long-term access.
 
-You can save the Recap to Collections. It remains available through December. After the new year it moves into the December section of your photo grid. Save a copy if you want to keep it longer.
+## Troubleshooting Table
 
-## Troubleshoot If Recap Is Missing
+| Problem | Likely Cause | Fix |
+| --- | --- | --- |
+| Recap tile missing | Rollout not complete or app outdated | Wait a few days, update the app, force-close and reopen |
+| Limited or empty Recap | Too few 2026 photos or backup off | Confirm backup is on and you took photos throughout the year |
+| No personalized stories | Gemini features disabled | Enable Gemini in Photos settings |
+| People missing | Face Groups off or face not labeled | Turn on Face Groups and label your face as Me |
+| Not on desktop | Feature is mobile-only | Use the Android or iOS app |
 
-The rollout began December 7 and continues over the next few days. Different accounts receive it on different days.
+If the Recap still does not appear after several days, double-check the eligibility items above. Google has not published a per-country schedule.
 
-Work through these steps if the tile does not appear:
-
-1. Wait a few days and check again.
-2. Update the Google Photos app, force-close it, and reopen.
-3. Confirm you are signed into the correct account.
-4. Turn on backup and let 2026 photos finish uploading.
-5. Enable Face Groups and select your own face.
-6. Check both the Memories carousel and the Collections tab.
-
-Recap is not available on desktop. Opening photos.google.com will not show it.
-
-For another year-in-review feature that arrived around the same time, see our guide on [how to find and share your YouTube Recap 2026](/blog/how-to-find-share-youtube-recap-2026/).
+For another year-in-review feature that arrived around the same time, see our guide to the [YouTube Recap 2026](/blog/how-to-find-share-youtube-recap-2026/).
 
 ## Watch a Short Example
 
-The short video below shows a Google Photos Recap in action.
+The clip below shows a real Google Photos Recap experience from a user’s library.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/VCrfjm-o3z4"
-    title="google photos said here’s your year wrapped, but make it your camera roll"
+    title="Google Photos 2026 Recap example"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
@@ -100,13 +92,12 @@ The short video below shows a Google Photos Recap in action.
 
 ## Conclusion
 
-Google Photos Recap 2026 gives a quick, shareable look back at the year. Update the app, open the Photos tab, and check the front of the memories carousel.
+Google Photos Recap 2026 is rolling out now on Android and iPhone. Update the app, open the Photos tab, and look at the front of the memories carousel.
 
-Customize the photos, people, and soundtrack before you share. Save a copy if you want to keep the story after December ends.
-
-The feature reaches accounts gradually, so check back if the tile is not there yet.
+Customize the photos, soundtrack, and people before you share. Save a copy if you want to keep it beyond the end of the year. The feature gives a clear look at the moments you captured in 2026 without requiring manual editing for the first version.
 
 ## Sources
 
 - [Relive your favorite 2026 moments with Google Photos Recap](https://blog.google/products-and-platforms/products/photos/google-photos-recap-2026/) — Google Blog, December 7, 2026
-- [How to find, share and save your YouTube Recap 2026](/blog/how-to-find-share-youtube-recap-2026/) — Yum News
+- [How to find your Google Photos Recap](https://support.google.com/photos/answer/15706520) — Google Photos Help
+- [How to Find and Share Your YouTube Recap 2026](/blog/how-to-find-share-youtube-recap-2026/) — Yum News
