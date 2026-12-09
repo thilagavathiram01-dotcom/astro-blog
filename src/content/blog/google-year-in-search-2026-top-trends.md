@@ -1,89 +1,93 @@
 ---
 title: "Google Year in Search 2026: Top Trending Topics Revealed"
-description: "Google Year in Search 2026 lists top trending queries: FIFA World Cup, GTA VI, gold prices, Dolly Parton, and AI Mode shifts."
-pubDate: 2026-12-09T14:00:00
-heroImage: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["google", "ai", "ai-tools"]
+description: "Explore Google Year in Search 2026 top trending searches: FIFA World Cup, GTA VI, gold rates, Gemini, and how AI Mode changed search habits."
+pubDate: 2026-12-09T14:30:00
+heroImage: "https://images.unsplash.com/photo-1791940279125-0dc93cab782c?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["google", "ai", "tutorials"]
 noindex: false
 ---
 
-Google released its 2026 Year in Search on December 9. The lists capture queries that surged at least 10 times in interest compared with the same period in 2025. They cover January 1 to November 23.
+Google released its Year in Search 2026 on December 9. The lists show queries that surged the most from January 1 to November 23 compared with 2025, not the highest total volume.
 
-Sports dominated many rankings. AI tools appeared strongly in country lists. Conversational search grew through AI Mode.
+Sports, games, and practical daily questions dominated. FIFA World Cup led global interest while GTA VI topped games. Gold prices ranked high in news, and AI tools like Gemini and Claude appeared in many country lists.
+
+![Smartphone showing Google search results on a keyboard](https://images.unsplash.com/photo-1762340277299-6addc78d0548?auto=format&fit=crop&w=800&q=80)
 
 ## Global top trending searches
 
-Global news led with gold rate today. Iran and hantavirus followed. Election results and Epstein files also ranked high.
+The FIFA World Cup, hosted across the United States, Canada, and Mexico, ranked as the top trending search worldwide and in the US. Dolly Parton followed after her death in August. The Knicks versus Spurs NBA Finals took third in the US.
 
-People rankings placed Flávio Bolsonaro first, then Luiz Inácio Lula da Silva and Erling Haaland. Jensen Huang appeared in the top 10 worldwide and in the US.
+Grand Theft Auto VI led the games category. It was followed by Pokémon Pokopia and Forza Horizon 6. Christopher Nolan’s The Odyssey topped movies. Heated Rivalry led TV shows. Bad Bunny songs ranked high even without a new album.
 
-Passings started with Dolly Parton. Hayden Panettiere and Chuck Norris followed.
+News queries focused on gold rate today, Iran, hantavirus, election results, and the Epstein files. Flávio Bolsonaro ranked as the top trending person globally, ahead of Luiz Inácio Lula da Silva and Erling Haaland. Jensen Huang appeared in the top 10 people lists.
 
-Games ranked Grand Theft Auto VI first. Pokémon Pokopia and Forza Horizon 6 came next.
+These rankings capture spikes rather than everyday volume. Terms like weather rarely appear because they stay consistent year to year.
 
-Movies opened with The Odyssey. Toy Story 5 and Spider-Man: Brand New Day followed. Heated Rivalry topped TV shows.
+## India and other regional highlights
 
-![Data visualization charts on a screen](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80)
+In India, gold rate today ranked first overall. Indian Premier League and Women’s Premier League followed. FIFA World Cup, NPCI, silver rate today, T20 World Cup, the 67 meme, Google Gemini, and Claude completed the top 10.
 
-## United States rankings
+Gemini and Claude were the only AI tools in India’s overall top 10. Gemini ranked ninth. Claude ranked tenth. People also searched heavily for movie plot twists and season endings through AI Mode.
 
-US overall trending searches placed FIFA World Cup first. Dolly Parton ranked second. Knicks vs Spurs took third. Election results and Hayden Panettiere completed the top five.
+Australia saw sports dominate, with the FIFA World Cup, Winter Olympics, T20 World Cup, and Rugby League World Cup in the top spots. Turkey ranked the World Cup first and Gemini second. Claude appeared in the top 10 trending searches in 21 countries. Gemini appeared in 20.
 
-Nancy Guthrie led the people list. Lindsay Clancy and Savannah Guthrie followed. Mitch McConnell and Bad Bunny also ranked.
+These regional differences show how local events and tools shape search interest even as global sports and entertainment connect audiences.
 
-News focused on election results, hantavirus, and Iran. Silver price today and Nancy Guthrie update appeared as well.
+![Person using a smartphone next to a laptop and coffee on a marble table](https://images.unsplash.com/photo-1789724919780-173748389fe0?auto=format&fit=crop&w=800&q=80)
 
-These lists highlight spikes, not total volume. Everyday terms rarely appear.
+## How search habits changed with AI Mode
 
-## India rankings
+Liz Reid, VP of Google Search, noted that AI Mode queries averaged three times longer than traditional Search queries. Queries with more than 15 words tripled across Search. In AI Mode, follow-up questions more than doubled since the start of the year.
 
-India’s overall list opened with gold rate today. Indian Premier League ranked second. Women’s Premier League took third. FIFA World Cup and NPCI followed.
+One in five queries globally used voice, image, or document input. The number of multimodal queries nearly tripled. Google Lens surpassed 50 billion queries per month as people asked questions about what they saw.
 
-Silver rate today, T20 World Cup, and the 67 meme also ranked. Google Gemini and Claude finished the top 10.
+People used AI Mode for specific help such as explaining plot twists in Drishyam, planning short weekend trips, or finding gift ideas. These longer, conversational queries show Search moving beyond simple keywords.
 
-Sports and metal prices drove most of the list. AI tools stood out as the only ones in the top 10.
+## How to explore the Year in Search site
 
-![Analytics dashboard with performance charts](https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80)
+Google published the full lists at trends.withgoogle.com/year-in-search/2026/. The site covers more than 70 countries.
 
-## How AI Mode changed search in 2026
+Follow these steps to browse the data:
 
-Liz Reid, VP of Google Search, described new search behaviors in a December 9 post. AI Mode queries averaged three times longer than traditional ones. Follow-up questions per query more than doubled since January.
+1. Open the Year in Search 2026 page.
+2. Select a country from the list or stay on the global view.
+3. Switch between categories such as News, People, Passings, Games, Movies, TV Shows, and Songs.
+4. Click any term to see related Google search results.
+5. Use the Catch Me Up in AI Mode buttons for quick summaries of top topics.
+6. Review the methodology page to understand how Top Trending is calculated (at least a 10x surge in at least one month).
 
-Queries longer than 15 words tripled across Search. One in five queries worldwide used voice, image, or document input. Combined-modality queries nearly tripled. Google Lens passed 50 billion queries a month.
+The site also links to previous years for comparison. Visualizations and country-specific highlights appear for many regions.
 
-Personal phrases such as “my usual” or “remember my” grew more than fivefold. Long shopping queries more than doubled. Agentic features began helping with tickets, restaurant bookings, and inventory checks.
+## Tips for using these insights
 
-Search queries overall grew last quarter at the fastest year-over-year rate in five years. Claude ranked in the top 10 trending searches in 21 countries. Gemini appeared in 20.
+- Content creators can target topics that showed sustained spikes rather than one-day peaks.
+- Marketers should note that AI tools ranked high in many countries even if they did not lead global lists.
+- For site owners, pair these trends with Search Console data. See our guide on [how to view AI clicks in Google Search Console](/blog/how-to-view-ai-clicks-search-console-december-2026/) for the December 2026 Generative AI reports.
+- Check country-level lists if your audience is regional. Gold prices and sports events dominated in India while elections and news stories ranked high in the US.
+- Remember the cutoff date of November 23. Later events do not appear in the official lists.
 
-## How Google builds the lists
+These lists give a clear picture of what captured attention in 2026. They also highlight the growing role of AI Mode in how people ask questions.
 
-Year in Search uses Google Trends data. A query must surge at least 10x in at least one month versus the same month in 2025. Google then ranks those queries.
+## Conclusion
 
-Data is anonymized and aggregated. Experts categorize results and filter bots, navigational queries, and NSFW terms. The lists show what changed, not what was searched most overall.
+Google Year in Search 2026 shows a year shaped by the FIFA World Cup, GTA VI, and practical concerns such as gold prices. Dolly Parton and other passings ranked high, while AI tools like Gemini and Claude appeared across dozens of countries.
 
-## Tips to explore the data
+Search itself changed as people asked longer questions in AI Mode and combined text with images or voice. The official site lets anyone explore the full lists by country and category.
 
-Visit trends.withgoogle.com/year-in-search/2026/ for interactive country and category views. Compare overall, news, people, games, and movies.
-
-Check your own Search Console generative AI reports for clicks and CTR from AI Mode and AI Overviews. Query groups and impression share appear in Insights. See our guide on the December 1 updates: [New Search Console AI Insights](/blog/new-google-search-console-ai-insights-favorites-guide/).
-
-Test longer, multi-part questions in AI Mode. Add images or voice for visual or spoken queries.
+Visit trends.withgoogle.com/year-in-search/2026/ to see the complete data and compare it with previous years.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/Vv_sjpclsZ8"
-    title="2025 — Year in Search"
+  <iframe src="https://www.youtube.com/embed/ZJ53HoHAbLM"
+    title="Google reveals the top trending searches of 2026"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Conclusion
+## Sources
 
-2026 Year in Search shows sports, metal prices, and major news events driving the sharpest spikes. AI tools and conversational queries reshaped how people ask questions. Explore the full lists and test longer searches yourself.
-
-### Sources
-
-- Google Blog: Year in Search 2026 (December 9, 2026)
-- Google Blog: How people searched in new ways in 2026 by Liz Reid (December 9, 2026)
-- Google Trends methodology page
-- Official country lists on trends.withgoogle.com
+- [Year in Search 2026: Explore this year’s top trending searches](https://blog.google/products-and-platforms/products/search/year-in-search-2026/) — Google Blog, December 9, 2026
+- [How people searched in new ways in 2026](https://blog.google/products-and-platforms/products/search/search-ai-transformation-2026/) — Google Blog, December 9, 2026
+- [India’s Year in Search 2026](https://blog.google/intl/en-in/products/indias-year-in-search-2026-moments-looks-and-memes-that-trended-this-year/) — Google India Blog, December 9, 2026
+- [Google's Year in Search 2026](https://trends.withgoogle.com/year-in-search/2026/) — Google Trends
+- [How Year in Search is made](https://trends.withgoogle.com/year-in-search/data-methodology/) — Google Trends methodology
