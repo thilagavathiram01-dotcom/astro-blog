@@ -1,107 +1,107 @@
 ---
-title: "How to Turn Notes into Comics with Gemini Notebook"
-description: "Step-by-step guide to creating comics from notes in Gemini Notebook using Nano Banana 3. Customize style, language, and revise easily."
-pubDate: 2026-12-09T09:00:00
-heroImage: "https://images.unsplash.com/photo-1755882296306-1598974ecde3?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "tutorials", "gemini", "google"]
+title: "Create Comics from Notes in Gemini Notebook"
+description: "Step-by-step guide to turn notes into multi-panel comics in Gemini Notebook using Nano Banana 3. For Pro and Ultra users first."
+pubDate: 2026-12-10T12:00:00
+heroImage: "https://images.unsplash.com/photo-1765867967050-30db3e7a3be8?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "tutorials", "gemini", "how-to"]
 noindex: false
 ---
 
-Google added a Comic option to Gemini Notebook on 8 December 2026. It uses the new Nano Banana 3 image model to turn notes or ideas into multi-panel comics.
+Google added a Comic option to Gemini Notebook on 8 December 2026. It converts the notes, sources, and ideas in a notebook into illustrated multi-panel comics. The art comes from Nano Banana 3, Google’s latest image model.
 
-You can create stories or explain concepts without drawing anything yourself. The feature works on the web and in the Android and iOS apps.
+The feature works on the web and in the Android and iOS apps. Paying Google AI Pro and Ultra subscribers get access first. Free users will follow later. No exact date has been given.
 
-This guide shows the exact steps from Google's announcement, plus practical tips for better results.
+This guide shows the exact steps to create, customise, and revise a comic. It follows Google’s official announcement and help documentation.
 
-## What Gemini Notebook Comics Can Do
+## Why comics help with notes
 
-Gemini Notebook (formerly NotebookLM) already turns sources into summaries, quizzes, and slide decks. The Comic tool adds visual storytelling.
+Dense text is hard to retain. Comics break concepts into visual sequences with speech bubbles and captions. Students can turn lecture notes into stories. Researchers can summarise papers. Writers can prototype narratives.
 
-It generates panels with characters, dialogue, and captions. You pick the visual style, language, format, and length before generation.
+Gemini Notebook already turns sources into audio overviews, video, mind maps, slide decks, and interactive sites. Comics add another format for the same material. Pair this with [adding free textbooks to Gemini Notebook](/blog/add-free-textbooks-gemini-notebook/) to load quality sources first.
 
-Nano Banana 3 improves object isolation and character consistency across panels compared with earlier models. You can revise individual parts instead of regenerating everything.
+![Two colleagues collaborating at a laptop in an office](https://images.unsplash.com/photo-1752650733757-bcb151bc2045?auto=format&fit=crop&w=800&q=80)
 
-Students can turn textbook chapters into comics. Teams can explain processes. Anyone can turn meeting notes into a quick visual story.
+## How to create a comic
 
-## Step-by-Step: Create Your First Comic
+Open Gemini Notebook at notebook.google.com or in the mobile app. Create a new notebook or open an existing one. Add your sources: PDFs, web links, uploaded files, or notes. The comic draws from this material.
 
-Follow these four steps from Google:
+Go to the Studio panel on the right. Select Comic. A customise window opens.
 
-1. Open Gemini Notebook on the web at notebook.google.com or in the mobile app (Android or iOS).
-2. Create a new notebook or open an existing one. Add your notes or sources if needed.
-3. Go to the Studio panel and select “Comic.”
-4. Choose a visual style, language, format, and length. Describe what you want the comic to cover.
+Choose these settings:
 
-Generation starts after you confirm the options. The result appears as a multi-panel comic you can scroll through.
+- Visual style: options include Default, Watercolor, Cute (Kawaii), and Fantasy.
+- Language: English and others, including Simplified Chinese in some regions.
+- Format: landscape or portrait.
+- Length: short, medium, or longer page counts.
 
-On mobile, switch to portrait mode for smooth page-by-page scrolling. This matches how most people read comics on phones.
+Add a focus description if the interface asks what the comic should cover. Select Generate now or Generate later. Generation can take time. You can leave and return.
 
-![Person writing notes next to a laptop and coffee](https://images.unsplash.com/photo-1765867967050-30db3e7a3be8?auto=format&fit=crop&w=800&q=80)
+You can also request a comic by typing in the notebook chat instead of using the Studio button.
 
-## How to Revise a Comic
+On mobile, switch to portrait mode. Pages scroll one by one for easier reading.
 
-You do not need to start over if one panel looks wrong.
+![Laptop and notebook setup for research work](https://images.unsplash.com/photo-1768219565623-501f93ae384b?auto=format&fit=crop&w=800&q=80)
 
-Open the finished comic and select “Revise.” You can ask for changes to specific panels, dialogue, or style details.
+## Revise individual pages
 
-Nano Banana 3’s multi-turn editing keeps the rest of the scene intact while you adjust one element. This reduces the usual problem of AI regenerating everything when you change one detail.
+The first result is rarely perfect. Open the finished comic in Studio. Select Revise.
 
-Test a short comic first. Then revise only the parts that need work.
+Each page has its own prompt box. Describe the change you want for that page only. For example, adjust a character’s expression, fix dialogue, or shift the panel layout. Select Generate revised comic.
 
-## Practical Tips for Better Comics
+This page-by-page approach saves time. You do not regenerate the entire comic for one mistake. Nano Banana 3 improves character consistency across panels and renders text more cleanly than earlier models.
 
-Start with clear notes. The comic draws from the sources in your notebook, so add the relevant documents or text before you open the Comic tool.
+Download the comic as a PDF when ready. Share a link after you share the notebook itself. Check sources before sending the link, since access follows notebook permissions.
 
-Pick a style that matches your goal. Educational comics often work better with clean, simple styles. Story comics can use more expressive ones.
+## Availability and limits
 
-Keep prompts specific. Instead of “explain photosynthesis,” try “explain photosynthesis for a 12-year-old using three panels and simple dialogue.”
+The rollout started with Pro and Ultra users on 8 December 2026. Free accounts come later. Some Pro users reported the Comic button not appearing immediately, which points to a staged rollout.
 
-Check character consistency. Nano Banana 3 improves this, but complex scenes still benefit from clear descriptions of main characters in your sources.
+Usage limits apply. Google’s help page confirms limits exist but does not publish exact daily or weekly numbers on the public page. Comics count toward your overall Gemini Notebook compute allowance. Limits can change.
 
-Use it for study aids. Pair it with the free textbooks available in Gemini Notebook for grounded content. See our guide on [adding free textbooks to Gemini Notebook](/blog/add-free-textbooks-gemini-notebook/).
+Comics are AI-generated. They may contain inaccuracies. Verify facts against your original sources, especially for study or research use.
 
-Watch usage limits. Gemini Notebook tracks compute usage. Free users face rolling limits that refresh every few hours and a weekly cap. Pro and Ultra subscribers get higher allowances.
+## Tips for better results
 
-![Hand writing notes in an open notebook at a desk](https://images.unsplash.com/photo-1769159523569-bdf28e5f9441?auto=format&fit=crop&w=800&q=80)
+Load high-quality sources before generating. Clean notes or a well-structured PDF produce clearer panels than scattered fragments.
 
-## Watch the Feature in Action
+Specify the focus. A short description such as “explain the key events of Act I of Macbeth” or “break down the quadratic formula for beginners” steers the output.
 
-This short video covers the new Comic option with Nano Banana 3:
+Try different styles. Cute works well for educational material. Fantasy suits historical or narrative topics. Watercolor gives a softer look.
+
+Revise early. Fix the first page before the model continues a mistaken character design.
+
+Test on mobile after desktop creation. Portrait scrolling reveals pacing issues that landscape view hides.
+
+## What Nano Banana 3 adds
+
+Nano Banana 3 launched the same day. Google describes it as its best image model yet. It handles object isolation, multi-turn consistency, clearer text inside images, and higher-resolution output. These traits matter for comics, where the same characters must look the same across pages and speech bubbles must stay readable.
+
+The model is available in other Gemini products as well. Comics are one of the first consumer uses inside Gemini Notebook.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/bZ0Jq1FdYSE"
-    title="Gemini Notebook Turns Notes Into Comics With Nano Banana 3"
+  <iframe src="https://www.youtube.com/embed/6PsQb-ENdvU"
+    title="Google Just Put Its New Picture AI Inside Antigravity (+15 Nano Banana 3 Features)"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Who Should Use This
+## Practical uses
 
-Teachers can turn lesson notes into comics for visual learners. Students can convert dense chapters into shorter visual summaries.
+Turn a history chapter into a sequence of events with named characters. Convert a product brief into a short story that shows the problem and the solution. Summarise a research paper so non-experts can follow the argument.
 
-Product teams can explain features or user flows. Writers can storyboard ideas quickly before committing to full artwork.
-
-The tool works best when the source material already has clear structure. Dense research papers may need a short summary first.
-
-## Limitations to Know
-
-Comics are generated images, so text rendering can still vary. Always review dialogue for accuracy.
-
-Character consistency improves with Nano Banana 3, but extreme style changes mid-comic may still drift. Stick to one style per comic.
-
-Sharing works like other Studio outputs. You can download or share the result, but check any source copyright before distributing widely.
+Teachers can assign comic summaries as a comprehension check. Writers can prototype panel flow before drawing by hand. Teams can share visual overviews of meeting notes.
 
 ## Conclusion
 
-Gemini Notebook’s Comic feature makes it practical to turn notes into visual stories using Nano Banana 3. The steps are short: open a notebook, choose Comic in Studio, set style and length, then revise as needed.
+Gemini Notebook’s Comic option turns existing research into visual stories without leaving the tool. The process is straightforward: add sources, open Studio, select Comic, choose style and length, generate, then revise page by page.
 
-It joins other Studio tools like video overviews and interactive sites. If you already use Gemini Notebook for research or study, this adds a fast way to communicate ideas visually.
+Pro and Ultra users can try it now. Free users should watch for the later rollout. Always check the output against your sources.
 
-Try it with a short set of notes first. Adjust the style and revise panels until the result matches what you need.
+Load strong material first, experiment with styles, and use Revise to tighten individual pages. The result is a readable comic that keeps the core ideas from your notes.
 
 ## Sources
 
-- Google Blog: [Turn notes into comics with Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/comic/) (8 December 2026)
-- Google Blog: [Introducing Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) (8 December 2026)
-- Gemini Notebook official site: notebook.google.com
+- Google, “Turn notes into comics with Gemini Notebook,” The Keyword, 8 December 2026. https://blog.google/innovation-and-ai/products/gemini-notebook/comic/
+- Google Help Center, “Generate comics in Gemini Notebook” (referenced in coverage)
+- Coverage confirming rollout to Pro and Ultra first: Android Authority, OpenTools, Testing Catalog, 8–9 December 2026
