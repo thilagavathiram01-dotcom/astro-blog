@@ -1,124 +1,123 @@
 ---
 title: "How to Use Updated Gemini Skills in Chrome"
-description: "Step-by-step guide to add reference files, build skills by chatting with Gemini, and enable automatic application in Chrome for faster web tasks."
+description: "Add reference files, build skills by chat, and auto-apply Gemini skills in Chrome for faster consistent web tasks on desktop."
 pubDate: 2026-12-11T09:30:00
-heroImage: "https://images.unsplash.com/photo-1763568258498-768e67bf818e?auto=format&fit=crop&w=1200&h=630&q=80"
+heroImage: "https://images.unsplash.com/photo-1522199696220-f42195d8b7fb?auto=format&fit=crop&w=1200&h=630&q=80"
 tags: ["ai-tools", "tutorials", "gemini", "how-to", "google", "productivity"]
 noindex: false
 ---
 
-Google rolled out three updates to Skills in Gemini in Chrome on December 10, 2026. You can now attach reference files, build a skill by chatting with Gemini, and let the browser apply a saved skill automatically when it fits the page and your request.
+Google rolled out three updates to skills in Gemini in Chrome on 10 December 2026. You can now attach reference files, create a skill by chatting with Gemini, and let Gemini apply a saved skill automatically when it fits the page and your request.
 
-Skills are reusable instruction packages that live in the Gemini side panel. They run on the current tab plus any other tabs you share. The new tools make them more useful for repeated work such as checking drafts against a style guide or flagging recipes against dietary notes.
+Skills are reusable instruction packages. They live in the Gemini side panel on desktop Chrome (Mac, Windows, and ChromeOS). You do not need a paid plan. Sign in with a personal Google Account and keep Gemini in Chrome enabled.
 
-These updates are available on Chrome desktop (Mac, Windows, and ChromeOS) for personal Google accounts in regions and languages where Gemini in Chrome is supported. Managed or Enterprise accounts need an admin to enable the feature. Chrome must be up to date.
+These changes sit on top of the open SKILL.md format that Chrome already supports. For stacking skills inside a single Gemini chat (outside the browser), see the guide on [stacking Gemini skills in one prompt](/blog/stack-gemini-skills-one-chat/).
 
-![Laptop showing code on a wooden desk with coffee](https://images.unsplash.com/photo-1763568258498-768e67bf818e?auto=format&fit=crop&w=800&q=80)
+## What the three updates change
 
-## What changed on December 10
+Reference files let a skill draw on a style guide, checklist, writing samples, or template without a long prompt every time. Chat-based creation means you describe the job and Gemini writes the skill, asking clarifying questions. Automatic application means Gemini reads the skill name and description, decides if it fits, and uses it (at most one skill per request) without you typing a slash.
 
-The Chrome team announced the updates in a blog post. Reference files let a skill draw on a PDF, checklist, or writing samples without stuffing everything into the prompt. Chatting with Gemini builds the skill and asks clarifying questions. Automatic application means Gemini can pick a relevant skill without you typing a slash command.
+You can still turn automatic use off per skill. You can still invoke any skill manually by typing `/` or clicking the plus button in the side panel. Chrome asks for confirmation before sensitive actions such as sending an email or creating a calendar event. Every skill is scanned by VirusTotal before it is saved.
 
-Gemini still asks for confirmation before sensitive actions such as sending email or adding a calendar event. You can turn automatic use off for any skill. VirusTotal scans each skill for prompt injection and links to known malware or phishing sites before it is saved.
+Chrome supports up to 100 active skills. Skills can contain only instructions and reference files (HTML, Markdown, PDF, CSV, or TXT). Executable scripts are not allowed.
 
-For related patterns in the Gemini app, see the guide on [stacking Gemini Skills in one chat](/blog/stack-gemini-skills-one-chat/).
+![Person working on a laptop viewing a webpage](https://images.unsplash.com/photo-1746712241471-614b914f9c23?auto=format&fit=crop&w=800&q=80)
 
-## Requirements and setup
+## Add a reference file to a skill
 
-Confirm Gemini in Chrome is enabled. Click the sparkle icon in the top-right toolbar or go to Settings > AI innovations. Sign in with a personal Google account and set the browser language to a supported option (English (US) is the most common for Skills).
+Open the Gemini side panel (sparkle icon or Ctrl/Cmd+G). Type `/` or click the plus button, then open Manage skills (or go to chrome://skills).
 
-Update Chrome via chrome://settings/help. If Skills do not appear, check chrome://flags for a Skills flag and restart the browser. You can manage everything at chrome://skills or through the three-dot menu under Extensions and skills > Manage skills.
+Create a new skill or edit an existing one. In the skill editor you can attach files alongside the instructions. Examples Google highlights:
 
-## Add reference files to a skill
+- A brand or style guide PDF so drafts match your voice.
+- A checklist TXT or Markdown so Gemini flags missing items in a spec or draft.
+- A template HTML or Markdown so open research tabs become a structured brief.
 
-Reference files give Gemini stable context. Common uses include a brand style guide, a family food-restriction list, a project checklist, or writing samples.
+Keep the SKILL.md description precise. Gemini sees only the name and description when it decides whether to use the skill. State what the skill does and when to use it (“Use when the user asks to review a draft against the brand guide”).
 
-To add files while building a new skill:
+Save the skill. Chrome scans it. The next time the page and your request match the description, Gemini can load the full instructions and open the reference file only if the instructions call for it.
 
-1. Open the Gemini side panel.
-2. Describe the repeated task and ask Gemini to create a skill.
-3. Click Add attachments and select the PDF, TXT, Markdown, HTML, or CSV file.
-4. Send the message. Gemini incorporates the file and saves the skill.
+## Build a skill by chatting
 
-To add a file to an existing skill:
+You no longer have to write SKILL.md by hand for every skill.
 
-1. Go to chrome://skills.
-2. Open the skill.
-3. Choose Edit with Gemini.
-4. Attach the file in the chat and tell Gemini to use it with the skill.
+1. Open the Gemini side panel on any page.
+2. Describe the repeated task. Example: “Create a skill called brand-check that reviews marketing drafts against this brand guide. Ask me clarifying questions if anything is unclear.”
+3. Attach the reference file in the same conversation if the panel offers it.
+4. Gemini proposes the skill, asks follow-ups, and saves it when you confirm.
 
-Gemini opens a reference file only when the skill instructions call for it. You can keep up to 100 active skills.
+You can also start from a ready-made skill in the library at chrome://skills, customise it, or import a SKILL.md folder or zip from another tool that uses the same format. After import, Chrome may add a short description if one is missing so automatic matching works. Review and edit that description.
 
-![Laptop with code under warm lighting](https://images.unsplash.com/photo-1794908471424-f1bd5a17605a?auto=format&fit=crop&w=800&q=80)
+Download a skill from the three-dot menu on the skills page if you want a local copy for other compatible tools.
 
-## Build a skill by chatting with Gemini
+## Turn automatic application on or off
 
-You no longer have to write the SKILL.md file by hand for every skill.
-
-1. Open Gemini in Chrome on any page.
-2. Explain the task. Example: "Create a skill called brand-check that reviews marketing drafts against the attached style guide and flags tone, color, and logo issues."
-3. Attach any reference files.
-4. Answer Gemini’s clarifying questions.
-5. Review the saved skill in the side panel or at chrome://skills.
-
-You can still customize a ready-made skill from the library, import a SKILL.md file or folder, or download a skill for use in other tools that support the open format. The Chrome for Developers blog documents the folder structure: a required SKILL.md plus optional references and assets folders.
-
-## Enable or control automatic application
-
-Gemini can now apply one relevant skill per request based on the page and your prompt. A label in the side panel shows which skill is running.
-
-Examples from Google:
-
-- A writing-samples skill automatically shapes an email draft so it sounds like you.
-- A food-restrictions skill flags a recipe that does not match the family list while you plan dinners.
+Automatic use is on by default for new skills. Gemini applies a skill when the page content and your request match the skill’s description. It uses at most one skill per request and shows the skill name while generating the answer.
 
 To control it:
 
-1. Open chrome://skills.
-2. Select a skill.
-3. Toggle "Activate during relevant chats" on or off.
+1. Go to chrome://skills or Extensions and skills > Manage skills.
+2. Open a skill and toggle automatic use.
+3. Leave narrow, high-value skills on. Turn off broad ones that rewrite text you did not intend to change.
 
-You can still invoke any skill manually by typing / or clicking the + button in the prompt box. A global switch under Manage settings turns Skills on or off for the whole browser.
+You can always force a skill by typing `/` and selecting it, even if automatic use is off.
 
-## Practical steps for common tasks
+Gemini still asks before sensitive actions. The same safeguards that apply to ordinary Gemini prompts in Chrome apply to skills.
 
-**Style-guide check for marketing drafts**
+![Laptop screen showing a webpage on a wooden desk](https://images.unsplash.com/photo-1658297063569-162817482fb6?auto=format&fit=crop&w=800&q=80)
 
-Attach the brand PDF. Ask Gemini to create a skill that lists logo, color, and tone mismatches. Turn automatic use on. On any draft page, ask "Does this match our brand?" Gemini applies the skill.
+## Practical steps for a useful skill
 
-**Research brief from open tabs**
+Write for a type of task, not one specific page. “Turn any list of closed issues into release notes using the team template” is reusable. “Write the notes for version 4.2” is not.
 
-Share several tabs. Build a skill that turns the open pages into a structured brief using your template file. Run it with / or let it apply when you ask for a summary of the research.
+Tell Gemini what to look for on the current page and any shared tabs. Do not ask it to navigate away and fetch content.
 
-**Product comparison against a budget**
+Keep the instructions short. List the steps, the output format, and common mistakes. Put long material (full style guide, sample writing) in a reference file.
 
-Attach a simple budget text file. Create a skill that compares listed products to the numbers. Gemini can surface mismatches while you browse shopping pages.
+Example SKILL.md skeleton:
 
-## Tips for reliable results
+```
+---
+name: brand-check
+description: Checks marketing drafts against brand guidelines. Use when the user asks to review, check, or validate a marketing draft or copy.
+---
 
-Keep each skill focused on one job. Broad instructions lead to unexpected automatic application. Name skills clearly so the slash menu is easy to scan.
+# Brand check
 
-Test a new skill on a few pages before relying on automatic use. Review the output. Skills shape the response; they do not verify facts that are not on the page or in the reference file.
+1. Read the draft on the current page and any shared tabs.
+2. Compare tone, terminology, and structure against the attached brand-guide.pdf.
+3. List mismatches with suggested fixes.
+4. Do not rewrite the whole draft unless asked.
+```
 
-If automatic application feels too aggressive, turn it off for that skill and invoke it only when needed. Confirm sensitive actions remain gated.
-
-Skills sync across signed-in Chrome desktop devices. They are not available on Android or iOS Chrome at the time of the December 10 update.
+Attach brand-guide.pdf. Save. On a draft page, ask “Review this copy.” Gemini can apply the skill automatically if the description matches.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/VwLTsRh0XAA"
-    title="Gemini in Chrome: 4 Hidden Workflows"
+  <iframe src="https://www.youtube.com/embed/87JpIntYzpw"
+    title="Chrome Skills in 12 Minutes (One-Click Gemini Prompts)"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
+## Tips that keep skills reliable
+
+Put the trigger condition in the description. A vague description means the skill never runs automatically.
+
+Test with the manual slash command first, then enable automatic use.
+
+Update reference files by re-uploading the whole skill folder. Chrome does not live-sync external files.
+
+If automatic application surprises you, turn it off for that skill and invoke it only when you type `/`.
+
+The updates are rolling out on desktop Chrome wherever Gemini in Chrome is available. Android is not included in this rollout.
+
 ## Conclusion
 
-The December 10 updates make Skills in Gemini in Chrome faster to build and more useful on everyday pages. Attach a reference file for stable context, chat with Gemini to create the skill, and decide whether automatic application helps or gets in the way. Start with one narrow skill, test it on a few sites, and expand from there.
+The December 2026 skills updates make Gemini in Chrome more practical for repeated web work. Attach the reference material once, let Gemini help you write the skill, and decide whether it should apply that skill on its own. Start with one narrow skill that uses a file you already have, confirm the output, then add automatic use if it behaves as expected.
 
 ## Sources
 
 - Google blog, 10 December 2026: [Get more done in Chrome with 3 updates to skills](https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/)
 - Chrome for Developers, 17 November 2026: [Build and import agent skills in Gemini in Chrome](https://developer.chrome.com/blog/skills-in-gemini-in-chrome)
-- Google Chrome Help: [Customize your Gemini in Chrome experience](https://support.google.com/chrome/answer/16988996)
 - TechCrunch, 10 December 2026: [Gemini in Chrome can now automatically apply saved AI skills](https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/)
