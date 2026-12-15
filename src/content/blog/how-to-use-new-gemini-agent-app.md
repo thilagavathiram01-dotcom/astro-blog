@@ -1,84 +1,70 @@
 ---
-title: "How to Use the New Gemini Agent in the App"
-description: "Step-by-step guide to accessing and using Google's new proactive Gemini Agent in the Gemini app. Free rollout details and tips."
-pubDate: 2026-12-14T23:00:00
-heroImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "ai-tools", "tutorials", "how-to", "google", "productivity"]
+title: "How to Use the New Free Gemini Agent App"
+description: "Step-by-step guide to the free Gemini agent in the Gemini app. Set it up, hand off tasks, and get proactive help across Gmail and Calendar."
+pubDate: 2026-12-15T16:00:00
+heroImage: "https://images.unsplash.com/photo-1757310998309-87a97e562ee5?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["gemini", "ai-tools", "tutorials", "productivity", "google"]
 noindex: false
 ---
 
-Google rolled out the new Gemini Agent today in the Gemini app. It turns the chatbot into a proactive assistant that handles tasks in one continuous conversation.
+Google rolled out a redesigned Gemini agent on 14 December 2026. It lives in a new Agent tab inside the Gemini app and keeps quick questions, plans, and background errands in one continuous conversation.
 
-This update arrives free for eligible users in the US, Canada, Australia, and South Korea. It expands to more countries early next year. The agent lives in a new Agent tab and works across Android, iOS, web, macOS, and Windows.
+The agent is free for eligible personal accounts aged 18 and over in the United States, Canada, Australia, and South Korea. It works on Android, iOS, web, macOS, and Windows. Google plans to expand to more countries in early 2027.
 
-## What the New Gemini Agent Does
+This guide shows how to open it, connect your Google apps, hand off tasks, and use the upgraded Gemini Live features that rolled out globally the same day.
 
-The agent keeps one ongoing thread. Quick questions, plans, and background errands stay together. It remembers where you left off instead of starting fresh each time.
+## Open the Agent tab
 
-It pulls context from Gmail, Calendar, Drive, and other Google apps you connect. Personal Intelligence helps it understand your schedule and preferences without extra setup.
+Open the Gemini app or go to gemini.google.com. Look for the new Agent option in the left menu or the prompt on the home screen. Tap it to start the continuous thread.
 
-Proactive help arrives only when it matters. You get a morning rundown of priorities, inbox updates, and schedule clashes. Throughout the day it flags urgent emails, unpaid invoices, or double-bookings.
+The first time you open it, Google walks you through setup. You need Gemini history turned on and Tasks enabled. Connect Gmail, Calendar, and Drive through Personal Intelligence so the agent can see relevant updates.
 
-Background web tasks run inside dedicated hardware-isolated virtual machines. You approve important actions like sending messages or completing purchases with a tap or voice.
+Once connected, the thread remembers context. Ask about museum opening hours, then hand off buying tickets without starting a new chat.
 
-![Person using a smartphone for daily productivity tasks](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80)
+![Person holding a smartphone showing AI assistant apps including Gemini](https://images.unsplash.com/photo-1746286720984-72f386e1872e?auto=format&fit=crop&w=800&q=80)
 
-## How to Access the Gemini Agent
+## Hand off everyday tasks
 
-Open the Gemini app on your phone or go to gemini.google on the web. Look for the new Agent tab in the left menu. On some devices a prompt appears on the home screen.
+Tell the agent what you need in plain language. It can pull deadlines from email onto your Calendar, draft replies in Gmail, research product prices on the web, and track deals.
 
-Tap it to start the continuous conversation. The Gemini sparkle icon animates and morphs into app icons like Gmail or Calendar as it works.
+In the United States it can complete purchases with Google Pay after you approve. In select markets it can call businesses on your behalf and drop a summary in the chat. You approve messages and payments with a voice confirmation or one tap.
 
-Availability rolls out over the coming days. Check the Agent tab if it does not appear immediately. Individual focused chats remain available for complex work or coding.
+Background web work runs in hardware-isolated virtual machines. You can check live progress in Activity and take over the screen yourself at any time.
 
-For earlier multi-step task guidance, see our post on [using Gemini Agent for multi-step work](/blog/gemini-agent-multi-step-tasks/).
+Each morning the agent delivers a tailored rundown of priorities, schedule clashes, and key inbox items. It stays quiet the rest of the day unless something needs attention, such as an unpaid invoice or a double-booking.
 
-## Step-by-Step: Hand Off a Task
+You can adjust what it flags by telling it in plain language, for example “Skip package delivery updates.”
 
-1. Open the Agent tab and type or speak your request. Example: "Research flights to Tokyo next month under $800 and add the best options to a Google Doc."
+## Use Gemini Live for hands-free help
 
-2. Gemini breaks the work into steps. It searches the web, checks your Calendar for conflicts, and drafts content in Docs or Sheets.
+Google also upgraded Gemini Live on Android and iOS. Powered by the Gemini 4 Live model, it is free in more than 70 languages and dialects worldwide.
 
-3. Watch the icon change as it moves between tools. Progress shows in Activity. Jump in anytime to take over the screen.
+Tap the Live button, talk through a multi-step plan, show your camera or screen, and hand off tasks that continue after you hang up. Point the camera at items in a store to build a wishlist, or scan a shelf of bins to inventory them in a Google Sheet.
 
-4. Confirm actions that matter. Approve a draft email or a purchase. Google Pay checkout is available in the US for eligible products.
+You can rattle off several errands while it works in parallel across Gmail, Calendar, Drive, Docs, Sheets, and the web. It notifies you when a draft email, Doc, or research is ready.
 
-5. The agent continues in the background even if you lock your phone. A notification arrives when the Doc, Sheet, or research is ready.
+## Tips for better results
 
-You can connect Google Messages in beta on Android so it summarizes chats and drafts replies. Full message history stays private to you.
+- Connect only the Google apps you want it to use. You can disconnect any time in settings.
+- Give clear instructions and confirm important actions. The agent pauses for approval on messages and purchases.
+- Use the continuous thread for ongoing plans so you do not lose context.
+- For deep work or a clean slate, switch back to a regular Chat.
 
-![AI assistant concept with glowing interface elements](https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80)
+If you already use Gemini for data analysis, the new agent pairs well with workflows like those in our guide to [analyzing data with Gemini and BigQuery](/blog/analyze-data-gemini-bigquery-step-by-step/).
 
-## New Agentic Features in Gemini Live
-
-Gemini Live receives upgrades on Android and iOS today, free in 70+ languages. Powered by the Gemini 4 Live model, it handles tasks after you hang up.
-
-Point the camera or share your screen. It turns what it sees into a Doc, Sheet, or wishlist. Talk through several errands in one breath. It works in parallel across apps while you keep speaking.
-
-Lock the phone or join a meeting. Gemini finishes the job and notifies you. This works globally where Gemini Live is already available.
-
-Calling businesses for quotes or appointments is limited to the US, Canada, Australia, and New Zealand. Google Pay purchases stay US-only for now.
-
-## Tips for Better Results
-
-Connect the apps you use most under Settings. More context leads to sharper proactive nudges.
-
-Tell the agent what to prioritize in plain language. "Focus on work emails and ignore newsletters" adjusts the morning rundown.
-
-Start small. Hand off one research task before asking it to book travel or monitor prices.
-
-Review Activity regularly. You stay in control and can pause or take over at any point.
-
-For developers building similar experiences, check the Agent Compute Engine details on Google Cloud.
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/8olBU_vS62c"
+    title="Everything You Need to Know About the New Gemini Agent"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen loading="lazy"></iframe>
+</div>
 
 ## Conclusion
 
-The new Gemini Agent makes the app a practical daily assistant rather than a one-off chatbot. It handles research, drafts, and follow-ups in one place while you stay in control of final actions.
-
-Try it on a real task this week. Open the Agent tab, hand off something from your list, and see how the continuous thread changes the flow.
+The new Gemini agent turns the Gemini app into a single place for questions and action. Start with the Agent tab, connect your apps, and hand off one or two small tasks this week. As the rollout expands, the same continuous conversation approach will reach more users.
 
 ## Sources
 
-- Google Blog: Meet the new Gemini agent, built to stay steps ahead (14 December 2026)
-- Google Blog: Gemini Live becomes a proactive personal agent (14 December 2026)
-- Official rollout details from Google announcements
+- Google blog: [Meet the new Gemini agent](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
+- Google blog: [Gemini Live becomes a proactive personal agent](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/)
