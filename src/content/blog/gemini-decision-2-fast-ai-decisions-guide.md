@@ -1,53 +1,103 @@
 ---
 title: "Using Gemini Decision 2 for Fast AI Decisions in Apps"
-description: "Step-by-step guide to Gemini Decision 2 API for calibrated probability scores on text, images, audio, video, and PDFs. Faster multimodal decisions."
+description: "How to integrate Gemini Decision 2 via the Decisions API for low-latency multimodal yes/no, choice, and scoring decisions in production apps."
 pubDate: 2026-12-16T14:00:00
 heroImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai", "gemini", "tutorials", "how-to", "ai-tools"]
+tags: ["gemini", "ai-tools", "tutorials", "how-to", "developer", "ai"]
 noindex: false
 ---
 
-Google released Gemini Decision 2 on December 15, 2026. It returns probability scores instead of generated text. You ask fixed questions against shared input and get calibrated answers in one pass.
+Google released Gemini Decision 2 on December 15, 2026. The model scores 79 on the Artificial Analysis Decision Index, up 13 points from Decision 1, and delivers end-to-end latency of 120-170 ms. It accepts text, images, audio, video, and PDFs up to a 256K token context and returns calibrated probabilities with zero output tokens billed.
 
-Unlike chat models that write token by token, Decision 2 evaluates yes/no, multiple-choice, or rubric questions directly. It supports text, images, audio, video, and PDFs. Latency drops to 120-170 ms. Pricing stays $0.10 per 1M input tokens with zero output cost.
+Unlike generative models that decode text token by token, Decision 2 evaluates up to 1,000 fixed questions against one shared input in a single forward pass. Teams at YouTube and Google Shopping already use the Decisions API for quality signals and offer ranking. External developers can access it today through Google AI Studio and in public preview via Gemini for business at $0.10 per million input tokens.
 
-Teams at Google already use it for YouTube quality signals and Shopping offer ranking. External developers scored over 30 billion decisions on the prior model. This update improves long-context, multimodal, and reasoning tasks.
+This guide shows how to call the Decisions API with Gemini Decision 2, handle the three question types, and apply the results in application logic.
 
-## Why Use a Decision Model
+## Why use a decision model
 
-Generative models excel at open-ended writing. Decision models handle closed-set scoring. You define the questions. The model returns probabilities you can threshold in code.
+Generative models excel at open-ended text but add latency and parsing fragility when your code only needs a binary check, a category, or a numeric score. Decision models skip generation entirely. The shared input is processed once. Each question returns a probability and confidence score that your code can branch on immediately.
 
-This fits routing, compliance checks, content grading, and agent tool selection. One request scores hundreds of questions against the same input. Shared context is billed once.
+Gemini Decision 2 improves multi-step reasoning, long-context accuracy, rubric scoring, multilingual understanding, and native multimodal performance over Decision 1. noul probabilities now span the full 0 to 1 range. Confidence on score questions accounts for probability spread.
 
-For Android or Firebase apps that already call Gemini, see our guide on [adding Gemini 4 models with Firebase AI Logic](/blog/add-gemini-4-carbon-android-firebase-ai-logic/).
+For Android or Firebase-based apps that already call other Gemini models, Decision 2 fits as a fast routing or validation layer before heavier generative calls. See our earlier guide on [adding Gemini 4 Carbon to Android with Firebase AI Logic](/blog/add-gemini-4-carbon-android-firebase-ai-logic/) for full generative workflows.
 
 ![Analytics dashboard showing data metrics](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80)
 
-## Get Started with the API
+## Set up the client
 
-1. Create an API key in [Google AI Studio](https://aistudio.google.com/api-keys).
-2. Install the Google GenAI SDK: `pip install google-genai` or the equivalent for JavaScript.
-3. Point the client at the Decisions endpoint.
+Install the latest Google GenAI SDK (version 3.2 or later):
 
-The model name is `gemini-decision-2`. A no-cost tier exists in AI Studio for testing.
+```bash
+pip install -U google-genai
+```
 
-Here is a Python example that scores a video for fire, format, and action intensity:
+Create a client that targets the v1beta endpoint:
 
 ```python
 from google import genai
 
 client = genai.Client(http_options={"api_version": "v1beta"})
+```
 
+Obtain an API key from Google AI Studio. The same key works for the Decisions endpoint.
+
+## Call decisions.create()
+
+Pass the model name, shared input, and a dictionary of questions. Each question needs a type and instructions. Optional criteria refine the scoring.
+
+Here is a support-ticket example that mixes all three types:
+
+```python
 result = client.decisions.create(
     model="gemini-decision-2",
-    input=[
-        {
-            "type": "video",
-            "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
-            "mime_type": "video/mp4",
-            "resolution": "low",
+    input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
+    questions={
+        "is_damaged": {
+            "type": "noul",
+            "instructions": "Did the item arrive damaged?",
         },
-    ],
+        "queue": {
+            "type": "choice",
+            "instructions": "Which queue should handle this?",
+            "criteria": {
+                "replacements": "Damaged, missing, or wrong items.",
+                "billing": "Payment or refund issues.",
+                "general": "Product questions and account updates.",
+            },
+        },
+        "urgency": {
+            "type": "score",
+            "instructions": "How urgent is this request?",
+            "criteria": [
+                "Low: can wait 48 hours.",
+                "Medium: resolve within one business day.",
+                "High: immediate action required.",
+            ],
+        },
+    },
+)
+
+damaged = result.answers["is_damaged"]
+print(f"P(damaged)={damaged.noul:.2f} confidence={damaged.confidence:.2f}")
+print(result.answers["queue"].choice)
+print(result.answers["urgency"].score)
+```
+
+The response contains typed answers under the keys you supplied, plus usage metadata. Output tokens are always zero.
+
+## Multimodal inputs
+
+Input can be a plain string or a list of content blocks. Supported blocks include text, image, audio, video, and PDF. For video, set resolution to "low" when fine detail is unnecessary:
+
+```python
+result = client.decisions.create(
+    model="gemini-decision-2",
+    input=[{
+        "type": "video",
+        "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
+        "mime_type": "video/mp4",
+        "resolution": "low",
+    }],
     questions={
         "has_fire": {
             "type": "noul",
@@ -62,71 +112,52 @@ result = client.decisions.create(
                 "news": "News report or interview.",
             },
         },
-        "action_intensity": {
-            "type": "score",
-            "instructions": "Rate the visual action intensity of the clip.",
-            "criteria": [
-                "Calm scene with minimal motion.",
-                "Moderate movement or cuts.",
-                "Fast-paced action with dramatic effects.",
-            ],
-        },
     },
 )
-
-print("has_fire:", round(result.answers["has_fire"].noul, 2))
-print("format:", result.answers["format"].choice)
-intensity = result.answers["action_intensity"]
-print(f"intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}")
 ```
 
-The response gives a probability for the yes/no question, the selected choice, and a score with confidence. You can act on high-confidence results and escalate others.
+Images and PDFs follow the same block format. You can mix modalities in one request. The shared input is billed once regardless of how many questions you attach.
 
-## Key Improvements Over Decision 1
+![Abstract circuit board representing technology](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80)
 
-Gemini Decision 2 scores 79 on the Artificial Analysis Decision Index, up 13 points. It ties for the top position. Largest gains appear in multi-step reasoning, 256K context, rubric scoring, multilingual tasks, and native multimodal input.
+## Handle answers in code
 
-Practical wins include:
+Use the returned probabilities and confidence to decide next steps. High-confidence results can trigger automation. Low confidence can route to a human reviewer or a deeper generative model.
 
-- Long documents: Run dozens of compliance checks on contracts or agent histories up to 256K tokens in one call.
-- Visual judgment: Score video frames or screen state without generating text first.
-- Agent routing: Decide when to call a tool, switch models, or escalate.
-- Ranking: Rerank search results or products in a single request.
+```python
+a = result.answers
+if a["is_damaged"].noul > 0.9 and a["queue"].confidence > 0.7:
+    action = a["queue"].choice
+else:
+    action = "human_review"
+```
 
-YouTube uses it for content quality signals at scale. Shopping teams turn multiple buyer preferences into one offer decision.
+For score questions, the score is a probability-weighted average of level indices. Inspect the per-level probabilities when the expected value sits between levels.
 
-## Production Tips
+## Tips for production
 
-Set resolution to "low" on video when fine detail is unnecessary. This reduces tokens and cost. Always check confidence scores before auto-acting. Route low-confidence cases to a human or a generative model.
+Keep questions narrow and independent. Combine answers with ordinary conditionals in your application code rather than asking compound questions.
 
-Existing Decision 1 users should update the model name and review the [migration guide](https://aistudio.google.com/docs/decisions-api#calibration-migration) for calibration changes.
+Set confidence thresholds based on your risk tolerance. Decision 2's expanded probability range means you may need to recalibrate thresholds if you migrate from Decision 1.
 
-The API works with OpenRouter, LangChain, Vercel AI SDK, LiteLLM, and others. Enterprise teams can access it in public preview via Gemini for business on Google Cloud.
+Monitor input token usage. Context windows reach 256K tokens, but larger inputs increase cost even though the input is billed only once per request.
+
+Test with the Decisions API Playground in Google AI Studio before wiring the calls into production. For enterprise workloads, the public preview on Gemini for business uses the same model via Google Cloud endpoints.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/UEAH--23bSs"
-    title="Multimodal snap decisions with Gemini Decision 2"
+  <iframe src="https://www.youtube.com/embed/E02Hngge0zI"
+    title="Make fast multimodal decisions with the Gemini Decisions API"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-![Abstract technology circuit board](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80)
-
-## When to Choose Decision 2 vs Generative Models
-
-Use Decision 2 when the output is a fixed set of options or a score. Use generative Gemini models when you need free-form text, code, or creative content. Many apps combine both: Decision 2 routes or filters, then a generative model produces the final response.
-
-Test prompts in the [Decisions API Playground](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground?fullscreenApplet=true). Measure latency and confidence on your real data before production.
-
 ## Conclusion
 
-Gemini Decision 2 makes probability-based decisions practical at scale. It is faster, more accurate on multimodal and long-context tasks, and priced for high volume. Start with the free tier in Google AI Studio, score a few examples, and integrate the scores into your routing or quality logic.
+Gemini Decision 2 gives developers a specialized, low-latency endpoint for closed-set judgments across text and multimodal inputs. At the same $0.10 per million input tokens as Decision 1 and with zero output cost, it is practical for high-volume routing, moderation, quality scoring, and agent tool selection. Update your model string to gemini-decision-2, adjust any probability bounds in client parsers, and start evaluating questions in a single API call.
 
-The model is available now through the Gemini Decisions API.
+**Sources**
 
-## Sources
-
-- Gemini Decision 2 announcement, Google Blog, 15 December 2026: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
-- Gemini Decisions API documentation: https://aistudio.google.com/docs/decisions-api
-- Google AI Studio: https://aistudio.google.com/
+- Blog.google: Gemini Decision 2: A frontier decision model (December 15, 2026)
+- Google AI Studio: Decisions API documentation
+- Artificial Analysis Decision Index scores referenced in the announcement
