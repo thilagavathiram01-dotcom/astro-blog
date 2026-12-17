@@ -25,6 +25,14 @@ It can also interject proactively to catch a mistake or push back during a debat
 
 On the Artificial Analysis Speech-to-Speech Index, which measures task completion, reasoning, and human preference, Gemini Live Duplex 1 ranks first overall. Gemini Live 1 sits at third. Duplex 1 also averages 88.4 percent on Full-Duplex-Bench v1.5, which tests interruptions, listening cues, and background chatter.
 
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/fUG4HaMqnek"
+    title="Introducing Gemini Live Duplex 1"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen loading="lazy"></iframe>
+</div>
+
 ## Key Differences Between the Two Models
 
 Gemini Live 1 targets production voice agents at scale. It improves multilingual task completion, reaches 88.0 percent on Tau-Bench 3.0 Voice (up from 79.2 percent previously), and narrates more naturally while running multi-step tool calls. It supports the Live Interactions API and the existing Live API. Platforms such as LiveKit, Pipecat, Agora, and Vercel integrate it out of the box.
