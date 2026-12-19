@@ -1,119 +1,104 @@
 ---
-title: "How to Use Gemini Helium for Faster AI Coding"
-description: "Learn how to access and use Gemini Helium for efficient coding, agents, and high-volume tasks with lower cost and latency."
-pubDate: 2026-12-19T12:30:00
-heroImage: "https://images.unsplash.com/photo-1764452008254-eed469a4fad3?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "gemini", "tutorials", "developer", "ai"]
+title: "How to Use Gemini Helium for Faster Coding Tasks"
+description: "Step-by-step guide to Gemini Helium. Use the fast model for coding, subagents, and everyday tasks in AI Studio, Antigravity, and the Gemini app."
+pubDate: 2026-12-19T14:00:00
+heroImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "gemini", "tutorials", "how-to", "developer"]
 noindex: false
 ---
 
-Google released Gemini Helium on December 18, 2026. It targets high-volume workloads, parallel subagents, and everyday coding tasks. The model matches or beats Gemini Hydrogen on key scores while using fewer tokens and finishing turns faster.
+Google released Gemini Helium on December 18, 2026. The model replaces Gemini Hydrogen for high-volume workloads. It matches Hydrogen’s top intelligence score at the default thinking level while using over 40 percent fewer output tokens. Pricing stays the same: $1.50 per million input tokens and $7.50 per million output tokens. The context window is 1 million tokens.<grok type="render_inline_citation" citation_id="312" />
 
-Helium is available today in the Gemini API, Google AI Studio, Google Antigravity, the Gemini app, and AI Mode in Search for Pro and Ultra subscribers. This guide shows you how to start using it for coding and agent workflows.
+Helium targets everyday coding, parallel subagents, and multi-step tasks. It rolls out in the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, the Gemini app, and AI Mode in Search for Pro and Ultra subscribers. Free users in the Gemini app access it through auto model selection when it fits the prompt.<grok type="render_inline_citation" citation_id="312" />
 
-## What Gemini Helium Offers
+You can try it today without waiting for a separate beta.
 
-Helium is a mid-range model built for speed and efficiency. At its default thinking level it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens. In Google’s internal live coding tests it reduced estimated costs by 20% to 30% at medium thinking and completed coding turns up to twice as fast at the highest thinking level.
+![Developers working on laptops with code on screens](https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80)
 
-It scores 55 on the Artificial Analysis Intelligence Index v5.1 at xhigh thinking. That places it ahead of Hydrogen and competitive with larger models in its class. On Zapier’s AutomationBench v1.5 it reaches 52.0%, leading its class for multi-step business workflows.
+## What Gemini Helium Improves
 
-Pricing is $1.50 per million input tokens and $7.50 per million output tokens. The context window is 1 million tokens. Thinking tokens count as output. Free tier access is available in AI Studio and via the API with rate limits.
+Helium leads its class on the Artificial Analysis Intelligence Index v5.1. It scores 55 at the xhigh thinking level, up from 50 for Hydrogen. On Zapier’s AutomationBench v1.5 it reaches 52.0 percent. Internal live coding tests show 20 to 30 percent lower estimated costs at medium thinking. Coding turns complete up to two times faster at xhigh.<grok type="render_inline_citation" citation_id="312" />
 
-![Developer coding on a laptop at night](https://images.unsplash.com/photo-1753715613434-9c7cb58876b9?auto=format&fit=crop&w=800&q=80)
+The model makes targeted edits instead of rewriting surrounding code. It cuts unrequested actions by more than half and fabricated claims nearly in half compared with Hydrogen. Developers cancel or revert its edits 40 percent less often in live tests. Repeat file reads drop by 54 percent.<grok type="render_inline_citation" citation_id="312" />
 
-## How to Access Gemini Helium
+It works well as a parallel subagent. A larger model such as Gemini Neon can plan while Helium handles research, file lookups, and implementation. On Arena’s Code Arena WebDev leaderboard it climbs 56 points over Hydrogen and becomes the fastest model in the top 10.<grok type="render_inline_citation" citation_id="312" />
 
-You can try Helium in three places.
+For long documents it jumps nearly 30 points on GraphWalks (256k–1M tokens), scoring 86.8 percent versus 58.5 percent for Hydrogen. On Agents’ Last Exam it reaches 74.3 percent, up from 67.3 percent.<grok type="render_inline_citation" citation_id="312" />
 
-### Google AI Studio
+Thinking levels include minimal (API only), low, medium, high (default), and xhigh. Minimal returns for low-latency, high-volume calls. Video processing defaults to AUTO.<grok type="render_inline_citation" citation_id="317" />
 
-1. Go to [aistudio.google.com](https://aistudio.google.com).
-2. Sign in with your Google account.
-3. Create a new prompt or open an existing one.
-4. In the model selector, choose **gemini-helium**.
-5. Adjust the thinking level if needed (minimal through xhigh).
-6. Enter your prompt and run it.
+## How to Try Gemini Helium in Google AI Studio
 
-AI Studio is the fastest way to test prompts, compare outputs, and explore thinking levels without writing code.
+You need a Google account. Open Google AI Studio at aistudio.google.com. Select Gemini Helium from the model list. The model ID is gemini-helium.<grok type="render_inline_citation" citation_id="312" />
 
-### Gemini API
+Start with a simple coding prompt. Ask it to fix a bug in a short function or generate a unit test. Notice the response speed and the focused edits. Switch thinking levels in the UI if available to compare latency and output length.
 
-Install the official SDK and make a call. Python example:
+For multimodal tests, upload an image of a UI mockup or a PDF of requirements. Helium supports text, images, audio, and video inputs within the 1 million token window.<grok type="render_inline_citation" citation_id="313" />
 
-```python
-from google import genai
+The free tier supports prototyping. Paid tiers unlock higher limits and Flex or Batch pricing at half the standard rate.<grok type="render_inline_citation" citation_id="319" />
 
-client = genai.Client()
+## Using Helium in Google Antigravity
 
-interaction = client.interactions.create(
-    model="gemini-helium",
-    input="Explain how a binary search works and give a short Python example."
-)
-print(interaction.output_text)
-```
+Google Antigravity is the agentic coding environment. Open Antigravity and select Helium as the model for a task. It handles scoped edits, bug fixes, and UI iteration well.<grok type="render_inline_citation" citation_id="312" />
 
-JavaScript follows the same pattern with `@google/genai`. Set your API key as the `GEMINI_API_KEY` environment variable. Create the key in AI Studio under API keys.
+Pair it with a larger model for complex projects. Neon can coordinate while multiple Helium instances run research and file operations in parallel. Internal demos show Helium designing CAD models, planning Raspberry Pi wiring, and training a walking policy for a physical robot in one weekend.<grok type="render_inline_citation" citation_id="312" />
 
-The Interactions API is recommended for new projects. It supports agentic workflows more cleanly than the older generateContent endpoint.
+Grant the necessary file and tool permissions. Review the proposed edits before applying them. The model flags unverified details and reduces reverts.
 
-### Google Antigravity and the Gemini app
+## Everyday Tasks in the Gemini App
 
-Antigravity uses Helium for coding tasks and subagents. In the Gemini app, free users get Helium through automatic model selection when it fits the prompt. Pro and Ultra subscribers can select it directly in some surfaces.
+Helium is the default model for the new Gemini agent in the Gemini app. Open the app and select the Agent tab. Give it multi-step instructions such as converting a PDF portfolio into Google Slides or comparing options from emails and documents.<grok type="render_inline_citation" citation_id="312" />
 
-## Choosing the Right Thinking Level
+It works faster on to-dos and provides better-grounded responses. Free users receive it via auto selection. Pro and Ultra subscribers get broader access, including in AI Mode in Search and select Workspace features.<grok type="render_inline_citation" citation_id="312" />
 
-Helium offers five thinking levels: minimal, low, medium, high (default), and xhigh.
+Connect Google apps for fuller results. The agent keeps work in one continuous conversation.
 
-- **Minimal**: Lowest latency. Best for simple classification, routing, or high-volume calls where deep reasoning is not needed.
-- **Low / Medium**: Balanced speed and quality for everyday coding and document work.
-- **High**: Default. Good for most development and multi-step tasks.
-- **xhigh**: Strongest reasoning. Use for hard debugging, complex agents, or when accuracy matters more than speed.
+![Abstract visualization of AI neural networks and technology](https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80)
 
-Google’s internal tests showed the biggest speed and cost gains at medium and xhigh compared with Hydrogen. Start with high or medium, then test xhigh on harder problems.
+## Developer Tips for the Gemini API
 
-![Close-up of computer chips representing AI hardware](https://images.unsplash.com/photo-1666037783574-18c608f9940f?auto=format&fit=crop&w=800&q=80)
+Use the model ID gemini-helium in API calls. Set the thinking level explicitly for control. Minimal suits routing and high-volume classification. High or xhigh fits deeper coding and analysis.<grok type="render_inline_citation" citation_id="317" />
 
-## Practical Coding Example
+Enable implicit context caching for repeated long prompts. It offers a 95 percent discount on cached input tokens.<grok type="render_inline_citation" citation_id="301" />
 
-Here is a short workflow for a code review or bug fix.
+For agent workflows, structure tool schemas clearly. Helium batches tool calls and follows instructions with fewer shortcuts than Hydrogen. On TrustyWebBench it generates more secure code from the start.<grok type="render_inline_citation" citation_id="312" />
 
-1. Open AI Studio or your API client.
-2. Select gemini-helium and set thinking to high or medium.
-3. Paste the relevant function or file snippet.
-4. Prompt: “Review this code for bugs, security issues, and performance problems. Suggest targeted fixes only. Do not rewrite the whole function unless necessary.”
-5. Review the output. Helium is designed to make smaller, more targeted edits rather than rewriting surrounding code.
+Monitor output length. The efficiency gains come partly from fewer tokens, so prompts that demand exhaustive detail may still need higher thinking levels.
 
-In Google’s live coding evaluations, developers cancelled or reverted Helium edits 40% less often than Hydrogen edits. It also reduced unrequested actions by more than half and cut fabricated claims nearly in half.
+## Pricing and Limits
 
-For agentic work, Helium works well as a parallel subagent. A larger model such as Gemini Neon can plan the overall task while Helium handles research, file lookups, and implementation steps.
+Standard pricing is $1.50 per million input tokens and $7.50 per million output tokens. Flex and Batch tiers are half price. Priority is higher. The free tier exists for AI Studio and API prototyping.<grok type="render_inline_citation" citation_id="312" />
 
-## Tips for Better Results
+Output defaults to 128K tokens synchronously, with up to 1 million via background long decode. Concurrent limits apply based on your tier.<grok type="render_inline_citation" citation_id="313" />
 
-- Be specific about the scope of changes. “Fix the null check on line 42” works better than “improve this function.”
-- Use structured output or schema constraints when you need reliable JSON or tool calls.
-- For long documents or large codebases, the 1 million token window lets you pass substantial context in one request.
-- Monitor token usage. Fewer output tokens is one of Helium’s main advantages; watch the usage report in AI Studio or the API response.
-- Combine with existing tools. If you already use Gemini for Android or Firebase AI Logic, Helium can serve as a faster backend for many agent tasks. See our earlier guide on [agentic Gemini Live](/blog/agentic-gemini-live-android-ios-guide/) for related mobile workflows.
+## Tips for Best Results
 
-## Safety and Limits
+- Give clear, scoped instructions for coding tasks. Specify the files or functions to change.
+- Use Helium for parallel subagent work under a coordinating model.
+- Start at the default high thinking level and drop to medium or low for speed-sensitive jobs.
+- Review safety-sensitive outputs. Helium strengthens safeguards against misuse while reducing refusals on benign science queries.<grok type="render_inline_citation" citation_id="312" />
+- Test long-context documents early. The GraphWalks improvement helps with large codebases and reports.
 
-Helium includes the same safety stack improvements as recent Gemini models. It shows lower success rates on certain red-team biological evaluations compared with Hydrogen and refuses fewer benign science queries. For production use, review the official model card and safety report on the DeepMind site.
+Avoid vague prompts that invite unrequested rewrites. The model already prefers targeted changes.
 
-Free tier limits apply. High-volume production workloads will need billing enabled. Availability is global as of the December 18 launch.
+## Conclusion
+
+Gemini Helium delivers stronger performance than Hydrogen at the same price with lower latency and fewer tokens. It fits high-volume coding, parallel agents, and everyday multi-step tasks in AI Studio, Antigravity, and the Gemini app. Try it today for scoped edits or agent workflows and measure the speed and cost difference yourself.
+
+For related real-time voice features, see our guide to agentic Gemini Live on Android and iOS: [/blog/agentic-gemini-live-android-ios-guide/](/blog/agentic-gemini-live-android-ios-guide/).
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/MXwKRu3hSow"
-    title="Gemini Helium is here with faster replies, stronger reasoning, and more help with everyday tasks"
+  <iframe src="https://www.youtube.com/embed/uuG2Jw5yYAg"
+    title="Gemini Helium: All You Need to Know"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Conclusion
+## Sources
 
-Gemini Helium gives developers a faster, more token-efficient option for coding, agents, and high-volume tasks without raising the list price. Start in Google AI Studio to test thinking levels and prompts, then move the same model ID into your API or Antigravity workflows. The combination of speed, lower token use, and stronger discipline on edits makes it practical for daily development work.
-
-Official sources:
-- [Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
-- [Gemini API documentation](https://ai.google.dev/gemini-api/docs)
-- [Google AI Studio](https://aistudio.google.com)
+- Google Blog: Introducing Gemini Helium (December 18, 2026)
+- Google DeepMind model card for Gemini Helium
+- Google Cloud developer guide to Gemini Helium
+- Artificial Analysis Intelligence Index and related benchmarks
+- Zapier AutomationBench v1.5
