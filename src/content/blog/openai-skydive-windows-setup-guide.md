@@ -1,79 +1,71 @@
 ---
 title: "How to Set Up OpenAI Skydive on Windows for Voice Control"
-description: "Step-by-step guide to using OpenAI Skydive on Windows. Control your PC with voice or text in the ChatGPT desktop app."
+description: "Step-by-step guide to install and use OpenAI Skydive voice control on Windows ChatGPT desktop app, including permissions, limits, and tips."
 pubDate: 2026-12-19T15:00:00
 heroImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "chatgpt", "tutorials"]
+tags: ["ai-tools", "chatgpt", "tutorials", "how-to"]
 noindex: false
 ---
 
-OpenAI expanded Skydive to the ChatGPT desktop app for Windows on December 18, 2026. The feature lets you control desktop apps with spoken or typed instructions at speeds more than 10 times faster than earlier computer-use tools.
+OpenAI brought Skydive to the ChatGPT desktop app on Windows on December 18, 2026. The feature lets you control apps on your PC by speaking or typing while ChatGPT watches a live video feed of your screen and acts in real time.
 
-Skydive streams a live view of your screen to the model. It can click, type, scroll, and navigate across applications while you watch. You can interrupt or correct it at any point.
+It first launched on macOS a few days earlier. Windows users can now try the same speed and control. Eligible Plus and Business Standard subscribers get limited free access through early January.
 
-This guide covers eligibility, setup on Windows, basic use, limits, and practical tips. Facts come from OpenAI’s announcement and help documentation.
-
-## What Skydive Does
-
-Skydive turns natural language into desktop actions. Tell it to open a spreadsheet, sort rows, draft an email, or test a local build. It starts work while you are still describing the task.
-
-It runs inside the ChatGPT desktop app. There is no separate download. On Windows it requires Windows 10 version 2004 (build 19041) or later, or Windows 11.
-
-OpenAI rebuilt the computer-use stack for speed. Response times are reported as 17 times faster on the default tier and 26 times faster on the fastest tier compared with prior ChatGPT computer use using the same model.
-
-![Person working at a laptop with code on the screen](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80)
+This guide walks through eligibility, setup, daily use, limits, and practical tips based on OpenAI’s official help documentation.
 
 ## Who Can Use Skydive on Windows
 
-Skydive is available to Pro users outside the European Economic Area, United Kingdom, and Switzerland, and to Business Premium users globally. It draws from the same usage allowances as ChatGPT and Codex.
+Skydive requires the ChatGPT desktop app on Windows 10 version 2004 or later, or Windows 11. Use the regular ChatGPT app, not ChatGPT Classic.
 
-Weekly caps in default mode are roughly 5 hours for Pro 100, 10 hours for Pro 200, and 25 hours for Pro 500. The fastest mode reduces those figures. Business Premium includes about 5 hours per week.
+Full access comes with ChatGPT Pro (Pro 100, Pro 200, Pro 500) outside the European Economic Area, United Kingdom, and Switzerland, and with Business Premium seats worldwide. During the holiday promotion that ends January 2, 2027 at 10 a.m. PT, Plus users outside those regions and Business Standard users anywhere can try Skydive free for up to 60 minutes per week at Default speed.
 
-Until January 2, 2026, Plus and Business Standard subscribers can try Skydive for up to one hour per week. After that date the limited access ends unless your plan includes it.
+If you do not upgrade by the deadline, access ends even if minutes remain. Check the OpenAI Help Center for the exact promo details.
 
-The feature does not save screen images or audio from sessions, according to OpenAI. Sensitive actions such as sending messages or deleting files may prompt for confirmation.
+Mac users already have dedicated guides. See our [OpenAI Skydive Mac setup walkthrough](/blog/how-to-use-openai-skydive-mac/) for the earlier platform.
 
-## Set Up Skydive on Windows
+![Laptop on a wooden desk showing a productivity workspace](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80)
 
-1. Install or update the ChatGPT desktop app. If you used the Microsoft Store, check for updates there. Quit and reopen the app after any update.
-2. Sign in with an eligible account or workspace. Switch accounts if needed.
-3. Look for the Skydive icon next to your profile at the bottom of the sidebar. If it is missing, confirm the app is current and restart it.
-4. Click Skydive and follow the prompts. Allow screen recording so the model can see the desktop. Microphone access is optional if you prefer to type.
-5. After setup, reopen Skydive from the sidebar, the Windows taskbar icon, or the default shortcut Ctrl + Shift + Space.
+## Install and Update the ChatGPT App
 
-You can adjust mouse speed in settings so the cursor moves slowly enough to follow or as fast as possible.
+1. Download the ChatGPT desktop app from the Microsoft Store or OpenAI’s site if you do not already have it.
+2. Open the app and sign in with the account that has an eligible plan or the holiday offer.
+3. If Skydive does not appear, switch workspaces if you use more than one.
+4. Check for updates. On Microsoft Store installs, open the Store and update ChatGPT. Otherwise use the in-app update check.
+5. Quit and reopen the app. Look for the Skydive icon next to your profile at the bottom of the sidebar.
+
+The first time you select Skydive, follow the setup prompts. You can type requests immediately. Microphone access is optional and only needed for voice.
+
+## Grant Permissions and Configure Settings
+
+Windows asks for screen recording permission so Skydive can see the desktop. Approve it when prompted. Microphone permission appears only if you choose voice.
+
+After setup, open the Skydive menu from the Windows taskbar and select Settings. There you can:
+
+- Change the keyboard shortcut (default is often Ctrl + Shift + Space).
+- Add custom instructions, such as preferred apps for email or browsers.
+- Adjust action speed between Deliberate, Balanced (default), and Fast. This controls click and type speed and is separate from model speed.
+
+On Pro 500 you can also choose Fastest model speed, which uses the shared allowance more quickly.
 
 ## Use Skydive for Everyday Tasks
 
-Start a session and speak or type a clear request. Examples include:
+Select Skydive in the sidebar or press your shortcut. A control bar appears. Type a request or tap the microphone and speak.
 
-- Open Excel and sort this table by the sales column descending.
-- Draft a reply to the latest email in Outlook and leave it in the drafts folder.
-- Switch to the browser, go to the project dashboard, and export the report.
+Skydive can begin the first steps while you are still describing the task. Examples from OpenAI include:
 
-Skydive can draw annotations or circle controls to show you where to click. You can interrupt mid-task by speaking a correction or pressing Stop. Moving the mouse pauses control; Esc twice within one second stops the current task on Windows.
+- “Show me where to turn on dark mode” — it points to the control.
+- “Turn it on for me” — it uses its own cursor to make the change.
+- Editing a chart: “Turn this into a bar chart and move the legend below it.”
 
-For developers, Skydive works alongside Codex. Ask it to run a local test, inspect logs, or navigate a cloud console while you stay in the conversation.
+You can give new instructions mid-task. To stop listening while typing, expand the text field and mute the microphone icon. Select Stop to end the current task without closing Skydive. Moving your mouse can pause actions temporarily.
 
-Related reading: see the earlier guide on [ChatGPT live video with GPT-Live-1.2](/blog/chatgpt-live-video-gpt-live-1-2-guide/).
+OpenAI states it does not retain video or audio data from Skydive sessions and does not train on that data. Prompt transcripts and action summaries may be kept only when safety checks flag a concern. If Skydive opens a regular ChatGPT chat, normal training settings apply.
 
-## Limits and Practical Tips
+![Person working at a computer with dual monitors and laptop](https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80)
 
-Skydive is limited by app responsiveness. Slow-loading pages or apps that rate-limit input reduce speed. Some software blocks rapid automation.
+## Watch the Official Introduction
 
-Keep sensitive documents closed before starting a session. Review permissions carefully. The model sees only what is on screen when screen recording is allowed.
-
-Usage counts against your weekly allowance whenever the model is listening or acting. Silence while the session is active can still consume time on some plans.
-
-Test with simple tasks first, such as opening Notepad and typing a short string. Watch the cursor. Stop immediately if it acts on the wrong window.
-
-OpenAI notes that Skydive often begins the first step while you are still speaking. Give complete but concise instructions for best results.
-
-![Close-up of programming code on a computer monitor](https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80)
-
-## Video Overview
-
-OpenAI published a livestream introducing Skydive with demos of real-time desktop control.
+OpenAI’s launch video shows Skydive in action across common desktop tasks.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/suIHOhNhgao"
@@ -83,10 +75,44 @@ OpenAI published a livestream introducing Skydive with demos of real-time deskto
     allowfullscreen loading="lazy"></iframe>
 </div>
 
+## Usage Limits and What Counts
+
+Skydive shares the included usage allowance with ChatGPT Work and Codex. Background listening counts even when you are not speaking. The longer it listens or acts, the more of the allowance it consumes.
+
+Notices appear at 10–40 percent and later higher thresholds. The first time you reach 50 percent or more of a 5-hour or weekly allowance, Skydive pauses and asks whether to continue. After you confirm once for that allowance, it does not ask again until reset.
+
+At 100 percent, Limit reached or Using credits warnings appear. If you have no credits, the session ends. Credits, when available, charge by the second (50 credits per minute at Default speed).
+
+The holiday free hour for Plus and Standard Business is separate and resets weekly until the January 2 cutoff.
+
+## Tips for Better Results
+
+Start with short, clear requests. Watch the on-screen actions, especially before messages are sent or files are deleted. Skydive can pause for confirmation on sensitive steps.
+
+Use custom instructions to set preferences once. Mute the microphone when you only want to type so listening does not burn allowance.
+
+Test with non-critical apps first. Accuracy is similar to earlier computer-use features; the main gain is speed from the continuous video stream.
+
+Keep the ChatGPT app updated. If the icon disappears, switch accounts and relaunch.
+
+## Limitations to Expect
+
+Skydive works on the visible desktop only. It cannot see windows you have minimized or other monitors unless they are in view. Quick interruptions or complex multi-app workflows may need mid-task corrections.
+
+Regional restrictions apply for Pro plans. Free and Go users do not receive Skydive. The feature is still rolling out, so some eligible accounts may see it later.
+
+Privacy controls live in the app settings and Windows privacy pages for screen recording and microphone.
+
 ## Conclusion
 
-Skydive brings real-time voice and text control of Windows desktop apps inside the ChatGPT desktop application. Setup requires an eligible plan, an updated app, and screen-recording permission. Once running, it handles multi-step tasks faster than prior computer-use tools while letting you watch and intervene.
+Skydive on Windows brings voice and text control of desktop apps to ChatGPT users who previously waited for the macOS launch. Update the desktop app, select the Skydive icon, grant screen permission, and try a short task.
 
-Start with small, reversible actions. Confirm your weekly allowance and test the shortcut. As more users gain access, the feature expands what you can hand off without switching between mouse, keyboard, and chat.
+Plus and Business Standard users can experiment with the free weekly hour through January 2. Pro and Business Premium users get ongoing access within their shared usage limits.
 
-Sources: OpenAI Meet Skydive announcement (December 14 and 18, 2026 updates); OpenAI Help Center article on using Skydive on Mac and Windows.
+Check OpenAI’s Help Center for the latest availability in your region and review usage notices so you stay inside your allowance.
+
+## Sources
+
+- [Using Skydive on Mac and Windows](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) — OpenAI Help Center, updated December 2026
+- [Meet Skydive](https://openai.com/index/meet-skydive/) — OpenAI announcement
+- [Introducing Skydive in ChatGPT](https://www.youtube.com/watch?v=suIHOhNhgao) — official OpenAI video
