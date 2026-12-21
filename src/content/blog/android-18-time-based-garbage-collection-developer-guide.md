@@ -1,95 +1,100 @@
 ---
-title: "Android 18 Time-Based GC: Developer Tuning Guide"
-description: "How time-based garbage collection in Android 18 ART changes heap behavior. Reduce churn, avoid System.gc(), and profile correctly."
-pubDate: 2026-12-18T10:00:00
-heroImage: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["android", "developer", "tutorials", "how-to"]
+title: "Android 18 Time-Based GC: What Developers Must Know"
+description: "Android 18 enables time-based garbage collection by default in ART. Learn how it balances CPU and memory, key changes from utilization-based triggering, and practical tips for reducing allocation churn."
+pubDate: 2026-12-21T15:00:00
+heroImage: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["android", "developer", "tutorials"]
 noindex: false
 ---
 
-Android 18 makes time-based garbage collection the default in the Android Runtime (ART). The change applies to every app on Android 18 and higher, regardless of target SDK. Pixel devices on Android 17 already run it.
+Android 18 changes how the Android Runtime (ART) decides when to run garbage collection. Time-based triggering replaces the older utilization-based system and becomes the default for all apps on Android 18 and higher, regardless of target SDK.
 
-The new trigger balances the fraction of CPU time spent on collections against the fraction of device memory held by unreachable objects. It replaces seven interdependent utilization knobs that were hard to tune and often left idle apps holding temporary garbage.
+This shift aims to balance CPU time spent on collections against memory held by unreachable objects. Pixel testing showed reduced CPU spent on memory compression, fewer low-memory kills, and fewer cold starts on constrained devices.
 
-Developers see larger heaps during allocation bursts and automatic shrinkage once the rate drops. Most apps need no code changes. Profiling and a few habits do.
+Developers can already test the behavior on physical Pixel devices running Android 17 or any Android 18 Beta device or emulator.
+
+![Android phone showing code on screen](https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=800&q=80)
 
 ## Why Time-Based Triggering Matters
 
-Utilization-based triggering limited unreachable objects to a fixed fraction of live heap size. Seven knobs controlled the target footprint: heapsize, heapgrowthlimit, heapstartsize, heaptargetutilization, heapminfree, heapmaxfree, and foreground-heap-growth-multiplier.
+ART previously used seven tuning knobs to keep unreachable objects to a fixed fraction of live heap size. Those knobs (heapminfree, heapmaxfree, heaptargetutilization, and others) were hard for device makers to set correctly. Aggressive settings caused jank. Relaxed settings increased memory pressure and slower app switches.
 
-Those knobs produced inconsistent results across apps. A small, high-allocation process spent heavy CPU to keep a tight heap. A large, low-allocation process held far more unreachable memory with almost no collection effort. Idle apps that finished a burst just below the target footprint kept garbage indefinitely.
+Time-based triggering considers both bytes allocated since the last collection and elapsed time. The longer an app has gone without a collection, the lower the threshold for the next one. This automatically adapts to allocation rate and idle periods.
 
-Time-based triggering removes the complex knobs. Only heapsize and heapgrowthlimit remain. The collector adapts to allocation rate and elapsed time since the last collection. Testing on Pixel devices in the Android 17 Beta showed reduced kswapd CPU time, fewer low-memory kills, and fewer cold starts on constrained devices. Battery impact stayed neutral.
+The core balance is:
 
-![Developer analyzing Android app performance on a laptop](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80)
+```
+cpu_cost_of_gc / time_since_gc = bytes_allocated_since_gc / total_device_memory
+```
 
-## Key Takeaways for Developers
+The threshold that triggers the next collection is:
+
+```
+threshold = 0.5 × cpu_cost_of_gc × total_device_memory
+```
+
+When the area under the curve of potentially unreachable objects reaches this threshold, ART starts a collection. During high allocation rates the heap can grow larger temporarily to reduce collection frequency. When allocation slows or the app idles, the heap shrinks.
+
+## Key Takeaways for App Developers
+
+Three practical changes stand out.
 
 ### Reduce allocation churn
 
-Garbage collection activity still scales with bytes allocated. Cutting unnecessary allocations remains the highest-impact change.
+Collections still scale with bytes allocated. Cutting unnecessary allocations remains the most effective way to lower GC activity. With time-based triggering, lower churn also raises heap utilization and reduces total heap size once the rate drops.
 
-Under time-based triggering the benefits appear differently. Lower churn raises heap utilization and shrinks total heap size. During heavy allocation the heap grows larger than before because the collector temporarily tolerates more unreachable objects to reduce collection frequency. The size contracts automatically once the rate falls.
+Use Perfetto's ART Allocation Profiling to find hot spots. Focus on short-lived objects created during scrolling, transitions, or parsing.
 
-Use Perfetto ART Allocation Profiling to find the hottest allocation sites.
+### Avoid System.gc() and Runtime.gc()
 
-### Avoid explicit System.gc() or Runtime.gc()
+These calls force full, compacting collections. They are expensive and bypass the concurrent, adaptive scheduling that time-based triggering provides. They can hurt the system-wide efficiency gains Google measured on Pixel devices.
 
-These calls force full, compacting collections. Normal ART collections run concurrently. Explicit calls raise CPU cost and bypass the device-wide balance the new trigger aims for.
+Reserve them for tests only.
 
-Reserve them for tests. In production let the time-based collector reclaim idle heap.
+### Do not use Runtime.totalMemory() to predict GC
 
-### Stop predicting GC from Runtime.totalMemory()
+Under time-based triggering, `Runtime.totalMemory()` reports the heap growth limit rather than a shrinking target footprint. `Runtime.freeMemory()` is affected the same way. The difference between the two still reflects currently allocated objects, but neither value reliably predicts the next collection.
 
-Under time-based triggering, Runtime.totalMemory() reports the growth limit rather than a utilization target. The difference totalMemory() - freeMemory() still shows live objects. Heap Alloc in dumpsys meminfo continues to reflect allocated memory.
+The Heap Size and Heap Free fields in `dumpsys meminfo` show the same values. Prefer Heap Alloc and other memory metrics for profiling.
 
-Do not use the old Dalvik Heap Size numbers to forecast the next collection. The trigger now depends on both bytes allocated and time elapsed.
+## How to Test Today
 
-## How the Threshold Works
+1. Use a physical Pixel running Android 17 (emulator images do not enable it) or any Android 18 Beta device/emulator.
+2. Profile allocation rates with Android Studio Memory Profiler or Perfetto.
+3. Watch for larger temporary heaps during bursts and automatic shrinkage on idle.
+4. Confirm no reliance on explicit `System.gc()` calls in production code.
 
-The collector balances CPU fraction against memory fraction. It tracks the area under the curve of potentially unreachable objects over time. The next collection fires when that area reaches a threshold:
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/fOXJR5qLq54"
+    title="Engineering memory-performant Android apps"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen loading="lazy"></iframe>
+</div>
 
-threshold = 0.5 × cpu_cost_of_gc × total_device_memory
+## Relationship to Other Android 18 Memory Changes
 
-A pure time path also exists. ART schedules a threshold-check task on the HeapTaskDaemon thread. If the app stops allocating, the task fires when the decaying target footprint reaches the current heap size. New allocations can move the task earlier without constant lock traffic.
+Time-based GC works alongside the per-process soft memory limits for background services introduced in Android 18 Beta 1. Soft limits reclaim cold pages and compress idle heap into zRAM without killing the process. Time-based triggering helps keep the active working set smaller so fewer pages need reclaiming.
 
-Generational collections continue. After a full collection the next one is typically young. Young collections scan a smaller portion of the heap and finish faster, though they may reclaim less.
+For details on soft limits and ADB testing commands, see our [Android 18 soft memory limits developer guide](/blog/android-18-soft-memory-limits-developer-guide/).
 
-![Smartphone showing system resource graphs](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80)
+## Tips for Lower Memory Pressure
 
-## Step-by-Step Profiling Adjustments
+- Decode bitmaps to exact display size and release caches in `onStop()`.
+- Move long-running background work to WorkManager or a separate lightweight process.
+- Enable R8 shrinking to reduce code and resource footprint loaded into RAM.
+- Profile on release builds; debug builds inflate residency.
 
-1. Install the app on a Pixel running Android 17 or any device or emulator on Android 18 Beta.
-2. Capture a Perfetto trace with the dalvik tag. Look for HeapTaskDaemon activity and the threshold-check task.
-3. Force an idle period of several seconds after a known allocation burst.
-4. Record Runtime.totalMemory() and freeMemory() before and after the idle window. Compare the difference against Heap Alloc from dumpsys meminfo.
-5. Confirm no System.gc() calls appear in the allocation path or background work.
-6. Re-run the same workload on a release build. Debug builds inflate memory use and hide real behavior.
-
-These steps reveal whether the new trigger reclaims temporary objects as expected and whether any remaining explicit collections still fire.
-
-## Tips for Lower-RAM Devices
-
-Devices with 4–8 GB of RAM saw the clearest gains in the Pixel Beta tests: fewer process kills and smoother UI. Keep allocation rates low during screen transitions and startup. Prefer object reuse and pooling for short-lived data that previously triggered frequent collections.
-
-If you previously called System.gc() after background work to free RAM for other apps, remove those calls. The time-based collector now handles the same reclamation with less CPU.
-
-For related memory limits that roll out alongside this change, see our [Android 18 Beta 1 ART Updates guide](/blog/android-18-beta-1-art-updates-messagequeue-gc-guide/).
+![Developer workspace with Android device](https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80)
 
 ## Conclusion
 
-Time-based garbage collection removes years of brittle utilization tuning and lets ART balance CPU and memory automatically across every process. Developers focus on reducing allocation churn and avoiding explicit collections. Profile with the new Runtime.totalMemory() semantics and idle-period heap dumps. The result is less swap pressure, fewer cold starts, and smoother performance on constrained devices without code changes for most apps.
+Time-based garbage collection triggering removes complex tuning knobs and automatically balances CPU effort against memory use. Most apps need no code changes. The main actions are reducing allocation churn, avoiding manual GC calls, and updating any profiling that relied on the old `Runtime.totalMemory()` behavior.
+
+Test on supported devices now so your apps stay responsive when Android 18 reaches more users.
 
 ## Sources
 
 - [How it works: time-based garbage collection triggering](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering) — Android Developers Blog, December 17, 2026
 - [The first beta of Android 18](https://developer.android.com/blog/posts/the-first-beta-of-android-18) — Android Developers Blog, December 4, 2026
 - [Overview of memory management](https://developer.android.com/topic/performance/memory) — Android Developers
-
-<div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/xVcMW5HE5wg"
-    title="Android 18 Beta 1 Released EARLY! Everything New & First Impressions"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen loading="lazy"></iframe>
-</div>
