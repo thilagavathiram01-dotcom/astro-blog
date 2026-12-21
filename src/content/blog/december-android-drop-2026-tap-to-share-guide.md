@@ -1,103 +1,92 @@
 ---
 title: "December Android Drop 2026: Tap to Share Guide"
-description: "Learn how to use Tap to Share, Gemini on Android Auto, and other new features in Google's December Android Drop 2026."
-pubDate: 2026-12-03T18:00:00
-heroImage: "https://images.unsplash.com/photo-1756877564709-51eeda47a093?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["android", "how-to", "tutorials", "google", "productivity"]
+description: "How to use Tap to Share, Google Photos video maker, Family Hub, and other features from the December 2026 Android Drop on your phone."
+pubDate: 2026-12-21T14:00:00
+heroImage: "https://images.unsplash.com/photo-1706759755767-526cdaa02109?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["android", "tutorials", "how-to"]
 noindex: false
 ---
 
-Google rolled out the December Android Drop on December 1, 2026. It adds seven practical features that work across many phones, not just Pixel devices.<grok type="render_inline_citation" citation_id="20" />
+Google’s December Android Drop adds seven practical features that simplify sharing, creating videos, managing family accounts, and more. Announced on 1 December 2026, the updates roll out through Google Play services and individual apps rather than a full OS upgrade.
 
-The standout change is Tap to Share. You can now send photos, videos, and contact information by touching two compatible phones together. The feature also works directly from Google Photos.
+Tap to Share now works from Google Photos and reaches more devices. The video maker in Google Photos turns clips into finished videos in a few taps. These changes help everyday users move content faster and create polished results without extra apps.
 
-This guide shows exactly how to use the main new tools. Most require no OS upgrade beyond Android 11 or later for some functions.
+For context on related Android 17 updates, see our guide to [Android 17 December expert security features](/blog/android-17-december-expert-security-features-guide/).
 
-## What Is Tap to Share?
+## What the December Android Drop includes
 
-Tap to Share lets you transfer content without opening the share menu or pairing devices first. Hold two supported phones near each other and the transfer starts.
+The drop covers seven features. Availability varies by device, region, and account:
 
-It previously launched on Pixel 6 and newer. The December Drop expands it to Xiaomi 17 and 18 Pro series, Oppo Find X10 series, and the Motorola Signature 27. Samsung support is listed as coming soon.<grok type="render_inline_citation" citation_id="24" />
+1. Tap to Share expands to more phones and works directly from Google Photos.
+2. Gemini on Android Auto summarizes emails and reschedules events by voice.
+3. Ask Family Link helps parents review apps and safety settings (U.S., English).
+4. Family Hub centralizes Family Group tools in Settings (global).
+5. Video maker in Google Photos creates highlight videos with templates and soundtracks (global).
+6. Sign-to-text in Gboard translates American Sign Language from the camera (select Android 17 phones with Gemini Intelligence).
+7. Redesigned 3D emoji add depth on select Android 17 devices.
 
-You need NFC turned on. The feature does not work inside work profiles.
+Most users will see Family Hub and the Photos video maker first. Tap to Share and sign-to-text depend on specific hardware.
 
-![Two modern smartphones with multiple camera lenses placed close together](https://images.unsplash.com/photo-1756877564709-51eeda47a093?auto=format&fit=crop&w=800&q=80)
+![Two modern smartphones placed side by side](https://images.unsplash.com/photo-1727132527153-683df2c70cd6?auto=format&fit=crop&w=800&q=80)
 
-## How to Use Tap to Share
+## How to use Tap to Share
 
-Follow these steps on a supported device:
+Tap to Share lets you send photos, videos, and contact information by touching two compatible phones together. No menus, no pairing, no contact search.
 
-1. Open the photo, video, or contact you want to send.
-2. Make sure NFC is enabled in Settings > Connected devices or Quick Settings.
-3. Bring the back of your phone close to the other supported phone.
-4. Confirm the transfer when the prompt appears.
+Supported devices currently include Pixel 6 and newer, Xiaomi 17 and 18 Pro series, Oppo Find X10 series, and motorola signature 27. Samsung support is listed as coming soon. Check the official support page for the latest list.
 
-For Google Photos, open any image, then tap the second phone. The share sheet appears automatically.
+### Steps to share from Google Photos
 
-Both phones must be unlocked for the fastest transfer. The process takes only a few seconds for typical photos.
+1. Open the Google Photos app and select the photo or video you want to send.
+2. Hold the top of your phone against the top of the other unlocked Android phone.
+3. Wait for the transfer prompt and confirm on both devices if asked.
+4. The file moves in seconds.
 
-## Gemini Email Help on Android Auto
+You can also initiate a share from the system share sheet on supported devices. Keep both phones unlocked and close enough for the NFC or proximity detection to trigger.
 
-Drivers can now ask Gemini to manage Gmail while on the road. The feature works on Android 11 or later in countries where Android Auto and Gemini are available.<grok type="render_inline_citation" citation_id="15" />
+If Tap to Share does not appear, update Google Play services and confirm your device is on the supported list. Work-profile apps are not supported.
 
-You can say:
+## Create videos with the Google Photos video maker
 
-- "Check my inbox."
-- "Summarize this email."
-- "Star this message."
-- "Reschedule the meeting to tomorrow at 3."
+The video maker turns everyday clips into shareable videos without a separate editor. Select moments, pick a template, and choose a soundtrack. Photos automatically cuts and syncs the video to the beat.
 
-Gemini reads the relevant content aloud and handles calendar changes by voice. Keep your eyes on the road and hands on the wheel.
+It is available globally. Open Google Photos, tap the Create button (or the + icon), and look for the video maker or highlight video option.
 
-The same Gemini capabilities that already work in the car for other tasks now cover email and calendar updates.
+### Quick steps
 
-## Ask Family Link for Parents
+1. Open Google Photos.
+2. Tap Create, then select Video maker or Highlight video.
+3. Choose a template that matches the mood of your clips.
+4. Select the photos and videos you want to include.
+5. Pick a soundtrack if the template does not include one.
+6. Let Photos generate the video, then review and share.
 
-Ask Family Link is a new conversational assistant inside the Family Link app. Parents can ask questions about apps, screen time, and safety settings instead of navigating menus.<grok type="render_inline_citation" citation_id="17" />
+The result is ready while the memory is still fresh. You can still open the full editor later for finer adjustments such as trim or text overlays.
 
-It launched first in the US in English. Examples of useful prompts include:
+![Hand holding a smartphone displaying an app](https://images.unsplash.com/photo-1596346599094-4dfa5c61fd0d?auto=format&fit=crop&w=800&q=80)
 
-- "How much screen time did Alex use today?"
-- "Lock the phone for dinner."
-- "Add 30 minutes of bonus time."
+## Family Hub and other useful tools
 
-The assistant can apply changes directly from the chat. Screen time data and settings are not used to train AI models.
+Family Hub lives in Android Settings. It shows real-time locations of family members who share location, lists shared subscriptions and Google One storage, and provides shortcuts to YouTube, Calendar, and Password Manager. It also suggests features your group can try together. The hub is rolling out globally.
 
-## Other December Drop Features
+Ask Family Link adds a conversational assistant inside the Family Link app. Parents can ask for help reviewing a child’s apps, adjusting safety features, or setting healthy digital habits. The feature started in the United States in English.
 
-### Google Photos Video Maker
+Gemini on Android Auto (requires Android 11 or later in supported countries) lets you check your inbox, hear summaries of long emails, star important messages, and reschedule calendar events by voice while driving.
 
-Select clips, choose a template, and pick a soundtrack. Google Photos edits the video and syncs cuts to the music. The tool is rolling out globally.
+Sign-to-text and the new 3D emoji target specific Android 17 devices with Gemini Intelligence. Sign-to-text converts one- or two-handed ASL signing and fingerspelling into text for messaging or search.
 
-### Family Hub in Settings
+## Tips for the best results
 
-A new Family Group section in Android Settings shows real-time locations, shared subscriptions, Google One storage, and shortcuts to YouTube, Calendar, and Password Manager. It is available worldwide.
+- Update Google Play services and the relevant apps (Photos, Family Link, Gboard) before you look for new features.
+- Visit android.com/drop on your phone to see which features your device currently supports.
+- For Tap to Share, keep both phones unlocked and avoid thick cases that block the sensors.
+- In Photos video maker, start with shorter clips so the automatic cuts stay tight.
+- Family Hub only shows location data for members who have already opted into sharing.
+- Availability can change; some features remain limited by region or hardware even after the initial rollout.
 
-### Gboard Sign-to-Text
+## Watch a walkthrough
 
-On select Motorola, Samsung, and Pixel devices running Android 17 with Gemini Intelligence, you can sign American Sign Language to the camera. Gboard converts it to text. It supports one-handed and two-handed signing plus fingerspelling.
-
-### Redesigned 3D Emoji
-
-Hundreds of emoji received a 3D refresh for chats and reactions on Android 17 devices.
-
-![Person holding a smartphone showing a colorful home screen](https://images.unsplash.com/photo-1772986646412-40ed9d3eab53?auto=format&fit=crop&w=800&q=80)
-
-## Tips for Best Results
-
-Keep Google Play services updated. Many Drop features arrive through Play services rather than a full system update.
-
-Check device compatibility lists before trying Tap to Share. Not every Android 17 phone receives every feature on day one.
-
-For Android Auto, confirm Gemini is set as the default assistant and that you have an active internet connection while driving.
-
-If Tap to Share does not appear, toggle NFC off and on, then restart both phones.
-
-## Related Android 17 Changes
-
-The same week Google also released the Android 17 December platform update. It adds finer color hue controls, Auracast voice broadcasting preview, and hearing aid controls on the lock screen. Read more in our [Android 17 December update guide](/blog/android-17-december-update-color-auracast-guide/).
-
-## Watch the December Drop Overview
+A recent overview covers the full December Android Drop, including Tap to Share demos and the Photos video maker.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/PlQ_Dnr_gMo"
@@ -109,12 +98,13 @@ The same week Google also released the Android 17 December platform update. It a
 
 ## Conclusion
 
-The December Android Drop focuses on everyday convenience. Tap to Share removes friction from photo transfers. Gemini on Android Auto turns drive time into productive time without touching the screen. Family tools and video creation tools arrive for more users.
+The December 2026 Android Drop focuses on faster sharing and simpler creation. Tap to Share removes friction when you hand a photo to someone nearby. The Photos video maker turns a stack of clips into a finished video in minutes. Family Hub and the other tools reduce the number of places you need to check for family or driving tasks.
 
-Update your apps and check Settings for the new Family Hub. Try Tap to Share the next time you want to send a photo to someone nearby.
+Open Google Photos today and try the video maker with a few recent clips. If your phone is on the supported list, test Tap to Share with a friend. Check the official Android Drop page for device-specific availability and any updates that arrive after the initial announcement.
 
 ## Sources
 
-- Google Blog: December Android Drop 2026
-- Android Authority and 9to5Google coverage of supported devices
-- Official Family Link and Android Auto feature announcements
+- [December Android Drop: Share moments with tap to share, video maker, and more](https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/) — Google, 1 December 2026
+- [Android Drop December 2026 features page](https://www.android.com/intl/en_us/new-features-on-android/featured/december-2026/) — Android
+- [Supported devices for Tap to Share](https://support.google.com/android/answer/17161144) — Google Support
+- [December 2026 Android Drop – HUGE New Features for ALL Android Phones!](https://www.youtube.com/watch?v=PlQ_Dnr_gMo) — In Depth Tech Reviews, YouTube
