@@ -1,98 +1,70 @@
 ---
-title: "How to Create Custom Widgets with Gemini on Pixel 10 and 11"
-description: "Step-by-step guide to Create My Widget on Pixel 10 and 11 using Gemini. Eligibility, prompts, editing tips, and limitations explained."
-pubDate: 2026-11-17T15:00:00
+title: "How to Create Custom Widgets with Gemini on Pixel"
+description: "Step-by-step guide to Create My Widget on Pixel 10 and 11. Build personalized home screen widgets with Gemini Intelligence prompts."
+pubDate: 2026-12-21T14:00:00
 heroImage: "https://images.unsplash.com/photo-1760900051041-90417b9c110e?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["pixel", "gemini", "tutorials", "how-to", "android"]
+tags: ["pixel", "gemini", "android", "how-to", "tutorials"]
 noindex: false
 ---
 
-Google’s November 2026 Pixel Drop expanded Gemini Intelligence to the Pixel 10 series and introduced Create My Widget. This feature lets eligible Pixel 10 and Pixel 11 owners build personalized home-screen widgets by describing them in plain English—no coding required. Widgets can pull live data from Search, weather, or (where available) connected Google apps such as Calendar and Gmail.
+Pixel owners can now build home screen widgets by describing them in plain language. Create My Widget, part of Gemini Intelligence, turns a short prompt into a functional widget that pulls data from Google apps and the web.
 
-This guide covers eligibility, step-by-step creation, editing, practical tips, and current limitations based on official Google support and the November 2026 announcements.
+The feature launched as part of the November 2026 Pixel Drop and is available on Pixel 10 and Pixel 11 series devices in select countries. This guide covers eligibility, setup, creation steps, and practical tips.
 
-![Custom Android home screen interface on a smartphone](https://images.unsplash.com/photo-1760900051041-90417b9c110e?auto=format&fit=crop&w=800&q=80)
+## Who can use Create My Widget
 
-## Who Can Use Create My Widget
+Google limits the feature to specific hardware and regions. You need a Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, or any Pixel 11 model. The Pixel 10a is excluded.
 
-Create My Widget is available if all of the following are true:
+You must be 18 or older, use the phone in English, and live in Australia, Canada, India, the United Kingdom, or the United States. UK users cannot use Connected Apps integration, so widgets that rely on Gmail or Calendar data have fewer options.
 
-- You own a Pixel 10, Pixel 10 Pro, Pixel 10 Pro XL, Pixel 10 Pro Fold, or any Pixel 11 series model (Pixel 10a is excluded).
-- You are 18 or older.
-- Your device language is set to English.
-- You are in Australia, Canada, India, the United Kingdom, or the United States.
+If the feature is missing after the November update, join the Create My Widget beta in the Play Store. Search for the app or open the beta link, tap Become a tester, wait a few minutes, then update the app.
 
-Gemini Connected Apps integration (for personal data from Gmail, Calendar, etc.) is not available in the UK. Some higher-usage features may require a subscription. Always verify widget content because generative results can contain errors.
+## How to create a custom widget
 
-The feature is rolling out gradually with the November Pixel Drop (based on Android 17 QPR2). Eligible users can also join the Create My Widget beta on the Play Store for earlier access, even before the full system update arrives.
+Long-press an empty area on your home screen. Tap Widgets, then tap the Create button that appears in the top-right corner. This opens the Create My Widget interface.
 
-## How to Create a Widget with an Open Prompt
+You can start from a template or describe your own. Tap Describe your widget and type a clear request. Examples include “Show my next three calendar events and the current temperature” or “Track the score of my favorite football team and show the next match date.”
 
-1. On your Home screen, touch and hold an empty area.
-2. Tap **Widgets**, then tap **Create**.
-3. Tap **Describe your widget**.
-4. Type a clear description and tap **Send**. Examples include “Show me the next soccer game” or “Countdown to my vacation on July 15.”
-5. Review the preview. If the widget needs device or app data, tap **Allow**.
-6. Tap **+ Add** to place it on your Home screen.
+Gemini processes the prompt and shows a progress indicator. It may ask follow-up questions if details are missing. Review the preview. Tap Edit if you want changes, or tap Add to place the widget on your home screen.
 
-You can also start from suggested templates (Important dates, Sports & fitness, Finance, etc.) and customize them.
+The widget appears immediately and can be resized by long-pressing and dragging the handles. You can also long-press an existing custom widget and choose Edit to refine the prompt later.
 
-During setup you can choose “Use Google apps connected to Gemini” (for personal data) or “Use web data & location only” (for public info such as weather or scores).
+![Android phone home screen with apps and widgets](https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80)
+
+## Practical examples that work well
+
+Specific prompts produce better results. Instead of “meal planner,” try “Suggest three high-protein dinner recipes each week and include a link to the full recipe.” Gemini can pull recipe data from the web and display it in a compact card.
+
+For travel, ask for a countdown to a trip that also shows the next calendar event and flight confirmation details pulled from Gmail (where Connected Apps is available). For fitness, request wind speed and rain probability only if you are a cyclist.
+
+Spending trackers, stock prices for a short list of symbols, and sports scores are common successes. Widgets that need third-party app data (non-Google) usually cannot access it directly.
+
+## Tips for better results
+
+Be precise about the data you want and how often it should update. Mention sources when possible (“from my Calendar” or “from the web”). After generation, use the Edit button rather than starting over.
+
+Check the displayed information, especially for time-sensitive items. Gemini can make mistakes, and the feature is still labeled beta in some rollouts. Higher usage limits may require a Google AI subscription.
+
+You can leave the beta at any time through the same Play Store testing page. Uninstall the beta and reinstall the stable version if issues appear.
+
+![Person holding smartphone showing an AI interface](https://images.unsplash.com/photo-1758626036095-676b425c4288?auto=format&fit=crop&w=800&q=80)
+
+## Watch the feature in action
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/0Ol-hNW5Kqs"
-    title="Pixel Drop November 2026: New Icon Styles, Create My Widget & More"
+  <iframe src="https://www.youtube.com/embed/pkPah7KU8O4"
+    title="I Tested New Pixel Drop Features: Create My Widget Is Insane"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## How to Edit a Custom Widget
+## Related reading
 
-**During creation (preview screen):**
-1. Tap **Edit**.
-2. Type the changes you want.
-3. Tap **Send** to refresh the preview.
-4. Tap **+ Add** when satisfied.
-
-**After the widget is on your Home screen:**
-1. Touch and hold the custom widget.
-2. Tap **Edit**.
-3. Enter your updates and tap **Send**.
-
-Widgets remain editable later, so you can refine prompts without starting over.
-
-![Person holding a black Android smartphone](https://images.unsplash.com/photo-1584091377126-3817650725fc?auto=format&fit=crop&w=800&q=80)
-
-## Practical Tips for Better Widgets
-
-- Be specific in prompts. “Monthly spending tracker showing total for November” works better than “money widget.”
-- Prefer public data first if you are testing (weather, sports scores, countdowns) before connecting Workspace apps.
-- Check accuracy after creation. Generative results are not guaranteed to be perfect.
-- Combine with other Pixel Drop features. Pixel 10 users also gain Rambler (filler-word removal in voice typing) and expanded Gemini task automations (groceries, rides, reservations) in supported regions.
-- For developers building app widgets instead of personal ones, see adaptive Glance approaches in related guides.
-
-Create My Widget is a user-facing Gemini Intelligence tool, distinct from developer widget APIs. It is designed for personal dashboards rather than third-party app distribution.
-
-## Limitations and Current Availability
-
-- English only, five countries only, 18+ only, Pixel 10/11 series only (no Pixel 10a).
-- UK users lack Connected Apps support for personal data.
-- Rollout is staged; beta enrollment on the Play Store listing is the fastest official early-access path.
-- Coming later to Pixel Watch 4 and Pixel Watch 5.
-- Always review generated content. Google notes that some features may require subscription for higher usage.
-
-If the Create button does not appear, confirm your device model, language, age setting, and region, then try joining the Play Store beta and checking for updates.
-
-## Conclusion
-
-Create My Widget turns natural-language descriptions into live home-screen cards on supported Pixel 10 and 11 devices. Start with a simple countdown or sports score, review the preview carefully, and add it in one tap. The feature is part of the broader Gemini Intelligence expansion that also brings Rambler and task automation to more devices.
-
-Official support and the November 10, 2026 Pixel Drop announcements are the authoritative sources. Check the Pixel Phone Help page for the latest eligibility details as the rollout continues.
+If you are exploring other Android 17 privacy and control features, see the [Android 17 QPR3 App Lock guide](/blog/android-17-qpr3-app-lock-guide/).
 
 ## Sources
 
-- [Create custom widgets on Pixel – Pixel Phone Help](https://support.google.com/pixelphone/answer/18835879)
-- [Gemini Intelligence: New features, on more devices](https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices/)
-- [November Pixel Drop: Gemini Intelligence and Pixel Tag](https://blog.google/products-and-platforms/devices/pixel/november-2026-pixel-drop/)
-- Related: [How to Build Adaptive Glance Widgets for Phone, Wear, Auto](/blog/adaptive-glance-widgets-phone-wear-auto/)
+- Google blog: Gemini Intelligence announcement and Create My Widget description
+- Android Authority hands-on and eligibility details (November 2026)
+- Official Play Store beta access for Create My Widget
