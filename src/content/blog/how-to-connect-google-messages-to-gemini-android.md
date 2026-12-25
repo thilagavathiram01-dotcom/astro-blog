@@ -1,97 +1,105 @@
 ---
 title: "How to Connect Google Messages to Gemini on Android"
-description: "Step-by-step guide to connect Google Messages to Gemini on Android for search, summaries, and personalized answers from your texts."
-pubDate: 2026-12-23T14:00:00
-heroImage: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "android", "tutorials", "how-to"]
+description: "Step-by-step guide to enable the Google Messages connector in Gemini so it can search, summarize, and use your text history on Android 17."
+pubDate: 2026-12-25T14:00:00
+heroImage: "https://images.unsplash.com/photo-1763810021881-49b45b0717d5?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["gemini", "android", "how-to", "tutorials"]
 noindex: false
 ---
 
-Google has rolled out a deeper Google Messages connector for the Gemini app on Android. The previous Messages tool only let you draft and send texts. The new Android beta version lets Gemini search and summarize your conversations, pull details from your texts, and combine that context with other connected apps.
+**How to Connect Google Messages to Gemini on Android (Beta Guide)**
 
-This feature stays off until you opt in. It is limited to US English users on unlocked Android 17+ flagship phones with more than 2GB of RAM. Here is how to turn it on and what you can do once it is connected.
+Gemini now treats your text history as usable context. The new Google Messages connector (in US English beta) lets the Gemini app search, summarize, and pull details from your SMS and RCS chats—then combine that with Gmail, Calendar, Maps, and more. It is off by default. You must opt in.
 
-## What the New Google Messages Connector Does
+This replaces the older send-only Messages tool. Once you switch, you cannot go back to the previous connector, though you can disconnect the new one anytime.
 
-The existing Messages connector in Gemini offered send-only functionality. The new Google Messages connected app adds the ability to use your message history as context. Gemini can now search and summarize 1:1 and group conversations. It can pull information such as flight details, door codes, restaurant recommendations, and plans. It also supports drafting, sending, and replying to messages.
+## Check Eligibility First
 
-You can combine Google Messages context with other connected Google apps such as Gmail, Calendar, Photos, Maps, Tasks, Search, and YouTube. Example prompts from Google include asking which food items you are responsible for bringing to a holiday party based on your texts, or looking up an address from a text and checking the drive time.
+Confirm these requirements before you open settings. Missing any one blocks the option.
 
-Your message history remains private to you in Private AI Compute. Gemini only accesses relevant messages to assist you.
+- Age 18 or older.
+- Personal Google Account (work, school, and supervised accounts are excluded).
+- Gemini History turned on.
+- Unlocked Android 17+ flagship phone with more than 2 GB RAM.
+- Primary user profile (not a work profile, guest, or secondary profile).
+- Google Messages set as the default SMS app.
+- English language, US region (beta is limited here).
 
-![Person holding a smartphone](https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=800&q=80)
+Stay on Wi-Fi and keep the phone charging during the first sync. It can take a few hours depending on how many conversations you have.
 
-## Requirements Before You Connect
+![Hand holding smartphone showing messaging app](https://images.unsplash.com/photo-1763810021881-49b45b0717d5?auto=format&fit=crop&w=800&q=80)
 
-Google lists clear requirements for the Android beta Google Messages connected app:
+## Connect Google Messages in the Gemini App
 
-- You must be 18 or over.
-- Sign in to the Gemini mobile app on Android with a personal Google Account. Work, school, or supervised accounts are not supported.
-- Turn History on. Gemini cannot connect to Google Messages when this setting is off.
-- Use an unlocked Android 17+ flagship phone with more than 2GB of RAM.
-- Stay on your device’s primary Android user profile. Work Profiles, Guest Mode, and secondary profiles are not supported.
-- Set Google Messages as the default messaging app. If it is not the default, Gemini can still send messages but cannot retrieve your history.
+1. Open the Gemini app on your Android phone.
+2. Tap the menu icon (top left), then **Customize** → **Connectors** → **Google Messages**.  
+   If you do not see Customize, tap **More** first, then Customize.
+3. Tap **Install** or **Continue**.
+4. Review the explanation screen. It notes that connecting Google Messages helps with more personalized experiences.
+5. Confirm the connection.
 
-The feature is currently available only in the US, only in English, and only in the Gemini mobile app on Android.
+The first sync starts in the background. You can keep using the phone. Gemini will only access relevant messages to answer your requests. Full history stays private to you.
 
-## How to Connect Google Messages in the Gemini App
+After connecting, try prompts such as:
 
-Google Messages is disconnected by default. Follow these steps to turn it on:
+- “What door code did Melissa text me?”
+- “Which food items am I bringing to the holiday party from my texts?”
+- “Find the vet appointment Charlie texted and set a reminder for the day before.”
+- “Look up the address Sheila texted for dinner and check the drive time.”
 
-1. On your Android phone, open the Gemini mobile app.
-2. On the left, tap Menu, then Customize, then Connectors, then Google Messages. If you do not see Customize, tap More, then Customize.
-3. Tap Install or Continue to connect or upgrade to Google Messages.
-4. Follow the on-screen instructions.
+Gemini can combine the text details with data from other connected apps (Gmail, Calendar, Maps, Photos, Tasks, Search, YouTube).
 
-After you first connect, syncing typically takes a few hours depending on how many messages you have. Keep your device on Wi-Fi and charging to help the sync finish faster.
+![Someone is using a smartphone to text](https://images.unsplash.com/photo-1741732311788-7b701ea2add6?auto=format&fit=crop&w=800&q=80)
 
-If you previously connected the older Messages app, you are not moved over automatically. You can choose to upgrade to the new Google Messages experience. Once you upgrade, you cannot switch back to the older send-only Messages app, although you can still disconnect the new connector anytime.
+## What Gemini Can and Cannot Access
 
-You can manage the connection in Connected Apps settings inside Gemini.
+Once connected, Gemini can use:
 
-## What You Can Ask Gemini After Connecting
+- Message history (one-to-one and group threads)
+- Contact names and phone numbers
+- Shared web links
+- Archived chats
 
-Once the connection is active and the initial sync finishes, try prompts that draw on your message history. Google provides these examples:
+It cannot access:
 
-- Which food items am I responsible for bringing to the holiday party from my texts?
-- What was the door code Melissa texted me?
-- Find the vet appointment Charlie texted me and set a reminder for the day before.
-- Look up the address Sheila texted me for dinner and check how long the drive is.
+- Voice notes
+- Images, videos, or other attachments
+- RCS location pins
+- Anything in Spam or blocked conversations
 
-Gemini can also draft and send replies through Google Messages after you approve them. It can surface insights by combining message context with other connected apps.
+You can still draft and send replies. The connector works across every SIM on the phone.
 
-![Android smartphone on a surface](https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80)
+## Disconnect or Manage the Connector
 
-## Current Limitations
+Open the same path: Gemini app → menu → Customize → Connectors → Google Messages. Turn it off there. Disconnecting stops future syncing. It does not delete existing Gemini history or the original messages on your phone—you manage those separately.
 
-During the Android beta, Gemini cannot do everything with Google Messages. It cannot access audio or voice messages, images, video files, PDFs and document attachments, RCS location pins, or messages in Spam & blocked. It cannot delete, archive, mark messages as read or unread, react to, or forward messages. It also cannot change Google Messages settings or run scheduled or proactive tasks on messages.
-
-Gemini cannot answer prompts about your messages from another device or when your phone is locked. Some older messages may temporarily be unavailable during the initial beta period.
-
-## Tips for Best Results
-
-Keep Gemini History turned on so the connector works. Confirm Google Messages is set as your default SMS app before connecting. After connecting, give the background sync time to complete. Stay on Wi-Fi and keep the phone charging if you have a large message history.
-
-If the option does not appear, double-check that you meet the device, account, language, and region requirements. The rollout is gradual, so it may not show for every eligible user at the same time.
-
-You can disconnect Google Messages anytime from Connected Apps settings. Disconnecting does not affect other on-device features such as Magic Cue or the ability to read and reply to recent unread message notifications through Device Assistance.
-
-For more on agentic features in the Gemini app, see our guide to the upgraded Gemini Live experience on Android and iOS: [/blog/agentic-gemini-live-android-ios-guide/](/blog/agentic-gemini-live-android-ios-guide/).
-
-## Watch a Related Demo
-
-Google has been expanding agentic capabilities across the Gemini app. This video walks through the new Gemini agent and related features:
+If you previously used the older Messages connector, the new one is a separate card. Switching is one-way.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/9lP8adok1t0"
-    title="Google Gemini Agent Tutorial (FREE)"
+  <iframe src="https://www.youtube.com/embed/8olBU_vS62c"
+    title="Everything You Need to Know About the New Gemini Agent"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
+## Tips for Better Results
+
+- Keep Gemini History on so context carries across sessions.
+- Pair this with the new Gemini agent tab (US, Canada, Australia, South Korea) for continuous conversations that remember open items. See our earlier guide on [agentic Gemini Live](/blog/agentic-gemini-live-android-ios-guide/).
+- Test a simple query first after the initial sync finishes. If Gemini says messages are still syncing, wait longer on Wi-Fi.
+- Review other connectors (Gmail, Calendar) so Gemini can cross-reference plans that live only in texts.
+- For privacy, disconnect when you no longer need text context. The feature is opt-in and stays off until you enable it.
+
+## Conclusion
+
+The Google Messages connector closes a long-standing gap. Gemini can finally answer questions about plans, codes, and details that only exist in your text threads. Setup takes under a minute once you meet the device and account requirements. Sync time is the main wait. Start with a clear prompt after the background sync completes, then decide whether to keep the connector enabled.
+
 ## Sources
 
-- [Manage messages & get personalized answers from Google Messages in Android beta](https://support.google.com/gemini/answer/19072376) — Google Gemini Apps Help
-- [Send messages with the Gemini mobile app on Android](https://support.google.com/gemini/answer/15574940) — Google Gemini Apps Help
-- [Google introduces the new proactive Gemini agent](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/) — Google Blog
+- Google Gemini agent announcement (includes Messages connector preview): https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
+- 9to5Google how-to and update: https://9to5google.com/2026/12/22/gemini-integration-google-messages-android/
+- Android Authority coverage of the beta: https://www.androidauthority.com/google-messages-gemini-connector-search-summarize-3749582/
+- Google Messages support (related Gemini features): https://support.google.com/messages/answer/14599070
+
+Published December 25, 2026. Feature availability is limited to the described beta criteria and may expand later.
