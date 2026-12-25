@@ -1,61 +1,44 @@
 ---
-title: "How to Try Gemini Live Duplex 1: Full-Duplex AI Conversations"
-description: "Step-by-step guide to test Gemini Live Duplex 1 in Google AI Studio for natural full-duplex conversations with interruptions and screen sharing."
-pubDate: 2026-12-21T14:00:00
-heroImage: "https://images.unsplash.com/photo-1715785891719-7eaaa70a2996?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "tutorials", "how-to", "ai-tools", "google"]
+title: "How to Try Gemini Live Duplex 1 in AI Studio"
+description: "Step-by-step guide to start full-duplex conversations with Gemini Live Duplex 1 in Google AI Studio. Interrupt, share screen, and collaborate in real time."
+pubDate: 2026-12-25T09:00:00
+heroImage: "https://images.unsplash.com/photo-1738566062293-02d1bcfe1d3b?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "gemini", "tutorials", "ai"]
 noindex: false
 ---
 
-Google released Gemini Live Duplex 1 on December 16, 2026, as its first full-duplex model that sees, listens, and talks at the same time. Unlike turn-based voice AI, it shares the conversational floor so you can pause mid-sentence, drop in a quick acknowledgement, or interrupt without forcing a full stop.
+Gemini Live Duplex 1 lets you talk over the model, share your screen or camera, and keep the conversation flowing without waiting for turns. Google released it on 16 December 2026 as its first full-duplex audio-visual model. You can try it free in Google AI Studio right now.
 
-You can try it today in Google AI Studio. The model is primarily optimized for English and supports more than 2,000 voices. It also works with live camera or screen share so the conversation stays visual while speech continues.
+This guide shows the exact steps to start a session, interrupt mid-reply, and test live vision. It draws only from Google’s official announcement and AI Studio docs.
 
-## What full-duplex changes in practice
+## What Gemini Live Duplex 1 Does Differently
 
-Standard Gemini Live waits for you to finish speaking before it replies. Gemini Live Duplex 1 keeps processing incoming audio and video on the same timeline as its own speech. It offers brief listening cues such as “mm-hmm” or “right,” then jumps in when there is a natural opening.
+Most voice models wait for silence before they answer. Duplex 1 runs continuous audio and 1 FPS video on the same timeline as its own speech. You can say “yeah” or “got it” while it talks and it keeps going. It can also jump in with a short cue or a correction.
 
-You can brainstorm out loud, critique an idea together, or show a whiteboard sketch while the model updates its response in real time. The model ranks first on the Artificial Analysis Speech-to-Speech Index for task completion, reasoning, and human preference.
+Google positions it as a collaborator for brainstorming, live critique, or screen co-working. It is primarily optimized for English and supports more than 2,000 voices. Gemini Live 1, released the same day, is the production-scale model for 70+ languages and powers the updated Gemini Live experience in the mobile app.
 
-![Two people recording a podcast with microphones](https://images.unsplash.com/photo-1715785891719-7eaaa70a2996?auto=format&fit=crop&w=800&q=80)
+On the Artificial Analysis Speech-to-Speech Index, Duplex 1 ranked #1 at launch. Google also published LiveAV-Bench results showing strong real-time visual performance while speaking.
 
-## How to start a session in Google AI Studio
 
-Open Google AI Studio in a desktop browser and sign in with your Google account. Navigate to the Live section or use the direct Duplex link if available. Select Gemini Live Duplex 1 as the model.
+![Person speaking into a microphone at a desk](https://images.unsplash.com/photo-1738566062293-02d1bcfe1d3b?auto=format&fit=crop&w=800&q=80)
 
-Grant microphone access when prompted. For visual tests, also allow camera or screen sharing. Start the conversation by speaking normally. Try pausing mid-sentence or saying “wait, go back” to test interruption handling.
 
-The interface shows live transcripts. Speak at a natural pace and let the model respond while you continue talking. End the session when finished; paid usage bills by connected time.
+## Requirements Before You Start
 
-## Practical tests to run
+You need a Google account and a modern browser (Chrome works well). A laptop or desktop is easier for the first session because you can use headphones and share your screen cleanly. Headphones reduce echo that can confuse the model.
 
-Share your screen and walk through a document or code while asking for feedback. The model continues watching at roughly one frame per second even while it speaks, so it can react to changes on screen without waiting for a new turn.
+Duplex 1 is available on both the free and paid tiers of the Live Interactions API (v1beta). Free users get limited sessions per day. Do not use it in always-on apps; it listens continuously and can capture nearby voices and faces.
 
-Hold a short debate on a topic you know well. Interrupt the model mid-sentence and notice whether it yields cleanly and picks up the new direction. Test active listening by adding quick “yeah” or “got it” cues while it is talking.
+## Step-by-Step: Start a Duplex Session
 
-Point a camera at an object or sketch and ask it to guess or describe what it sees in real time. The continuous visual stream lets the response update as the scene changes.
+1. Open [Google AI Studio](https://aistudio.google.com) and sign in.
+2. Go to the Live section or use the direct Duplex link Google provides (ai.studio/live-duplex).
+3. Select the model `gemini-live-duplex-1`. You will also see `gemini-live-1` nearby; choose Duplex for overlapping speech.
+4. Allow microphone access when the browser asks. Optionally allow camera or screen sharing.
+5. Start the session and say a simple test phrase such as “What is the capital of France?” Confirm you hear a reply with low delay.
+6. Now test interruption. Ask for a longer explanation (“Explain photosynthesis in detail”). While it is speaking, cut in with “Wait, give me the version for a ten-year-old.” The model should yield and adapt.
 
-![Close-up of a person speaking into a microphone](https://images.unsplash.com/photo-1773243906496-4a1ff77984b2?auto=format&fit=crop&w=800&q=80)
-
-## Differences from Gemini Live 1
-
-Gemini Live 1 is the production-oriented model that powers Gemini Live in the mobile app. It supports more than 70 languages, stronger multilingual task completion, and smoother narration during multi-step tool calls. It remains turn-based with barge-in support.
-
-Gemini Live Duplex 1 is aimed at English-first experiences that need overlapping speech and continuous vision. It is available through the Live Interactions API on the beta endpoint and is not recommended for always-on applications. Choose Live 1 when you need broad language coverage or production scale; choose Duplex 1 when natural back-and-forth and live visual collaboration matter most.
-
-For developers, both models support the Live Interactions API over WebRTC or WebSocket. Implicit context caching applies with a substantial discount on cached input tokens.
-
-## Tips and caveats
-
-Use a quiet environment and a clear microphone for the best interruption detection. Test screen sharing on a desktop browser first, as mobile camera support may vary by device.
-
-All audio from both models carries an imperceptible SynthID watermark so generated speech remains detectable. Safety evaluations cover continuous streams, including brief listening cues that should not affirm harmful content.
-
-Availability is in Google AI Studio and via the API. Gemini Live 1 has rolled out to the Gemini mobile app; Duplex 1 is currently focused on the Studio and API experience. Check the official model cards for the latest safety and usage details.
-
-If you are exploring other Gemini Notebook study tools, see our guide on [adding free textbooks to Gemini Notebook](/blog/add-free-textbooks-gemini-notebook/) for grounded source work.
-
-Watch the official introduction:
+You can also drop in short acknowledgements (“mm-hmm”, “right”) without stopping it. Google shows this behavior in its official demo video.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/fUG4HaMqnek"
@@ -65,14 +48,46 @@ Watch the official introduction:
     allowfullscreen loading="lazy"></iframe>
 </div>
 
+## Test Live Vision While Talking
+
+Share your camera or screen from the Live controls. Duplex 1 continues watching at 1 FPS even while it speaks, so visual context stays current. Point the camera at a whiteboard sketch or an error message on screen and ask it to react in real time.
+
+Official docs recommend 640×360 for camera and up to 1280 px on the long edge for screen share so small text stays readable. Frames faster than 1 FPS are dropped.
+
+
+![Laptop screen showing an AI chat interface](https://images.unsplash.com/photo-1784073829327-76999d522e45?auto=format&fit=crop&w=800&q=80)
+
+
+## Practical Tips for Better Sessions
+
+Use headphones or enable acoustic echo cancellation. Open speakers can cause the model’s own voice to be transcribed as your speech.
+
+Keep first sessions short. Free-tier limits are low (one concurrent session and a small daily request count). Paid usage is billed per second of audio (roughly $0.09 per minute for audio only according to third-party summaries of Google’s pricing page).
+
+Tell the model the role you want (“You are a sharp brainstorming partner. Keep replies short and natural.”) via the system instruction if the UI exposes it, or just state it out loud.
+
+If the connection drops on a long call, the docs note that sessions can emit a reconnection signal; reconnect to the same interaction ID.
+
+## Duplex 1 vs Live 1: When to Use Each
+
+Choose Duplex 1 when you want overlapping dialogue, proactive interjections, and continuous vision during speech. It is best for interactive brainstorming or live visual coaching.
+
+Choose Live 1 for production voice agents that need strict multi-step tool use, broader language coverage, or integration with third-party media SDKs. Live 1 is already rolling out in the Gemini mobile app.
+
+For mobile agentic features such as handing off tasks that continue after you hang up, see our existing guide on [agentic Gemini Live on Android and iOS](/blog/agentic-gemini-live-android-ios-guide/).
+
+## Safety and Limits
+
+Google adapted safety evaluations for continuous streams and watermarks audio with SynthID. Brief listening cues are designed not to affirm harmful content. Still, supervise sessions and interrupt when needed. The model is on v1beta, so behavior can change.
+
+Sessions do not persist memory across separate calls. There is no voice replication or translation mode in Duplex 1.
+
 ## Conclusion
 
-Gemini Live Duplex 1 moves voice AI closer to a natural collaborator that can listen while it speaks and watch while it talks. Start a session in Google AI Studio, test interruptions and screen sharing, and compare the experience with the turn-based Gemini Live 1.
-
-The models shipped on December 16, 2026. Official documentation covers the Live Interactions API, pricing, and model comparison for developers who want to build on either option.
+Gemini Live Duplex 1 removes the rigid turn-taking that makes most voice AI feel mechanical. In a few minutes inside Google AI Studio you can experience overlapping speech, live vision, and a model that stays engaged while you think out loud. Start with the official demo, then pressure-test your own brainstorming or screen-sharing workflow.
 
 ## Sources
 
-- Google Blog: Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 (December 16, 2026)
-- Google AI Studio documentation for Live Interactions API and Duplex model
-- Google for Developers YouTube: Introducing Gemini Live Duplex 1
+- [Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) — Google Blog, 16 December 2026
+- [Full-duplex audio and video with Gemini Live Duplex 1](https://aistudio.google.com/docs/live-api/duplex) — Google AI Studio docs
+- [Introducing Gemini Live Duplex 1](https://www.youtube.com/watch?v=fUG4HaMqnek) — Google for Developers, YouTube
