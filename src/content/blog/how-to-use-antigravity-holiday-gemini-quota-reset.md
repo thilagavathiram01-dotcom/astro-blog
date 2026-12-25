@@ -21,7 +21,7 @@ Antigravity meters usage by compute work rather than raw prompt count. Free and 
 
 The holiday reset is separate from earlier December resets on December 1 and December 5. It does not affect Gemini app limits or the Gemini API. Only Antigravity and Antigravity CLI share this quota pool.
 
-![Person coding on a laptop at night with city lights in the background](https://images.unsplash.com/photo-1764452008254-eed469a4fad3?auto=format&fit=crop&w=800&q=80)
+![Close-up of colorful programming code on a dark screen](https://images.unsplash.com/photo-1742072594003-abf6ca86e154?auto=format&fit=crop&w=800&q=80)
 
 ## How to Check the Reset in the App
 
