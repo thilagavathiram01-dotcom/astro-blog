@@ -1,71 +1,61 @@
 ---
-title: "How to Use Ask Maps in Google Maps for Smart Planning"
-description: "Step-by-step guide to Ask Maps in Google Maps: conversational planning, itineraries, appointments, and list search with Gemini on Android and iOS."
-pubDate: 2026-12-26T18:00:00
-heroImage: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["google", "how-to", "tutorials", "ai-tools", "productivity"]
+title: "How to Use Ask Maps in Google Maps: AI Guide"
+description: "Learn how to use Ask Maps, the Gemini-powered feature in Google Maps, to plan trips, search saved lists, and get route tips."
+pubDate: 2026-12-26T12:00:00
+heroImage: "https://images.unsplash.com/photo-1764347923709-fc48487f2486?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "tutorials", "gemini", "google", "how-to"]
 noindex: false
 ---
 
-Google Maps has always excelled at directions and place search. Ask Maps changes the interaction. Powered by Gemini, it lets you ask complex, real-world questions in plain language and get personalized answers drawn from Maps data on more than 300 million places.
+Ask Maps brings Gemini into Google Maps so you can ask complex questions in plain language instead of scrolling keyword results. Open the app, tap the Ask Maps button under the search bar, and describe what you need. The feature draws on data from more than 300 million places and reviews from over 500 million contributors.
 
-The feature launched in the US and India in March 2026 and has since expanded to more than 200 countries and territories. Recent updates add road-trip itineraries, appointment finding, list search, and real-time route tips. This guide walks through setup, everyday use, and practical prompts on Android and iOS.
+It rolled out first in the US and India in March 2026 and has since expanded to more than 200 countries and territories. Recent updates added itinerary building, list search, and limited agentic tools for appointments.
 
-## What Ask Maps Does
+## Open Ask Maps and Start a Conversation
 
-Ask Maps sits under the search bar in the Google Maps app. Tap it to open a chat interface. Type or speak a question. Gemini analyzes your location, past activity in Maps, reviews, photos, and real-time data to reply with places, tips, and actions.
+Update Google Maps to the latest version on Android or iOS. Sign in with a Google account and make sure you are 18 or older. Open the app and look for the Ask Maps chip or button just below the main search bar. Tap it to open a chat interface.
 
-You can ask for a quiet coffee shop with outdoor seating within a 10-minute drive, the best route that avoids traffic plus a flower stop, or a day-by-day itinerary for a coastal road trip. Follow-up questions refine results without starting over. Results include map pins, directions, save options, and in some regions booking or ordering.
+Type or speak a natural request. Examples include “Find a quiet cafe with outlets where I can work for two hours” or “Is there a lit public tennis court open tonight near me?” Ask Maps returns places on a custom map with details pulled from live data.
 
-Personal Intelligence (opt-in) can pull context from Gmail for flight or reservation awareness. Agentic features let it find appointment slots or call businesses in supported areas.
+You can continue the chat with follow-ups. The history stays available so you can return to earlier plans.
 
-![Person holding a phone with a map app open](https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80)
+![Person holding a smartphone showing a navigation map on a road](https://images.unsplash.com/photo-1604357209793-fca5dca89f97?auto=format&fit=crop&w=800&q=80)
 
-## How to Open Ask Maps
+## Build Trip Itineraries with Ask Maps
 
-1. Update the Google Maps app from the Play Store or App Store.
-2. Open Google Maps on your Android phone or iPhone. Sign in with your Google Account.
-3. Look below the main search bar for the Ask Maps button (it appears as a chip or labeled control).
-4. Tap it. The chat panel opens with suggested prompts or a blank field.
-5. Type your question or tap the microphone for voice input. Tap Send.
+Ask Maps can create full day-by-day itineraries for road trips or local outings. Describe the trip: duration, interests, stops, and preferences.
 
-The interface shows the answer with place cards, map highlights, and action buttons. Tap History to revisit earlier chats. You can delete full conversations from history.
+Try a prompt like “Plan a three-day coastal road trip from San Francisco with stops for hikes and oceanfront dining.” The response includes a schedule, numbered pins on the map, estimated times, and tips drawn from reviews and real-time info.
 
-If the button is missing, wait for the server-side rollout or restart the app after updating. Availability starts with English and expands.
+Once the itinerary looks good, share it with others or export it to Google Docs on desktop. When you start driving, pull up the itinerary again or check the badge in chat history for live traffic, opening status, and vibe notes. Adjust on the fly by asking to add a lunch stop or viewpoint.
 
-## Build Itineraries and Plan Trips
+These itinerary tools work in every region where Ask Maps is available.
 
-Ask Maps generates structured plans. Request a multi-day road trip and receive a day-by-day schedule with numbered pins, insider tips, and options to share or export to Google Docs on desktop.
+## Search Your Saved Lists and Get Route Tips
 
-Example prompts:
-- Plan a three-day coastal road trip from San Francisco with stops for hikes and oceanfront dining.
-- Create a half-day holiday shopping itinerary with parking tips and open stores.
+If you have places saved in custom lists, Ask Maps can search across them. Ask “Which of my saved restaurants near downtown have a table for four in the next 30 minutes?” It checks your lists and live availability.
 
-While navigating, pull up an existing itinerary from chat history or the itinerary badge. Adjust on the fly by asking to add a lunch spot or viewpoint. Real-time details show traffic, open status, and current conditions at stops.
+When you open directions, “Know before you go” cards appear with parking, EV charging, weather, potential delays, and tolls. These route tips launched first in the US with more regions planned.
 
-"Know before you go" tips appear with directions, covering parking, charging, weather, delays, and tolls (rolling out first in the US).
+Personal Intelligence is an optional setting (off by default) that lets Ask Maps pull context from other Google apps starting with Gmail. Enable it only if you want that extra layer.
 
-![Scenic road for a planned trip](https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80)
+![Smartphone showing Google Maps navigation mounted in a car](https://images.unsplash.com/photo-1771227241320-8fc5388259c7?auto=format&fit=crop&w=800&q=80)
 
-## Find Appointments and Search Your Lists
+## Use Agentic Features for Appointments
 
-Agentic tools handle prep tasks. Ask "Find me a 4 p.m. nail appointment near me" and Ask Maps surfaces open slots at nearby businesses. Similar support covers pet care, auto, and home repair in available regions.
+In supported regions, Ask Maps can help find and book certain appointments. Prompt it with “Find me a 4 p.m. nail appointment near me” or similar requests for beauty, pet care, auto, or home repair services. It surfaces open slots from nearby businesses so you can choose and proceed.
 
-For saved places, query your lists directly: "Which spots on my lists have availability for five people in the next 30 minutes?" It checks live data across lists so you can choose and go.
+These agentic tools started in the US and expand over time. Confirm availability in your area and review any booking details carefully before confirming.
 
-These features build on core Maps data and your saved content. They reduce switching between apps for local tasks.
+For related Gemini productivity tips, see our guide on [agentic Gemini Live](/blog/agentic-gemini-live-android-ios-guide/).
 
 ## Tips for Better Results
 
-Be specific with constraints. Include time windows, group size, dietary needs, budget, or transport mode. "Best vegetarian restaurant with a table for four at 7 p.m. halfway between these two locations" outperforms a generic search.
+Be specific with constraints: time windows, group size, dietary needs, budget, or vibe. Mention saved lists by name if you have them. Follow up to refine rather than starting over.
 
-Use follow-ups to refine: add "with outdoor seating" or "avoid highways." Check the map pins and place cards for photos, reviews, and hours before committing.
+Update the app if the button does not appear. Desktop support continues to expand after the mobile rollout.
 
-Enable location services for relevance. Opt into Personal Intelligence if you want Gmail context for travel. Review chat history periodically and delete sensitive threads.
-
-For deeper productivity with Google tools, see our guide on [creating checklists with Gemini in Google Keep](/blog/gemini-google-keep-checklists-guide/).
-
-Limitations exist. Some agentic actions (appointment calling, food ordering) roll out regionally. Responses rely on Maps data and may not cover every niche request. Always verify critical details like opening hours or availability.
+Watch the official introduction from the Google Maps channel:
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/5PPiXyAV-Ro"
@@ -77,13 +67,10 @@ Limitations exist. Some agentic actions (appointment calling, food ordering) rol
 
 ## Conclusion
 
-Ask Maps turns Google Maps into a conversational planning tool. Open the app, tap the button under the search bar, and describe what you need. From quick local finds to multi-day itineraries and appointment searches, it grounds answers in real Maps data and lets you act immediately.
-
-Update your app, try a specific prompt today, and use History to build on previous plans. Check Google Maps Help and the official Maps blog for the latest regional availability.
+Ask Maps turns Google Maps into a conversational planning tool powered by Gemini. Start with simple place queries, then move to itineraries and list searches as you get comfortable. The feature keeps expanding with more agentic options and wider availability, so check for updates in your region.
 
 ## Sources
 
-- Google Maps Help: Ask questions in Google Maps
-- Google blog: New Ask Maps features to help with holiday travel and prep (November 16, 2026)
-- Google blog: Ask anything about any place on Maps with Gemini (March 2026)
-- Official Google Maps YouTube: Introducing Ask Maps
+- [Google Blog: New Ask Maps features to help with holiday travel and prep](https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/)
+- [Google Maps YouTube: Introducing Ask Maps](https://www.youtube.com/watch?v=5PPiXyAV-Ro)
+- Official Google announcements on Ask Maps rollout and capabilities
