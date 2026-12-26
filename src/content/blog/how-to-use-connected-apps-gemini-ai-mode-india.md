@@ -1,73 +1,70 @@
 ---
-title: "How to Use Connected Apps in Gemini AI Mode India"
-description: "Step-by-step guide to Connected Apps in Gemini and AI Mode in India. Link bigbasket, Zepto, Canva and more to build carts and tasks from chat."
-pubDate: 2026-12-23T18:00:00
-heroImage: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "gemini", "google", "tutorials"]
+title: "How to Use Connected Apps in Gemini and AI Mode in India"
+description: "Step-by-step guide to Connected Apps in Gemini and AI Mode: order groceries from bigbasket, Swiggy Instamart, Zepto, book services, create designs and playlists in India."
+pubDate: 2026-12-26T14:00:00
+heroImage: "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["gemini", "ai-tools", "how-to", "tutorials", "productivity"]
 noindex: false
 ---
 
-Google rolled out Connected Apps for AI Mode in Search and the Gemini app in India on 22 December 2026. You can now ask Gemini to build a grocery cart, start a home cleaning booking, create a playlist or design an invitation without leaving the chat.
+Google rolled out Connected Apps for AI Mode in Search and the Gemini app in India on December 22, 2026. You can now ask Gemini to build a grocery cart, start a home cleaning booking, design an invitation, or create a playlist without switching apps.
 
-The feature starts in English on Android and iOS. It covers eight partner services at launch. Linking is optional and works across both Search and the Gemini app after one connection.
+The feature starts in English on Android and iOS. It covers eight partner services: bigbasket, Swiggy Instamart, Zepto, Urban Company, Canva, Adobe, YouTube Music, and Calm. Calm works in AI Mode now and reaches the Gemini app later. One account link covers both surfaces. You review the final cart or booking and pay inside the partner app or site.
 
-This guide shows exactly how to set it up and use it for everyday tasks.
+![Fresh groceries ready for delivery](https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=800&q=80)
 
-![Grocery store aisle with stocked shelves](https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80)
+## What you can do with Connected Apps
 
-## What Connected Apps cover
+Connected Apps lets Google securely act on your behalf inside supported services. You stay in one conversation. Gemini or AI Mode fills the cart or starts the booking. Context carries across turns, so follow-up edits do not require re-tagging the service.
 
-Google listed these eight apps:
+- **Groceries**: Build carts with live local rupee pricing on bigbasket, Swiggy Instamart, or Zepto. Upload a photo of a handwritten list or paste a YouTube recipe link.
+- **Home services**: Find and start booking cleaning or personal care slots on Urban Company.
+- **Design**: Create invitations or visuals with Canva or Adobe, then edit in the partner tool.
+- **Music**: Ask YouTube Music for a custom playlist.
+- **Meditation**: Find guided sessions on Calm (AI Mode first).
 
-- bigbasket, Swiggy Instamart and Zepto for quick-commerce grocery carts with live local rupee pricing.
-- Urban Company for home and personal care services such as cleaning.
-- Canva and Adobe for visual designs and invitations.
-- YouTube Music for custom playlists.
-- Calm for guided meditation (available in AI Mode now, coming soon to the Gemini app).
+Google uses the Universal Commerce Protocol for the grocery partners. Checkout always happens in the partner's own app or website so you confirm items, pricing, and delivery before paying.
 
-Grocery journeys use the Universal Commerce Protocol. You describe what you need, upload a photo of a handwritten list, or paste a YouTube recipe link. The assistant builds the cart. You review and pay inside the partner app or site.
+## How to set up Connected Apps
 
-## Set up Connected Apps in the Gemini app
+Linking is opt-in and happens the first time you use a service. You choose which apps to connect. Manage or disconnect them anytime in Google Account settings.
 
-1. Open the Gemini app on Android or iOS.
-2. Tap the menu or More options, then Customize, then Connectors (or Connected Apps).
-3. Find a supported service and tap Add or Connect.
-4. Follow the Google Account Linking prompt. Sign in to the partner service if asked.
-5. Confirm the connection. One link enables the service in both the Gemini app and AI Mode in Search.
+### In AI Mode (Google Search)
 
-You can also bring an app into a chat by typing @ and selecting it, or by writing the app name in your prompt. For Canva and YouTube Music, writing the name works in AI Mode as well.
+1. Open the Google app and tap AI Mode, or go to google.com/ai on the web.
+2. Type @ to open the suggestions menu and pick a supported app. For Canva and YouTube Music you can also write the name directly in your prompt.
+3. Describe what you need. Example: "@bigbasket Friends are coming over. Add everything for a simple dinner."
+4. Review the cart. Make changes in the same thread: "Remove atta and milk, add garam masala."
+5. Tap Checkout. You move to the partner app or site to finish payment.
 
-Manage or remove connections later in the same settings menu or at myaccount.google.com/connections.
+### In the Gemini app
 
-![Person holding a smartphone showing an AI chat interface](https://images.unsplash.com/photo-1682941664177-7920d0e59418?auto=format&fit=crop&w=800&q=80)
+1. Open Gemini.
+2. Go to More options > Customise > Connectors (or Connected Apps settings).
+3. Link the services you want. Or start a chat and type @ followed by the app name, or simply mention the app.
+4. Give the same style of request. Context stays in the thread.
+5. Checkout again takes you to the partner for final review and payment.
 
-## Use Connected Apps in AI Mode in Search
+The first connection prompts Google Account Linking. After that, the service is available across both AI Mode and Gemini.
 
-1. Open the Google app or go to google.com and tap AI Mode.
-2. Type @ to open the suggestions menu of supported apps.
-3. Select the service, or for Canva and YouTube Music write the name in your prompt.
-4. Describe the task in plain language. Example from Google: “@bigbasket Friends are coming over for Christmas! Add everything I’ll need.”
-5. Refine in the same thread. Context stays, so you do not need to tag the app again. Try “Remove atta and milk, I already have those, and add garam masala.”
-6. When the cart or result looks right, tap Checkout. This opens the partner app or website so you can review items, pricing and delivery, then pay directly.
-
-The first time you use a partner you get a linking prompt. After that the connection is ready for future chats.
+![Person checking phone while holding groceries](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80)
 
 ## Practical examples
 
-**Party planning**
-Start in AI Mode or Gemini. Tag a grocery partner and ask for ingredients for a Christmas dinner or paste a recipe link. Follow up for playlist ideas with YouTube Music, invitation designs with Canva or Adobe, and a cleaning slot with Urban Company. Finish each piece by tapping through to the partner.
+**Party planning**  
+Start in AI Mode: "@zepto Build a cart for 8 people, snacks and drinks." Upload a photo of your handwritten list. In the same chat ask for a YouTube Music playlist of upbeat tracks and a Canva invitation. Then look for an Urban Company cleaning slot. One thread handles the whole plan.
 
-**Quick grocery run**
-Upload a photo of your handwritten list or type the items. The cart shows live local prices. Adjust quantities or remove items in chat, then check out on bigbasket, Swiggy Instamart or Zepto.
+**Recipe to cart**  
+Paste a YouTube recipe link and say "@swiggyinstamart Add the ingredients I don't have." Gemini builds the cart at local prices. Tell it to drop items already at home. Checkout in Swiggy.
 
-**Design and music**
-Ask Canva or Adobe to draft invitations based on a short description. Ask YouTube Music to build a playlist for a specific mood or event.
+**Quiet evening**  
+In AI Mode ask for a Calm guided meditation. Later the same capability reaches Gemini.
 
-These flows keep you in one conversation while the partner services handle the actual fulfillment and payment.
+These flows work because the shared input is evaluated once and the partner tools are called only when you confirm.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/-_FizlRlfYs"
-    title="How To Master Google Gemini in 2026 (Free Course)"
+  <iframe src="https://www.youtube.com/embed/GDBFN00kV-M"
+    title="Google AI shopping updates in AI Mode and Gemini"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
@@ -75,23 +72,23 @@ These flows keep you in one conversation while the partner services handle the a
 
 ## Tips for better results
 
-- Be specific about quantities, preferences or constraints. “Add two litres of milk and one pack of garam masala” works better than a vague request.
-- Use photos or links when you have them. Handwritten lists and recipe URLs feed directly into cart building.
+- Be specific about quantities and preferences. "Two kilos of tomatoes, ripe" works better than "some vegetables."
+- Use photos or recipe links for accuracy. Gemini reads them and maps items to the partner catalogue.
+- Keep follow-ups in the same conversation. Context is preserved, so you do not re-tag the app.
 - Check the cart carefully before checkout. Live pricing can change, and substitutions may appear.
-- Keep only the connections you use. You control what each app can access and can disconnect anytime.
-- Start in English. The rollout is English-first; other languages may follow later.
-- Combine with other Gemini features such as the new agent capabilities for broader tasks. See our earlier guide on [agentic Gemini Live](/blog/agentic-gemini-live-android-ios-guide/) for related voice and multitasking tips.
+- Start with English. Hindi and other languages are not available at launch.
+- Only link apps you actually use. You can disconnect any time in Google Account settings.
 
-## Limits and what to expect
+If you already use the proactive Gemini agent for other tasks, Connected Apps fits the same continuous-conversation style. See our earlier guide on [agentic Gemini Live](/blog/agentic-gemini-live-android-ios-guide/) for related hands-free workflows.
 
-Google does not complete the purchase. Checkout always moves you to the partner for final review and payment. Availability depends on your location and the partner’s service area. Calm is AI Mode only at launch. The feature is rolling out, so it may not appear for every account immediately.
+## Limitations at launch
 
-Account linking is required the first time. You choose which services to connect. Disconnecting is possible from Google Account settings.
+Connected Apps is English-only for now. It covers the eight named partners; other popular apps such as Blinkit or full Swiggy food delivery are not included yet. Payment never happens inside the Google chat. You always finish in the partner app or site. Availability can vary by account and device as the rollout continues.
 
-## Sources
+## Conclusion
 
-- Google India blog, 22 December 2026: “Bringing Connected Apps to AI Mode in Search and the Gemini app in India”
-- Google Search Help and Gemini Help Center pages on Connected Apps
-- Partner announcements confirming the eight services and Universal Commerce Protocol for grocery flows
+Connected Apps turns AI Mode and Gemini into a practical front desk for everyday errands in India. You describe what you need once, stay in the conversation, and hand off only the final confirmation and payment. Try it with a simple grocery list or a party plan and adjust from there.
 
-Connected Apps turns AI Mode and Gemini into a practical front desk for common Indian services. Link the apps you already use, describe the task once, and finish the transaction where you normally would. The setup takes a few minutes and the same connection works across both surfaces.
+**Sources**  
+- [Bringing Connected Apps to AI Mode in Search and the Gemini app in India](https://blog.google/intl/en-in/products/bringing-connected-apps-to-ai-mode-in-search-and-the-gemini-app-in-india/) (Google India Blog, December 22, 2026)  
+- Supporting coverage from India Today, Moneycontrol, and partner announcements confirming the eight services and checkout flow.
