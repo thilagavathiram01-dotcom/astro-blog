@@ -1,92 +1,59 @@
 ---
-title: "How to Use Nano Banana 3 in Gemini for Precise Edits"
-description: "Step-by-step guide to generating and editing images with Nano Banana 3 in the Gemini app, including object selection and transparent backgrounds."
-pubDate: 2026-12-15T14:30:00
-heroImage: "https://images.unsplash.com/photo-1758626104169-6835c0bd03e3?auto=format&fit=crop&w=1200&h=630&q=80"
+title: "How to Use Nano Banana 3 in Gemini for Precise Image Edits"
+description: "Step-by-step guide to Nano Banana 3 in the Gemini app: object isolation, transparent backgrounds, custom styles, and multi-image generation."
+pubDate: 2026-12-26T14:30:00
+heroImage: "https://images.unsplash.com/photo-1631642130860-4ee662475333?auto=format&fit=crop&w=1200&h=630&q=80"
 tags: ["ai-tools", "gemini", "tutorials", "how-to"]
 noindex: false
 ---
 
-Google released Nano Banana 3 on December 8, 2026. It is the latest image model in the Gemini lineup and focuses on precise control. You can isolate any object, change only that part, and leave the rest of the scene untouched.
+Nano Banana 3 is Google’s latest image model, and it is available now in the Gemini app for users 18 and older. It focuses on precise edits so you can change one object without altering the rest of the scene. You can also generate transparent backgrounds, apply custom styles, and create several images at once for comparison.
 
-This guide shows how to access it in the Gemini app, generate images, edit specific objects, and create transparent assets. No paid plan is required for basic use.
+This guide walks through the main features using the official rollout details from Google. Limits depend on your subscription, with higher caps for Google AI Pro and Ultra plans.
 
 ## What Nano Banana 3 Adds
 
-Earlier models often forced full regenerations for small changes. Nano Banana 3 uses spatial understanding to identify object boundaries from a tap, doodle, or text description.
+Previous Nano Banana models handled generation and basic edits. Version 3 improves spatial understanding so the model can isolate individual objects from a tap, a simple doodle, or a text description. The rest of the image stays intact.
 
-Key improvements include:
+It also supports transparent PNG outputs for stickers and icons, better character consistency across multiple turns, and stronger typographic control. Outputs carry SynthID watermarking and C2PA credentials.
 
-- Object isolation so one element changes while lighting and composition stay intact.
-- Multi-turn consistency so successive edits keep the same character or product recognizable.
-- Transparent background export for stickers, logos, and icons.
-- Better text rendering and the ability to recolor with hex codes or restyle fonts.
+![Person holding a smartphone showing a chat interface](https://images.unsplash.com/photo-1682941664177-7920d0e59418?auto=format&fit=crop&w=800&q=80)
 
-It rolls out in the Gemini app, Google Search, Gemini Notebook, and for subscribers in Google Pics, Docs, Slides, and Drive. Creatives also get it in Google Flow and partner tools such as Adobe Firefly and Figma Weave.
+## Open the Image Experience in Gemini
 
-![Creative workspace with laptop showing design tools](https://images.unsplash.com/photo-1793996217085-997d8a4fb5c2?auto=format&fit=crop&w=800&q=80)
+1. Update the Gemini app from the Play Store or App Store if needed.
+2. Open Gemini and look for the images section or the option to generate or edit images. Google redesigned this area alongside the model launch.
+3. Browse the new gallery of templates and styles. Select one or start from a text prompt.
+4. You can generate up to four images at once on the free plan, or up to ten on Google AI Pro and Ultra.
 
-## Access Nano Banana 3 in Gemini
+The gallery lets you apply styles quickly. You can also build custom styles by uploading reference images or saving preferred colors and fonts, then mention them with tags such as @stylename.
 
-Open gemini.google.com or the Gemini mobile app and sign in with a Google account. You must be 18 or older for image generation and editing.
+## Isolate and Edit Individual Objects
 
-On the web, click the menu icon and choose Images. On mobile, open the side menu and select Images. You may see a banner about Nano Banana 3. If not, the model is already the default when you request an image.
+This is the main precision improvement.
 
-Free accounts can generate up to four images per prompt. Google AI Pro and Ultra subscribers get up to ten. Daily limits vary by plan and region. Update the app if the Images option is missing.
+1. Generate or upload an image in the Gemini editor.
+2. Tap an object, draw a quick doodle around it, or describe it in a prompt (for example, “change only the blue shirt to red”).
+3. Apply the edit. The model keeps the background, lighting, and other elements unchanged.
+4. Continue with further turns if needed. Multi-turn edits hold up better than in earlier versions.
 
-## Generate an Image from a Prompt
+You can also restyle, resize, or erase selected objects in the immersive editor. For transparent backgrounds, request them directly in the prompt or use the dedicated option when available.
 
-1. Open the Images workspace.
-2. Choose a template from the gallery or type your own prompt in the box.
-3. Describe the subject, setting, lighting, and style. Example: "Photorealistic ceramic coffee mug with latte art on a wooden table, golden hour light through a window, shallow depth of field."
-4. Ask for multiple versions in one go if you want options. Free accounts can request four separate images.
-5. Submit and wait for results. Download any image you like.
+![Close-up of a smartphone screen with an AI chat interface](https://images.unsplash.com/photo-1762330465857-07e4c81c0dfa?auto=format&fit=crop&w=800&q=80)
 
-Specific prompts produce better results than vague ones. Mention camera angle, materials, and mood when they matter.
+## Tips for Better Results
 
-## Edit One Object Without Changing the Rest
+- Start with a clear prompt that specifies the exact change and what should stay the same.
+- Use reference images for custom styles when you need consistent branding or a particular look.
+- Generate multiple variants side by side so you can pick the best layout or angle without re-prompting.
+- Check the transparent background option when creating icons or stickers that need to overlay other designs.
+- Review the SynthID and C2PA marks if you need to verify the origin of an image later.
 
-This is the main advantage of Nano Banana 3.
-
-1. Click or tap a generated image to open the editor.
-2. Select the Select tool (or equivalent). Gemini scans the image and highlights individual objects.
-3. Tap or draw around the object you want to change.
-4. Type a precise instruction such as "change the mug color to matte black" or "replace the text with 'Fresh Brew' in bold sans-serif."
-5. Apply the edit. The rest of the scene stays the same.
-
-You can also use Describe for whole-image changes, Restyle for artistic looks, Resize for aspect ratios, or Erase to remove elements. Undo and redo are available throughout.
-
-![Bunch of bananas with cartoon faces](https://images.unsplash.com/photo-1567789352758-9e3dc54b3ae3?auto=format&fit=crop&w=800&q=80)
-
-## Create Transparent Backgrounds
-
-Add the phrase "on a transparent background" to your prompt when generating logos, icons, or stickers. The result downloads as a PNG with an alpha channel.
-
-For an existing photo:
-
-1. Upload the image via the plus button.
-2. Ask Gemini to isolate the subject and remove the background.
-3. Confirm the transparent result and download.
-
-These assets work directly in slides, design tools, and documents.
-
-## Practical Tips for Better Results
-
-- Make one clear change per edit. Long lists of instructions reduce accuracy.
-- Use reference images when you need consistent style or character appearance across several outputs.
-- Check SynthID watermarks and C2PA credentials if you need to verify origin. Every Nano Banana 3 image carries them.
-- For higher resolution, upscale options appear on paid plans (up to 8K in some surfaces).
-- On mobile, ensure the Gemini app is updated. Screen sharing or camera features from Gemini Live are separate and not required here.
-
-If you work with Gemini models in apps, the same prompting habits that improve text results also help image edits. See our earlier post on [developer tips for Gemini 4](/blog/5-developer-tips-for-working-with-gemini-4/).
-
-## Watch a Walkthrough
-
-This short tutorial covers generating a poster, selecting and recoloring objects, editing text, removing elements, and exporting a transparent PNG.
+If you are exploring other Gemini features on mobile, the upgraded Live experience lets you hand off multi-step tasks by voice while continuing the conversation. See the guide on [agentic Gemini Live on Android and iOS](/blog/agentic-gemini-live-android-ios-guide/) for those steps.
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/RUnmuAvYsqM"
-    title="How to Use Nano Banana 3"
+  <iframe src="https://www.youtube.com/embed/Yi4oCQBBYg4"
+    title="Introducing Nano Banana 3 and a fresh new image experience in Gemini"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
@@ -94,12 +61,13 @@ This short tutorial covers generating a poster, selecting and recoloring objects
 
 ## Conclusion
 
-Nano Banana 3 makes targeted image edits practical inside the Gemini app. Start with a clear prompt, use the Select tool for single-object changes, and export transparent assets when you need them for other tools.
+Nano Banana 3 makes targeted image edits practical in the Gemini app. Isolate an object with a tap or prompt, keep the rest of the scene stable, and export transparent assets when you need them. The new gallery and multi-image generation speed up comparison, while custom styles help maintain a consistent look across projects.
 
-The feature is free for eligible accounts and continues to roll out. Open Images in Gemini and test it on one real project today.
+Availability is global for eligible users, with higher generation limits on paid plans. Start in the Gemini app and test the object-level controls on a simple image to see the difference from earlier models.
 
-**Sources**
+## Sources
 
-- Google Blog: Introducing Nano Banana 3 (December 8, 2026)
-- Google Blog: Nano Banana 3 brings new image tools to Gemini (December 8, 2026)
-- Official Gemini app image generation documentation
+- Google Blog: Introducing Nano Banana 3 and a fresh new image experience in Gemini (December 8, 2026)
+- Google Blog: Nano Banana 3 brings precise creative control to your images
+- Google DeepMind model page for Nano Banana 3
+- Official Google Gemini YouTube video introducing the model and app experience
