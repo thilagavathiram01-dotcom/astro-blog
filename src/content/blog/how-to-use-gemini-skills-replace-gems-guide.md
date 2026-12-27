@@ -1,96 +1,98 @@
 ---
-title: "How to Use Gemini Skills: Free Custom Instructions"
-description: "Step-by-step guide to creating and using Gemini Skills that replace Gems. Free for all users, stack multiple instructions, and invoke with / in any chat."
-pubDate: 2026-12-26T12:00:00
-heroImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "tutorials", "how-to", "gemini", "google", "productivity"]
+title: "How to Use Gemini Skills: Replace Gems Step by Step"
+description: "Create and use Gemini Skills that replace Gems. Step-by-step for personal accounts, stacking skills, and migration from Gems in 2026-2027."
+pubDate: 2026-12-27T10:00:00
+heroImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["gemini", "ai-tools", "how-to", "tutorials", "google"]
 noindex: false
 ---
 
-Google is replacing Gemini Gems with Skills. Skills are reusable sets of custom instructions you can call inside any chat. They work for free users and paid plans alike.
+Google is replacing Gemini Gems with Skills. Skills are reusable custom instructions you can call in any chat by typing a slash. They work for free users and paid plans alike.
 
-Unlike Gems, which opened as separate assistants, Skills stay inside your regular conversation. You type / followed by the skill name, or Gemini applies an active skill automatically when your request matches its description. You can also stack several skills in one prompt.
+Unlike Gems, which lived in their own chats, Skills run inside regular conversations. You can stack several in one prompt. Gemini can also load a matching Skill automatically.
 
-This change started rolling out in October 2026. For personal Google accounts aged 18 and over, Gems became read-only in mid-November and were removed in mid-December. Business and education Workspace accounts follow in 2027. Existing Gems convert to draft skills that you review and activate.
+For personal Google accounts aged 18 and over, Gems became read-only on 17 November 2026 and were removed on 17 December 2026. Workspace business accounts follow in March 2027, and education accounts in June 2027. Google auto-migrates remaining Gems to draft Skills in the Gemini app.
 
-## What Skills Do Better Than Gems
+This guide shows how to create Skills, invoke them, and handle the transition. Check the official Workspace help for the latest timeline.
 
-Skills use the open SKILL.md format. You can copy instructions from other tools or export a skill as a zip file. They support reference files up to 100 MB total for text, PDFs, and images.
+![Person working on a laptop with code and notes](https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80)
 
-You no longer switch between Gem windows. One chat can draw on a writing-style skill and a formatting skill at the same time. Gemini can also decide to load a skill without you typing the slash command, based on the description you wrote.
+## What Skills change for you
 
-Official Google Workspace documentation lists the advantages: availability across the Gemini app and Workspace surfaces, direct use in chat with / or @, the ability to combine multiple skills, and the open Markdown standard.
+Skills use the open SKILL.md format. You write plain Markdown instructions once and reuse them. They appear under Customize in the Gemini sidebar.
 
-![Person working on a laptop with code on the screen](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80)
+You invoke a Skill by typing / followed by its name in the prompt bar. Google plans to add @ as another trigger. Gemini can also apply a Skill when the description matches your request.
 
-## How to Create a Gemini Skill
+Stacking means you combine Skills in one message. Pair a writing-style Skill with a brand-guidelines Skill to produce on-brand text in your voice. Reference files such as PDFs, text, and images are supported now; Google Drive links and sharing come later.
 
-Open gemini.google.com on a computer. In the sidebar, click Customize (click More first if you do not see it), then Skills at the top.
+Skills created in the Gemini app stay in the app. You must recreate them separately for Workspace apps or Gemini Enterprise.
 
-You have several ways to create a skill:
+## Create your first Skill
 
-1. **Create with Gemini.** Click Create, then Create with Gemini. Describe what the skill should do. Gemini drafts the name, description, and instructions. You refine them before saving.
-2. **Create manually.** Fill in three fields: a short lowercase name with hyphens, a description that starts with “Use when…”, and the full instructions.
-3. **Use a template.** Pick one of Google’s recommended starters under Recommended and edit it.
-4. **Upload.** Add a SKILL.md file or a zip package that contains one.
+1. Open gemini.google.com or the Gemini app and sign in.
+2. Open the sidebar and go to Customize, then Skills.
+3. Select Create or the plus button.
+4. Give the Skill a clear name and short description. The description helps Gemini decide when to suggest it.
+5. Write the instructions in the main field. Be specific about tone, format, and steps. You can upload reference files from your device.
+6. Save the Skill. It appears as active once you confirm.
 
-A good name is short and action-oriented, such as summarize-meeting-notes. The description tells Gemini when to apply the skill, so make it specific. The instructions should read like a clear job brief: role, output format, tone, and any rules.
+Test it right away. Start a new chat, type /YourSkillName, and add your actual request. Refine the instructions if the output misses details.
 
-You can attach reference files. Supported types include plain text, PDF, and images. Keep the total under 100 MB. After you click Create, the skill appears under Active or Installed.
+You can also ask Gemini to help draft the Skill from an existing conversation. It extracts the repeated pattern and turns it into a reusable instruction set.
 
-For developers building agents, see our related guide on [adding Gemini Helium to Android with Firebase AI Logic](/blog/add-gemini-helium-android-firebase-ai-logic/).
+![Smartphone showing multiple apps on screen](https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80)
 
-## How to Use a Skill in Chat
+## Invoke and stack Skills
 
-Start any new or existing conversation. Type / in the prompt box. A menu lists your active skills. Select one, then type your request.
+In any chat, type / and start the Skill name. Select it from the list or finish typing. Add the rest of your prompt after the Skill name.
 
-You can also type /skill-name directly. On newer interfaces the @ symbol works the same way. Gemini inserts the skill’s instructions for that turn.
+To stack, mention two or more Skills in the same message. Example: "/WritingStyle /MeetingPrep Summarize the last three emails and draft talking points."
 
-To stack skills, invoke more than one in the same message or let Gemini choose based on the descriptions. For example, call a brand-voice skill and a weekly-report skill together.
+Gemini applies them in order and combines the results. You stay in one conversation instead of switching between separate Gems.
 
-Skills can also activate automatically. If you leave a skill turned on and your prompt matches its description, Gemini loads it without the slash command. You control this by editing the description and by turning skills on or off from the Skills page.
+If automatic loading is on, Gemini may insert a relevant Skill without you typing the slash. Turn this off in Settings if you prefer full control.
+
+Only 100 Skills can stay active at once. Archive or delete unused ones to stay under the limit.
+
+## Migrate from Gems
+
+For personal accounts, Google already converted remaining Gems to draft Skills after 17 December 2026. Open Customize > Skills and review each draft.
+
+Activate a draft only after you check the instructions and re-upload any files that did not transfer. Some file types (archives, older Office formats, audio, video, GitHub) do not migrate.
+
+Workspace users still have Gems until March or June 2027. Use the remaining time to rebuild important ones manually as Skills. Skills in the Gemini app do not sync to Workspace, so create separate versions where needed.
+
+Delete test or one-off Gems before auto-migration to keep the Skills list clean. Admins can turn Skills on in Workspace Studio and share the official handbook with teams.
+
+## Tips for better Skills
+
+Write instructions as clear steps rather than long paragraphs. Include examples of the desired output.
+
+Add a one-sentence description that matches how you will actually prompt. This improves automatic suggestions.
+
+Keep reference files small and relevant. Large or unsupported files get dropped during migration.
+
+Test stacking with two Skills before building complex chains. Confirm the combined result matches what you expect.
+
+Review draft Skills after migration and activate only the ones you still use. Update names if they feel too Gem-like.
+
+For developers building with Gemini, see our [5 developer tips for working with Gemini 4](/blog/5-developer-tips-for-working-with-gemini-4/).
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/zHNIBTVAh64"
-    title="Gemini Skills Are Replacing Gems: How to Use Them"
+  <iframe src="https://www.youtube.com/embed/I2rwer4sobU"
+    title="Gemini Gems to Gemini Skills: How-To Guide with Dr. Craig Hansen"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Tips for Better Skills
-
-Write the description as a trigger. “Use when I paste meeting notes and need action items and owners” is clearer than a generic summary.
-
-Keep instructions focused on one job. A skill that both writes code and edits marketing copy tends to underperform. Create two separate skills and stack them when needed.
-
-Test immediately. After creating a skill, open a fresh chat, invoke it, and give it a realistic task. Adjust the instructions based on the first result.
-
-Download a backup. From the Skills page, open the three-dot menu on a skill and choose Download. You receive a zip that contains the SKILL.md file. Store it if you want a portable copy.
-
-Review migrated Gems. Converted Gems arrive as inactive drafts under Customize > Skills. Open each one, check the instructions and any attached files, then activate it. Some file types (GitHub links, audio, video, older Office formats, and archives) do not transfer, so download those from the original Gem before the cutoff if they still appear.
-
-![Analytics dashboard on a computer screen](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80)
-
-## Timeline and Availability
-
-Skills began rolling out in the Gemini app on 13 October 2026. They are available to all users, including free accounts, once the rollout reaches your region.
-
-For personal accounts aged 18 and over, Gems moved to Settings on 17 November 2026 and were removed in December 2026. Remaining Gems convert automatically to draft skills.
-
-Workspace Business and Enterprise accounts complete the switch no sooner than 1 March 2027. Education accounts follow no sooner than 1 June 2027. Skills in the Gemini app do not automatically sync to Workspace; you create them separately if you need both.
-
-Sharing skills and direct Google Drive file attachment are still rolling out. Check the Skills page for the latest options on your account.
-
 ## Conclusion
 
-Gemini Skills give you reusable custom instructions without leaving your main chat. They are free, stackable, and based on an open format. If you relied on Gems, review the converted drafts and activate the ones you still need. Then build one or two focused skills for the tasks you repeat most often.
+Skills make custom instructions available in every Gemini chat and let you combine them on the fly. The switch from Gems is already complete for most personal accounts and continues for Workspace users through mid-2027.
 
-Start with a single clear job, test it in a real conversation, and refine the description so Gemini knows exactly when to load it. That is the practical way to get consistent results from the same instructions every time.
+Create a few Skills for the tasks you repeat most, invoke them with a slash, and stack them when a job needs more than one set of rules. Check the Skills list after any migration and activate the drafts that still matter.
 
-## Sources
-
-- Google Workspace Help: About the transition from Gems to skills (last updated November 2026, page timestamp December 2026).
-- Google Workspace Updates blog: Introducing skills in the Gemini app and Workspace (September 30, 2026, with later updates).
-- Gemini Apps Help: Create and manage skills for Gemini Apps.
-- Coverage confirming personal-account removal dates from Wired and other reports, December 2026.
+Official sources:
+- Google Blog: Let skills in Gemini tackle your most repetitive tasks
+- Google Workspace Updates: Introducing skills in the Gemini app and Workspace
+- Google Workspace Help: About the transition from Gems to skills
