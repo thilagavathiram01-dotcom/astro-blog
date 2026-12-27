@@ -1,124 +1,114 @@
 ---
 title: "Audit Jetpack Compose Performance with AI Agent Skill"
-description: "Step-by-step guide to install the official Jetpack Compose performance skill and use AI agents to catch frame drops and recomposition issues."
-pubDate: 2026-12-17T16:30:00
+description: "Install the official jetpack-compose-performance skill and use your AI coding agent to catch backwards writes, broad recompositions, and frame drops in Compose UI."
+pubDate: 2026-12-27T16:00:00
 heroImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["android", "tutorials", "ai-tools", "developer"]
+tags: ["android", "developer", "tutorials", "how-to", "ai-tools"]
 noindex: false
 ---
 
-On a modern 120 Hz Android phone, your app has roughly 8.3 milliseconds to produce each frame. Miss that window and users notice stutter right away. Jetpack Compose makes UI fast to write, yet subtle performance problems like backwards writes or broad recomposition scopes still slip through code reviews.
+On a 120 Hz Android phone, each frame must finish in about 8.3 milliseconds. Miss that window and users notice stutter. AI coding agents write Compose code quickly, but they often miss subtle performance problems that cause dropped frames.
 
-Google released the official jetpack-compose-performance skill on 15 December 2026. It teaches AI coding agents how to inspect and refactor Compose UI with current framework knowledge. Teams at Google Photos and Google Health already use it to catch issues that are easy to miss in a diff.
+Google released the official jetpack-compose-performance skill on 15 December 2026. It teaches agents current Compose rules so they can audit and fix real bottlenecks instead of repeating outdated advice.
 
-This guide shows how to add the skill with Android CLI, run an audit, and apply the fixes it finds.
+This guide shows how to install the skill, run an audit, and apply the kinds of fixes it found in sample and production code.
 
-## Why Standard AI Agents Miss Compose Issues
+## Why unguided agents struggle with Compose performance
 
-Out-of-the-box agents often give outdated advice. They may suggest sprinkling @Immutable on every data class or wrapping every List in ImmutableList. With Strong Skipping Mode enabled in modern Compose, that extra work is frequently unnecessary and can even slow things down.
+Agents without the skill often suggest wrapping every list in ImmutableList or adding @Immutable to data classes. Strong Skipping Mode already skips composables when instance equality holds, so those changes add churn without benefit.
 
-Agents also tend to stop after the first obvious problem. They fix one issue, see a green build, and leave two or three real frame-dropping bottlenecks untouched. The performance skill forces a systematic scan across seven areas instead of the path of least resistance.
+They also stop after the first obvious issue. A screen can still contain backwards writes, overly broad recomposition scopes, or allocations inside drawBehind that drop frames under real scrolling.
 
-![Android phone displaying app interface](https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80)
+The skill forces a systematic pass over seven areas: state and stability, layouts, lazy layouts, animations, effects, graphics, and custom modifiers. It checks production basics first—Release builds, R8, and Baseline Profiles—before looking at individual composables.
 
-## Install the Skill with Android CLI
+![Android phone showing code on screen](https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80)
 
-First install the Android CLI if you have not already. Then add the skill to your project with one command:
+## Install the skill in seconds
 
-```bash
+You need the Android CLI installed. Once it is ready, add the skill with one command:
+
+```
 android skills add jetpack-compose-performance
 ```
 
-The skill works with any agent that can read SKILL.md files, including Gemini in Android Studio, Claude Code, Cursor, and others. Once installed, ask the agent something like:
+List all official skills if you want to pick others:
 
-"Audit this app for Compose performance issues and explain each finding with a before and after fix."
-
-Before diving into individual composables, the skill reminds the agent to check foundational prerequisites. Always test in Release builds with R8 enabled. Debug builds lie about performance because ART verification adds overhead. Generate Baseline Profiles for key user flows so the system optimizes the right code paths.
-
-## The Seven Areas the Skill Audits
-
-The skill walks through these categories systematically:
-
-1. State, snapshots, and stability
-2. Layouts and measurement
-3. Lazy layouts
-4. Animations and transitions
-5. Effects and lifecycle
-6. Graphics and custom drawing
-7. Custom modifiers
-
-It evaluates every @Composable function, modifier chain, and lazy-layout data model against the checklist rather than stopping after the first issue.
-
-Common problems it surfaces include:
-
-- Backwards writes: reading state in composition then writing it back from a layout or draw callback in the same frame.
-- Overly broad recomposition scopes where an entire screen recomposes for a single child.
-- Missing keys or content types on LazyColumn and LazyRow items.
-- Allocations inside drawBehind or other draw-phase callbacks.
-- Animated values accidentally read during composition instead of deferred to the draw phase.
-
-## Real Example: Backwards Write in Text Layout
-
-In one sample app the skill found an animated headline that updated bot size after text layout. The code looked harmless:
-
-```kotlin
-var botSize by remember { mutableStateOf(232.dp) }
-Text(
-    text = title,
-    onTextLayout = { result ->
-        botSize = if (result.hasVisualOverflow) 180.dp else 232.dp
-    }
-)
-Icon(modifier = Modifier.size(botSize))
+```
+android skills list
 ```
 
-Writing back to state that composition already read creates a backwards write. Compose draws Frame 1 with the stale size, then triggers a second recomposition to snap to the correct size on Frame 2. Users see a brief jump.
+The skill drops into your workspace. Your agent picks it up automatically when you work on Compose files. Prompt it directly:
 
-The fix removes the MutableState and onTextLayout callback entirely. Use contextual em units instead:
+Audit this app for Compose performance issues and explain each finding with a before and after fix.
+
+The agent then walks the seven categories and reports concrete problems with suggested code changes.
+
+## Common issues the skill catches
+
+### Backwards writes
+
+A backwards write happens when composition reads state that a later phase writes. Compose draws the first frame with stale data, then recomposes to correct it.
+
+In Google’s Androidify sample, a headline stored placeholder size in mutableStateOf, read it during composition for an inline bot, then updated the same state inside onTextLayout (which runs in layout). The bot briefly overlapped text on resize.
+
+The fix removes the state and callback. Use contextual em units instead:
 
 ```kotlin
-Text(
-    text = title,
-    modifier = Modifier
+Placeholder(
+    width = 3.5.em,
+    height = 3.5.em,
+    placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter,
 )
-Icon(modifier = Modifier.size(3.5.em))
 ```
 
-Compose resolves em against the auto-sized font size during text layout. No extra state, no recomposition loop, and the bot appears at the correct size on the first frame.
+Compose resolves the size during text layout. No extra state or recomposition loop remains.
 
-![Laptop screen showing code editor](https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80)
+Another common pattern appears in scrollable sheets. Checking scrollState.maxValue > 0 during composition creates a read-before-write cycle. verticalScroll already handles the case when content fits, so the check is unnecessary.
 
-## How Google Teams Used It
+### Animation and draw-phase reads
 
-On the Google Photos team, engineers enabled the skill for incoming Compose changes. It caught backwards writes from reading scroll or layout state back into composition, overly broad recomposition scopes, missing lazy list keys, and allocations inside drawBehind.
+Reading an Animatable.value or animateFloatAsState directly in the composable body forces composition, layout, and draw on every frame.
 
-One subtle case checked scrollState.maxValue > 0 to enable scrolling on a sheet. That read during composition forced unnecessary work. The skill recommended deferring the read.
+Move the read inside drawBehind or graphicsLayer lambda. Give the parent a stable size such as fillMaxSize. The animation then updates only the draw phase.
 
-Another pattern it repeatedly found was narrowing composition invalidation scopes. Moving asynchronous collectAsStateWithLifecycle() calls out of a screen root and into the small child composable that actually displays the state lets the rest of the screen skip recomposition completely.
+For rotation, hold the State object and read .value inside Modifier.graphicsLayer { rotationZ = rotationAnimation.value }. Modifier.rotate(Float) forces a composition read; the graphicsLayer lambda does not.
 
-## Tips for Best Results
+### Broad recomposition scopes and lazy lists
 
-- Run the audit on Release builds with R8. Debug measurements mislead.
-- Ask for before-and-after code so you can review the exact change.
-- Combine with Perfetto traces or Macrobenchmark when the agent flags a potential issue. The skill teaches the agent what to look for; measurement confirms impact.
-- Strong Skipping Mode already skips composables with unstable parameters when instance equality matches. Do not chase 100% skippability or add @Immutable everywhere.
-- Prefer computedStateOf on Compose 1.13+ for simple condition checks. Reserve derivedStateOf for heavier calculations.
-- Defer frequently changing state reads to lambda-based modifiers such as Modifier.offset { } or Modifier.graphicsLayer { } so they happen in layout or draw phase.
+Collecting state high in the tree recomposes the entire screen when only a child needs the data. Move collectAsStateWithLifecycle into the small composable that displays the value.
 
-If you already use Android CLI skills for other tasks, this follows the same workflow. See our earlier post on [Android CLI skills for any agent](/blog/android-cli-skills-any-agent/).
+Lazy lists need stable keys and contentType. Missing them causes unnecessary item recomposition and breaks recycling. The skill flags these consistently.
 
-## Conclusion
+Allocations inside drawBehind also show up. Prefer drawing from precomputed values or deferring work.
 
-The jetpack-compose-performance skill turns AI agents into more reliable Compose reviewers. Install it with one command, run a systematic audit across the seven categories, and apply the concrete fixes it surfaces. Combined with Release builds, R8, and Baseline Profiles, it helps keep frame times under the 8.3 ms budget on high-refresh-rate devices.
+![Developer reviewing code on laptop](https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80)
 
-Start with one screen that feels janky, let the agent scan it, and measure the difference. The same skill that helped Google Photos and Google Health catch subtle bugs is now available for every Android project.
+## Results from production teams
 
-## Sources
+Google Photos and Google Health piloted the skill before public release. On Photos, it caught backwards writes from scroll or layout state, overly broad invalidation scopes, missing lazy list keys, and allocations inside drawBehind during code review.
 
-- Catching Jetpack Compose performance gotchas with your AI coding agent: https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent
-- Jetpack Compose performance skill: https://github.com/android/skills/tree/main/jetpack-compose/jetpack-compose-performance
-- Android skills overview: https://developer.android.com/tools/agents/android-skills
-- Practical performance problem solving in Jetpack Compose: https://developer.android.com/codelabs/jetpack-compose-performance
+Health applied it to the entire design system. One skeleton loader ran an infinite animation even when nothing was loading and wrote layout coordinates back into snapshot state. After the fix, Perfetto on a Pixel Fold Release build showed:
+
+- 100 percent of idle animation frames eliminated
+- Idle main-thread CPU time for five seconds dropped from 1,370 ms to 3 ms
+- 42.5 percent less main-thread CPU across an eight-second navigation flow
+- 1.7 times faster ListItem composition
+
+These gains compound because design-system components appear on many screens.
+
+## Tips for using the skill effectively
+
+Profile on Release builds with R8 enabled. Debug builds hide real costs. Pair the skill with Perfetto traces when a screen still feels slow after the audit. The skill explains why a change helps; traces confirm the frame-time improvement.
+
+Do not chase 100 percent skippability. Strong Skipping Mode already handles many unstable parameters. The skill knows this and avoids unnecessary annotations.
+
+If you already use Android CLI for other tasks such as rendering Compose previews from an APK, the same agent workflow applies. See our guide on analyzing APKs and rendering Compose previews with Android CLI for related tooling.
+
+Keep the skill updated with android skills update. Google refreshes it as Compose APIs evolve.
+
+## Watch the official walkthrough
+
+The Android Developers team published a short video that shows the skill in action on the same Androidify examples.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/v3C9uNATfx8"
@@ -127,3 +117,15 @@ Start with one screen that feels janky, let the agent scan it, and measure the d
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
+
+## Conclusion
+
+The jetpack-compose-performance skill gives AI agents the current rules they need to find real frame-dropping issues in Compose code. Install it once, prompt for an audit, and apply the before-and-after fixes it surfaces. Teams that used it on production code eliminated idle animation work and cut measurable CPU time on navigation flows.
+
+Start with one screen that feels janky under scrolling or animation. The systematic pass across the seven categories usually reveals more than a manual review in the same time.
+
+## Sources
+
+- Android Developers Blog: Catching Jetpack Compose performance gotchas with your AI coding agent (15 December 2026)
+- Official jetpack-compose-performance skill on the Android skills repository
+- Android Developers YouTube: Catch common performance issues with the Jetpack Compose performance skill with Android CLI
