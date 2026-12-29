@@ -59,7 +59,7 @@ Review the first few alerts and refine the prompt if needed. You can stop an age
 
 Combine agents with normal AI Mode conversations. Ask follow-up questions about a specific update to get deeper context or next steps.
 
-Check Google’s own tip collections for prompt ideas. The December 2026 roundup of 70 Google AI tips includes the exact “keep me updated” pattern for tickets, activities, and price drops. See our full breakdown of those tips for more prompt patterns that work across Gemini and Search.
+Check Google’s own tip collections for prompt ideas. The December 2026 roundup of 70 Google AI tips includes the exact “keep me updated” pattern for tickets, activities, and price drops. See our full breakdown of [those tips](/blog/70-google-ai-tips-prompts-2026-practical-guide/) for more prompt patterns that work across Gemini and Search.
 
 For developers and power users, the same monitoring idea appears in other Google agent tools, but information agents stay inside Search so the setup stays minimal.
 
