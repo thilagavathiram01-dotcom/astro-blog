@@ -75,7 +75,7 @@ Google’s SAIF guidance and the broader industry focus on anti-distillation tec
 - Review Google’s prohibited use policies, especially recent updates around cryptanalysis safeguards on certain models.
 - For teams on Google AI Ultra or enterprise plans, check Fairwind or partner programs if specialized cybersecurity models become relevant.
 
-Existing guides on adding Gemini models to Android via Firebase AI Logic cover the basic client setup. Combine those patterns with the credential and App Check steps above for a more resilient integration. See the Hydrogen Firebase guide for a concrete Android example that you can extend with the controls described here.
+Existing guides on adding Gemini models to Android via Firebase AI Logic cover the basic client setup. Combine those patterns with the credential and App Check steps above for a more resilient integration. See the [Hydrogen Firebase AI Logic guide](/blog/add-gemini-4-hydrogen-android-firebase-ai-logic/) for a concrete Android example that you can extend with the controls described here.
 
 ## Conclusion
 
