@@ -1,96 +1,77 @@
 ---
-title: "How to Use Family Hub in Android Settings (2026)"
-description: "Learn how to use Family Hub in Android Settings to check real-time locations, shared subscriptions, Google One storage, and family services. Global December Drop feature."
-pubDate: 2026-12-02T16:00:00
+title: "How to Use Family Hub in Android Settings"
+description: "Step-by-step guide to open Family Hub in Android Settings, view family locations, shared storage, and manage your Google Family Group."
+pubDate: 2026-12-30T20:00:00
 heroImage: "https://images.unsplash.com/photo-1713942590404-d6981e63fb56?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["android", "how-to", "tutorials"]
+tags: ["android", "tutorials", "how-to"]
 noindex: false
 ---
 
-Managing a Google Family Group used to mean jumping between the Family Link app, Play Store pages, and your Google Account on the web. Family Hub changes that. It puts the key family tools in one place inside Android Settings.
+Google added Family Hub to Android Settings as part of the December 2026 Android Drop. It brings your Google Family Group, shared plans, storage, and location details into one place so you no longer jump between multiple apps and web pages.
 
-Google rolled the feature out globally as part of the December 2026 Android Drop. You can check real-time locations, view shared subscriptions and Google One storage, and open shared services like YouTube, Calendar, and Password Manager without leaving Settings.
+The feature started rolling out on December 1, 2026, and is available globally. You need an existing Google Family Group for it to appear.
 
-## What Family Hub Includes
+![Family sitting on a couch using phones and a tablet](https://images.unsplash.com/photo-1713942590404-d6981e63fb56?auto=format&fit=crop&w=800&q=80)
 
-Family Hub is a dedicated section in the Settings app. It shows members of your Family Group (up to six people in the same country). From there you see shared benefits and shortcuts.
+## What Family Hub includes
 
-Typical items include:
+Family Hub sits inside the Settings app. From there you can:
 
-- Real-time locations of members who share theirs with you
-- Shared subscriptions and Google One storage usage
-- Shortcuts to YouTube, Google Calendar, and Password Manager
-- Suggestions for other family features you can try
+- See the members of your Google Family Group.
+- Check real-time locations of members who share theirs.
+- View shared subscriptions such as Google One or Google AI plans and the amount of storage used.
+- Jump directly to related services including YouTube, Google Calendar, Password Manager, and the Play Family Library.
+- Review suggestions for other family features.
 
-Location sharing and parental controls still require each member’s permission. Google One family benefits need an eligible plan.
+A Google Family Group supports up to six members who live in the same country. What you can change depends on your role as family manager, parent, or member.
 
-![Family looking at phones together on a couch](https://images.unsplash.com/photo-1752652012189-6b7954b13908?auto=format&fit=crop&w=800&q=80)
+Family Hub is separate from the Family Link app. Family Link handles parental controls and screen time. Family Hub is the overview and shortcut layer inside Settings.
 
-## How to Open Family Hub
+## How to open Family Hub
 
-The section arrives through Google Play services, so most Android phones that receive regular Play services updates can get it. Early reports showed it near the top of Settings on Pixel devices, under the account header.
+The path differs slightly between Pixel phones and other Android devices.
 
-1. Open the **Settings** app on your Android phone.
-2. Look near the top of the list, just below your Google account name and photo.
-3. Tap **Family** (or Family Hub).
+### On a Pixel
 
-If you do not see it yet, wait for the Play services update and restart your phone. The December Drop is rolling out gradually, so availability can vary by device and region even though Google lists it as global.
+1. Open the Settings app.
+2. Tap Family near the top of the list (under your account).
 
-Once open, the page lists your family members. Tap any person to see the benefits you share with them, their location (if shared), and role options such as parent.
+### On other Android phones
 
-## Step-by-Step: Check Locations and Shared Storage
+1. Open the Settings app.
+2. Tap Google.
+3. Tap All services.
+4. Tap Family group.
 
-Start with the two most useful views.
+If you do not see the option, update Google Play services and the Google app from the Play Store, restart the phone, and check again later. The rollout is gradual.
 
-**View real-time locations**
+![Person holding a black Android smartphone](https://images.unsplash.com/photo-1587978834371-9494c5a02221?auto=format&fit=crop&w=800&q=80)
 
-1. Open Family Hub in Settings.
-2. Find the location section or the list of members.
-3. Tap a member who has enabled sharing. Their current location appears.
-4. To share your own location, choose the option to start sharing with specific members.
+## Check locations and shared storage
 
-Only members who have agreed to share appear. You can stop sharing at any time from the same screen or from the Google Account location settings.
+Once inside Family Hub, look for the location section. Members who have turned on location sharing appear on a map. You can start sharing your own location or request it from others, subject to their permission.
 
-**Check Google One storage and subscriptions**
+The storage and benefits section shows shared Google One or Google AI plans. It displays how much of the shared storage the group has used. You can also stop sharing a plan if you are the manager.
 
-1. Stay in Family Hub.
-2. Look for the Google One storage summary. It shows how much of the shared pool the group uses.
-3. Tap through to see plan details or upgrade options.
-4. Shared subscriptions (YouTube Premium, Google AI plans, etc.) appear as shortcuts. Tap one to open the relevant management page.
+Shortcuts at the bottom or in cards take you straight into YouTube (for family subscriptions), Calendar (for shared events), Password Manager, and the Play Family Library.
 
-These shortcuts save you from hunting through the Play Store or web account pages.
+## Tips for using Family Hub
 
-![Three girls looking at a smartphone](https://images.unsplash.com/photo-1542352526-48ef0a72c2f7?auto=format&fit=crop&w=800&q=80)
+Update Google Play services before you look for the feature. Many Android Drop items depend on it.
 
-## Manage Members and Jump to Services
+Confirm you belong to a Family Group. Open the Google account page or the Family Link app if you need to create or join one.
 
-Family Hub also handles basic membership tasks.
+Location sharing is optional and requires each member to opt in. Do not assume everyone appears on the map by default.
 
-- Tap the plus button or “Add member” to invite someone (they must live in the same country).
-- Select a member and choose remove or transfer role options when available.
-- Use the shortcuts for YouTube, Calendar, and Password Manager to open those apps or pages directly.
+If you manage children, keep using the Family Link app for detailed screen-time limits, app approvals, and content filters. Family Hub is the quick overview, not the full parental-control dashboard.
 
-Calendar shortcuts often surface family events that involve more than one member. Password Manager shortcuts help with shared login details.
+Check android.com/drop on your phone to see which December Drop features are live on your specific device.
 
-Suggestions at the bottom of the hub point you toward other family tools, such as Ask Family Link (rolling out in the U.S. in English) for conversational parental controls.
-
-If you also want to share photos and videos quickly with family members, see our guide to [Tap to Share on Android](/blog/how-to-use-tap-to-share-android-december-drop/).
-
-## Tips for Getting the Most from Family Hub
-
-Keep Play services updated. The feature depends on it rather than a full Android version bump, so even phones on older major releases can receive it.
-
-Confirm location permissions. Members must explicitly allow sharing; the hub will not show a location otherwise.
-
-Use the member detail pages. Each person gets their own screen with shared benefits and role info. This is the fastest place to remove someone or change roles.
-
-Combine it with Family Link. Family Hub organizes the group overview. For screen-time limits, app approvals, and content filters, open the Family Link app or use Ask Family Link where available.
-
-Check regularly for suggestions. Google surfaces new family features here, so you may discover tools you did not know existed.
+For the full list of December 2026 Android Drop tools that arrived alongside Family Hub, see our [December Android Drop 2026 guide](/blog/how-to-use-december-android-drop-2026/).
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/72e__ymnx10"
-    title="December Android Drop Review - Share moments with tap to share, video maker, and more"
+  <iframe src="https://www.youtube.com/embed/PlQ_Dnr_gMo"
+    title="December 2026 Android Drop – HUGE New Features for ALL Android Phones!"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
@@ -98,12 +79,12 @@ Check regularly for suggestions. Google surfaces new family features here, so yo
 
 ## Conclusion
 
-Family Hub brings the scattered pieces of Google Family Group management into a single screen inside Android Settings. You can check where sharing members are, see storage and subscription status, and open shared services in a few taps. The global rollout that started with the December 2026 Android Drop means most users who keep Play services current should see it soon.
+Family Hub reduces the steps needed to check family locations, shared storage, and related Google services. Open Settings, tap Family (or the Google path on non-Pixel phones), and review the cards that appear.
 
-Open Settings, look near the top for Family, and explore the tools for your group. It removes the need to switch between multiple apps and web pages for everyday family tasks.
+The feature is rolling out globally. If it is missing, update Play services and wait a short time. Once it appears, it becomes the fastest way to keep an eye on your Google Family Group from the phone itself.
 
 ## Sources
 
-- Google, “December Android Drop: Share moments with tap to share, video maker, and more,” blog.google, 1 December 2026
-- Android Authority reporting on Family Hub rollout and System Services notes, November–December 2026
-- 9to5Google hands-on coverage of the Family section on Pixel devices
+- [December Android Drop: Share moments with tap to share, video maker, and more](https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/) — Google Blog, December 1, 2026
+- [How to Use Google’s New Family Hub on Android](https://thetechhacker.com/2026/12/07/google-family-hub-android-how-to-use/) — The Tech Hacker, December 7, 2026
+- Google Play services release notes describing Android Family Hub
