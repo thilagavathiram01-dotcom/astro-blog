@@ -60,7 +60,7 @@ Log the negotiated TLS group on a sample of production traffic once the update r
 
 Avoid long-lived certificate pins. The upcoming Merkle Tree Certificate trust store will make static pinning even more fragile. Design your networking layer so algorithm preferences can be updated without a full app release.
 
-For related device-level protections, see our guide to the six Advanced Protection features introduced with Android 17. Those controls sit alongside the network-stack changes and cover different threat models.
+For related device-level protections, see our [guide to the six Advanced Protection features introduced with Android 17](/blog/android-17-advanced-protection-six-features/). Those controls sit alongside the network-stack changes and cover different threat models.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/zzPvV1FQ5ts"
