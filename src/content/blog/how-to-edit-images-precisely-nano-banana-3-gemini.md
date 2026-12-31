@@ -1,112 +1,116 @@
 ---
 title: "How to Edit Images Precisely with Nano Banana 3 in Gemini"
-description: "Step-by-step guide to Nano Banana 3 precise object isolation, layers, and transparent backgrounds in the Gemini app."
-pubDate: 2026-12-30T12:35:00
-heroImage: "https://images.unsplash.com/photo-1487537708572-3c850b5e856e?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "tutorials", "gemini", "google"]
+description: "Step-by-step guide to Nano Banana 3 object-level editing in Gemini. Isolate, recolor, layer, and refine images with precise control."
+pubDate: 2026-12-31T14:00:00
+heroImage: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "gemini", "tutorials", "how-to"]
 noindex: false
 ---
 
-Google released Nano Banana 3 on December 8, 2026. It is the company’s most precise image model so far. You can isolate any object, edit it alone, split a flat photo into layers, and export clean transparent backgrounds. The rest of the scene stays intact.
+Google released Nano Banana 3 on December 8, 2026. It is the company’s most precise image model yet. Instead of regenerating an entire picture when one detail is wrong, you can now isolate a single object, recolor it, move it, or split the scene into layers while the rest stays intact.
 
-This guide shows how to use those controls in the Gemini app. All steps come from Google’s official announcement and product pages. Features vary slightly by plan and region, but the core tools are available to everyone.
+This guide shows exactly how to use those controls in the Gemini app. You will learn the core workflow, practical prompts, and tips that keep results consistent.
 
-## What Changed in Nano Banana 3
+## What Nano Banana 3 Changes
 
-Previous Nano Banana models generated or edited whole images. Version 3 understands individual objects, subjects, and details inside a scene. You target one piece instead of regenerating everything.
+Nano Banana 3 understands individual objects, subjects, and text inside an image. You can target one element with a tap, doodle, or short prompt and leave everything else untouched. The model also supports transparent backgrounds, hex-code color control, font restyling, and multi-turn edits that stay coherent.
 
-Key additions include:
+It rolls out in the Gemini app, Google Search, Gemini Notebook, and for subscribers in Google Pics, Docs, Slides, and Drive. Features vary by plan and region. Image generation and editing require users to be 18 or older.
 
-- Isolate an object with a tap, doodle, or text prompt. Edit only that object while the surrounding pixels stay untouched.
-- Split a flat image into separate layers for background, objects, and text. The model fills in the areas that were hidden behind each piece.
-- Recolor an object with a specific hex code or restyle text by naming a font.
-- Create stickers, icons, and cutouts on transparent backgrounds, or pull a subject out of an existing photo.
-- Request SVG output in the API or Google Flow for live editable text and scene-aware effects such as shifting shadows.
+## Open the Image Editor in Gemini
 
-Multi-turn consistency also improved. You can refine the same image across several prompts without the composition drifting. Characters and products stay recognizable. Text renders more cleanly and can be translated inside the image. Native outputs reach 1K and 2K, with upscaling to 4K and 8K available.
+Start at gemini.google.com or open the Gemini mobile app and sign in with your Google account.
 
-Every image carries Google’s SynthID watermark and C2PA Content Credentials so origin and edit history can be checked.
+1. Click the sidebar menu on the left.
+2. Select Images.
+3. Choose a template or type your own prompt to generate a new image, or upload an existing photo.
+4. Once the image appears, click it to open the editor.
 
-![Person editing a photo on a computer monitor](https://images.unsplash.com/photo-1487537708572-3c850b5e856e?auto=format&fit=crop&w=800&q=80)
+The left rail shows tools: Describe, Restyle, Select, Resize, and Erase. Undo and redo sit at the top right.
 
-## Open Nano Banana 3 in the Gemini App
-
-1. Open the Gemini app on Android, iOS, or the web at gemini.google.com.
-2. Start a new chat or open an existing one.
-3. Tap the image icon or select “Create image” if the option appears.
-4. Type a prompt to generate a new image, or upload an existing photo you want to edit.
-
-Google AI Pro, Ultra, and AI Pro for Education subscribers also get Nano Banana 3 inside Google Pics, Docs, Slides, and Drive. Creatives can use it in Google Flow, Adobe Firefly, Figma Weave, Comfy, and other partner tools. Builders access it through Google AI Studio and the Gemini API.
-
-Limits and exact controls differ by product and subscription. Free users still receive the core isolation and layer tools in the Gemini app.
+![Gemini image editor interface with editing tools visible](https://images.unsplash.com/photo-1558655146-364adaf1fcc9?auto=format&fit=crop&w=800&q=80)
 
 ## Isolate and Edit a Single Object
 
-Generate or upload an image. Then describe the object you want to change.
+The Select tool is the fastest way to change one element.
 
-Example prompt: “Change only the color of the red jacket to navy blue. Leave everything else exactly as it is.”
+1. Open the image in the editor.
+2. Click Select (dotted circle icon).
+3. Gemini scans the image and marks detectable objects with dots or a list on the left.
+4. Click the object you want, or click-and-hold on the image to target an area.
+5. Type the change you want, or use the color picker for a quick recolor.
 
-Or tap the object if the interface offers a selection tool, then type the change. The model identifies the pixel boundaries of that object and applies the edit only inside them.
+Example prompt after selecting a sofa: “Change the sofa to olive green using the hex color #808000. Preserve the original lighting, shadows, background, and surrounding objects.”
 
-You can also use a short doodle or mark to indicate the area. After the first edit, continue in the same conversation. Ask for a second change on the same object or a different one. Multi-turn consistency keeps the rest of the scene stable.
-
-Practical uses include swapping a product color for a catalog, updating a headline on a poster, or adjusting clothing on a character without regenerating the background.
+The rest of the scene stays the same. You can repeat the process on other objects without starting over.
 
 ## Split an Image into Layers
 
-Upload or generate a photo that contains distinct elements. Then ask: “Split this image into layers: background, the person, and the text. Fill in what was hidden behind each piece.”
+Nano Banana 3 can turn a flat image into separate layers for the background, individual objects, and text. It fills in the area behind each piece so you can export or rearrange them independently.
 
-The model separates the components and reconstructs the occluded areas. You can then work on one layer at a time. Move, resize, or recolor an object without affecting the others. When finished, request a final composite.
+In the editor, use a prompt such as: “Split this image into layers: background, the main subject, and any text. Export the subject on a transparent background.”
 
-This is useful for product shots, social graphics, or architecture visualizations where you need independent control over foreground and background.
+You can then move, remove, or recolor one layer while the others remain fixed. This is useful for product mockups, social assets, and presentations.
 
-![Smartphone showing an AI-generated image on its screen](https://images.unsplash.com/photo-1716637644831-e046c73be197?auto=format&fit=crop&w=800&q=80)
+## Control Color, Text, and Transparency
 
-## Create Transparent Backgrounds and Cutouts
+Recolor objects with exact hex codes. Restyle text by naming a font. Make backgrounds transparent for stickers and icons.
 
-Ask for a transparent background directly: “Generate a sticker of a yellow banana on a transparent background” or “Remove the background from this photo and keep only the subject.”
+Try these prompts:
 
-The output is a PNG with alpha channel. You can drop it into presentations, documents, or design tools without extra masking.
+- “Recolor the jacket to #C0392B and keep the fabric texture and lighting the same.”
+- “Change the sign text to ‘Fresh Bread Daily’ in a clean sans-serif font. Keep the layout and surrounding scene identical.”
+- “Remove the background and place the product on a transparent PNG.”
 
-In Google Flow or via the API, you can also request SVG files. These contain live editable text and effects that respond to the scene, such as reflections that match a water surface.
+Transparent exports work well for overlays in Docs, Slides, or design tools. Paid plans unlock higher resolutions (up to 8K on select surfaces).
 
-## Color, Font, and Consistency Controls
+## Multi-Turn Refinement
 
-Specify exact colors: “Recolor the bottle to hex #E2F13B.” Name a font for text: “Change the headline font to Helvetica Bold.”
+Nano Banana 3 handles successive edits better than earlier models. Make one change, review the result, then ask for the next adjustment. The model keeps prior elements consistent.
 
-To keep a consistent style across several images, upload multiple reference photos and say “Match the lighting and color grade of these references.” Subject consistency helps characters or products remain recognizable when you place them in new scenes.
+Example sequence:
 
-Real-world knowledge from the Gemini model improves accuracy for specific objects and locations. Aspect ratio options let you adapt the same composition for different formats.
+1. Generate a product photo of a ceramic mug on a wooden table.
+2. Select the mug and change its color to matte black.
+3. Ask to move the mug slightly left and add a soft shadow that matches the new position.
+4. Request a transparent background version for later use.
 
-## Tips for Better Results
+Each step builds on the last. State clearly what should stay the same to avoid unwanted changes.
 
-- Be specific about what should stay the same. Phrases like “leave the rest of the scene completely untouched” reduce unwanted changes.
-- Work in short turns. Make one clear edit, review it, then continue. Multi-turn consistency is stronger when each request is focused.
-- Start with a high-quality source image. Native 1K or 2K outputs hold detail better through successive edits.
-- Check SynthID or C2PA credentials if you need to verify that an image was generated or edited with Nano Banana 3.
-- For commercial work, review Google’s usage policies and the partner tool terms (Adobe, Figma, etc.) before publishing.
+## Practical Tips for Better Results
 
-Related productivity features appear in Google’s 70 AI tips of 2026. See our practical guide to those tips for more Gemini workflows: [Google’s 70 AI Tips of 2026: Practical Productivity Guide](/blog/70-google-ai-tips-prompts-2026-practical-guide/).
+- Be specific about what must not change: lighting, pose, background, surrounding objects.
+- Use hex codes for brand colors instead of vague descriptions like “dark blue.”
+- Start with a clean source image. Cluttered scenes make object isolation harder.
+- Work in short turns. One major change per prompt produces cleaner results.
+- Check SynthID watermarks. All Nano Banana 3 images include Google’s invisible watermark for AI detection.
 
-## Watch the Official Overview
+If an object is not listed after Select, click it directly on the image and describe the change. The model still targets the area you indicate.
+
+## Where Else You Can Use It
+
+Beyond the Gemini app, Nano Banana 3 appears in Google Flow for additional creative tools, the Gemini API for developers, and partner platforms such as Adobe Firefly and Figma. Enterprise users access it through Gemini for business on Google Cloud at the same price as the previous version.
+
+For everyday tasks, the free Gemini app covers generation and basic object-level edits. Higher resolutions, advanced layering, and SVG output require a Google AI Pro or Ultra plan.
+
+## Conclusion
+
+Nano Banana 3 turns image generation into an editing workflow. You select one object, adjust it, and keep the rest of the scene intact. Combined with layer splitting, exact color control, and transparent backgrounds, it reduces the need to regenerate from scratch.
+
+Open the Gemini app, generate or upload an image, and try the Select tool on a single element. Small, precise edits compound quickly into polished results.
+
+For more Gemini techniques, see our [70 Google AI tips and prompts guide](/blog/70-google-ai-tips-prompts-2026-practical-guide/).
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/U-h2B8L5haQ"
-    title="Introducing Nano Banana 3: What’s new in image generation"
+  <iframe src="https://www.youtube.com/embed/RUnmuAvYsqM"
+    title="How to Use Nano Banana 3"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
 </div>
 
-## Conclusion
-
-Nano Banana 3 moves image editing from full regenerations to targeted changes. Isolate an object, split layers, or pull a transparent cutout in a few prompts. The model keeps the rest of the scene stable across turns.
-
-Open the Gemini app, generate or upload an image, and try one isolation edit. Then split a second image into layers. The controls are available now for everyday use and for more advanced work in Flow, Pics, and the API.
-
 ## Sources
 
-- Google Blog: [Nano Banana 3 brings precise creative control to your images](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) (December 8, 2026)
-- Google DeepMind: [Nano Banana 3 model page](https://deepmind.google/models/nano-banana/nano-banana-3/)
-- Google Cloud Blog: Announcing Nano Banana 3
-- Official Google for Developers YouTube video on Nano Banana 3
+- Google DeepMind: Nano Banana 3 model page, December 2026
+- Google Blog: Nano Banana 3 brings precise creative control, December 8, 2026
+- Google Cloud Blog: Announcing Nano Banana 3, December 8, 2026
