@@ -1,93 +1,64 @@
 ---
-title: "How to Use Gemini Helium on Android for Faster Daily Tasks"
-description: "Step-by-step guide to accessing Gemini Helium on Android via Auto or paid plans for faster replies and multi-step everyday tasks."
-pubDate: 2026-12-19T12:00:00
-heroImage: "https://images.unsplash.com/photo-1744900647430-965ccc7a6078?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["gemini", "android", "ai-tools", "tutorials"]
+title: "How to Use Gemini Helium on Android"
+description: "Step-by-step guide to accessing Gemini Helium in the Android Gemini app via Auto or the model picker, with tips on thinking levels and practical use."
+pubDate: 2026-12-31T10:00:00
+heroImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["gemini", "android", "how-to", "tutorials", "ai-tools", "google"]
 noindex: false
 ---
 
-Google released Gemini Helium on 18 December 2026. It replaces Gemini Hydrogen as the faster, more efficient model for everyday work in the Gemini app. Helium matches Hydrogen’s top intelligence score at its default thinking level while using over 40 percent fewer output tokens. It also powers the new Gemini agent by default.
+Google released Gemini Helium on December 18, 2026. It matches the top intelligence scores of its predecessor, Gemini Hydrogen, while using over 40% fewer output tokens. On Android, free users reach it through Auto in the Gemini app. Paid plans can select it directly.
 
-On Android, free users reach Helium through Auto model selection. Paid Google AI plan holders can choose it directly. This guide shows you how to access it, run multi-step tasks, and get better results on your phone.
+This guide shows how to open Helium on your phone, choose thinking levels when available, and put it to work on everyday tasks. For related features like widgets and cross-app automation, see [How to Use Gemini Intelligence on Android](/blog/how-to-use-gemini-intelligence-on-android-widgets-rambler-and-app-automation/).
 
-If you already use voice sessions, see our guide to the [agentic Gemini Live update](/blog/agentic-gemini-live-android-ios-guide/).
+![Person holding a smartphone in a modern setting](https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80)
 
-## What Gemini Helium brings to Android
+## Open the Gemini app and check availability
 
-Helium is built for high-volume workloads and complex everyday tasks. Google states it delivers stronger performance with lower latency and cost than Hydrogen. At the xhigh thinking level it scores 55 on the updated Artificial Analysis Intelligence Index v5.1, up from Hydrogen’s 50.
+Update the Gemini app from the Play Store. Open it and sign in with your personal Google Account. Helium appears for everyone through the Auto selector. Google AI Pro and Ultra subscribers also get it in AI Mode in Search.
 
-In the Gemini app it improves multi-step help: quicker replies, more reliable tool use, and stronger reasoning for jobs such as transforming a portfolio into a presentation or comparing quotes. It has a 1 million-token context window. Developers can call it in the Gemini API, Google AI Studio, and Google Antigravity at $1.50 per million input tokens and $7.50 per million output tokens.
+Tap the model name near the bottom of the chat input. Free accounts stay on Auto. Paid accounts see Helium listed for direct selection. If it does not appear yet, wait for the staged rollout or restart the app.
 
-Free accounts use Auto, which routes prompts to Helium or a lighter model as needed. Google AI Plus, Pro, and Ultra subscribers can pick Helium from the model menu. Helium is also the default model for the new Gemini agent.
+## Select Helium and set thinking levels
 
-![Hand holding a smartphone showing AI apps including Gemini](https://images.unsplash.com/photo-1744900647430-965ccc7a6078?auto=format&fit=crop&w=800&q=80)
+On a paid plan, tap the model picker and choose Helium. Some interfaces show a thinking-level control next to the model name. Options typically include Low, Medium, and High. Low works for quick rewrites. Medium or High improves accuracy on research or multi-step questions.
 
-## Check and update the Gemini app
+Free users leave Auto selected. Auto routes complex prompts to Helium when it fits. Start a new chat after changing the model so the setting sticks for that conversation.
 
-1. Open the Google Play Store on your Android phone.
-2. Search for Google Gemini and confirm the developer is Google LLC.
-3. Tap Update if a newer version is available, or Install if the app is missing.
-4. Open the app and sign in with a personal Google Account (work, school, or supervised accounts may have limits).
-5. Make sure the Google app is up to date, as it hosts assistant features on many devices.
+## Run practical tasks with Helium
 
-Requirements remain modest: Android 10 or later and at least 2 GB of RAM for the full experience on most devices. Lower-memory phones now support the core Gemini app as well.
+Helium handles high-volume work and parallel subagents efficiently. Try these steps:
 
-## Use Helium via Auto (free accounts)
+1. Upload a long PDF or lecture notes.
+2. Ask for a structured summary with key points and action items.
+3. Follow up with a request to turn the summary into a calendar of tasks.
+4. If the answer needs more depth, raise the thinking level and regenerate.
 
-Free users do not pick models manually. Auto decides based on the prompt.
+The 1-million-token context window supports large documents. Google notes internal coding tests showed estimated cost reductions of 20% to 30%.
 
-1. Open the Gemini app.
-2. Confirm Auto is selected at the bottom of the chat box (it is the default).
-3. Type or speak a request. Simple questions often go to a lightweight model. Multi-step or reasoning-heavy prompts can route to Helium.
-4. For a clearer test, ask something that needs several steps: “Compare three pet insurance plans for a two-year-old dog in my area and list the key differences in a table.”
+![Laptop and smartphone on a desk with soft lighting](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80)
 
-Google notes that Auto conserves usage by choosing the appropriate model and thinking level. You can review the response and follow up in the same chat.
+## Use Helium with the Gemini agent and Live
 
-## Select Helium manually (paid plans)
+The Gemini agent now runs on Helium by default in supported regions. Open the Agent tab in the sidebar. Start a continuous conversation for ongoing work such as email triage or schedule coordination. The agent keeps context across turns.
 
-Google AI Plus, Pro, and Ultra subscribers can choose Helium directly.
-
-1. Open the Gemini app.
-2. Tap the current model name at the bottom of the chat box.
-3. Select Helium from the list. Higher models such as Neon or Carbon appear if your plan includes them; locked options need an upgrade.
-4. Optionally set a thinking level if the menu offers it (Low, Medium, High, or Xhigh). Higher levels use more of your allowance.
-5. Send your prompt. Helium handles the request with its efficiency focus.
-
-If you reach a usage limit, chats continue on a fast lightweight model. Check Google’s plan page for current limits, as they vary by country and subscription.
-
-## Run multi-step everyday tasks
-
-Helium is designed for jobs that span tools and steps. Try these patterns on Android:
-
-1. Open Gemini and start a new chat (or the Agent tab if it has rolled out to your account in the US, Canada, Australia, or South Korea).
-2. Describe the full goal in one clear prompt. Example: “Look at my upcoming calendar events this week, flag any conflicts, and draft short replies for the two most urgent emails in my inbox.”
-3. Grant access to Gmail, Calendar, or Drive when prompted so the model can act.
-4. Review the output. Confirm any high-stakes action such as sending a message or editing a shared file.
-5. Continue in the same thread for follow-ups. The continuous conversation in the Agent tab (where available) keeps context without starting over.
-
-Helium also works well for coding-style edits, document summaries, and visual tasks when you attach photos. On supported devices you can share your screen or camera for richer context.
-
-![Close-up of hands holding and using a smartphone](https://images.unsplash.com/photo-1659512245639-60fcfdeeb26c?auto=format&fit=crop&w=800&q=80)
+For voice, open Gemini Live. Helium powers faster responses in many languages. Speak a multi-step request. The assistant continues working even after you lock the phone in some configurations.
 
 ## Tips for better results
 
-- Write specific prompts that name the end result and any constraints.
-- Attach a photo or file when the task involves visual information or long text.
-- Use the Agent tab for ongoing errands if it is available in your region; it keeps one continuous thread.
-- Check connected apps in settings and revoke access you no longer need.
-- For voice work, combine Helium with Gemini Live (see the linked guide) so background tasks can finish after you hang up.
-- Monitor usage if you are on a free or limited plan. Auto already tries to conserve tokens.
+- Prefer Medium or High thinking for factual or planning prompts when the control is available.
+- Upload source material instead of relying on memory for documents.
+- Start new chats for unrelated topics to avoid context drift.
+- Check AI Mode in Search if you have Pro or Ultra for web-grounded answers.
+- Restart the app after major updates to pick up model changes.
 
-Availability rolls out gradually. The Agent tab and some connected features start in select countries and expand later. Always verify the latest details in the Gemini app or Google’s official posts.
+Availability can vary by account type, region, and rollout stage. Free users cannot force Helium on every prompt; Auto decides.
 
-## Watch the official announcement
-
-Google Gemini published a short video covering the Helium rollout for everyday use.
+## Watch a walkthrough
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/MXwKRu3hSow"
-    title="Gemini Helium is here with faster replies, stronger reasoning, and more help with everyday tasks"
+  <iframe src="https://www.youtube.com/embed/drs1z1hCnBQ"
+    title="How to Use Gemini Helium for Free (Google's New AI Model)"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
@@ -95,13 +66,9 @@ Google Gemini published a short video covering the Helium rollout for everyday u
 
 ## Conclusion
 
-Gemini Helium gives Android users a faster model for daily multi-step work without raising the price of the previous Hydrogen tier. Free accounts reach it through Auto. Paid plans let you select it directly. It is already the default behind the new Gemini agent where that feature is available.
-
-Update the Gemini app, try one multi-step prompt today, and notice the difference in speed and reliability. For the full technical details and API access, check Google’s official announcement and model card.
+Gemini Helium brings efficient, high-intelligence responses to the Android Gemini app. Free users access it through Auto. Paid users select it directly and adjust thinking levels. Combine it with document uploads, the agent, and Live for practical daily work. Update the app, test a multi-step prompt, and adjust settings as needed.
 
 ## Sources
 
-- [Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) — Google, 18 December 2026
-- [Gemini Helium model card](https://deepmind.google/models/model-cards/gemini-helium/) — Google DeepMind
-- [Gemini Helium is here with faster replies...](https://www.youtube.com/watch?v=MXwKRu3hSow) — Google Gemini, YouTube
-- [About Gemini models](https://support.google.com/googleone/answer/18648722) — Google One Help
+- [The latest AI news we announced in December 2026](https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/) — Google Blog, December 29, 2026
+- [Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) — Google, December 18, 2026
