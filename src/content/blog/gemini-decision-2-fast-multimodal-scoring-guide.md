@@ -1,44 +1,45 @@
 ---
-title: "How to Use Gemini Decision 2 for Fast Multimodal Scoring"
-description: "Step-by-step guide to Gemini Decision 2: score text, images, audio, video, and PDFs in one API call at $0.10 per million input tokens."
-pubDate: 2026-12-24T10:00:00
-heroImage: "https://images.unsplash.com/photo-1758519289022-5f9dea0d8cdc?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai", "gemini", "tutorials", "ai-tools", "developer"]
+title: "Gemini Decision 2: Fast Multimodal Scoring Guide"
+description: "Step-by-step guide to Gemini Decision 2 and the Decisions API. Score text, images, audio, video, and PDFs with zero output tokens in one pass."
+pubDate: 2027-01-01T10:00:00
+heroImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "gemini", "tutorials", "how-to"]
 noindex: false
 ---
 
-Most AI models write long answers. Gemini Decision 2 does the opposite. It takes one input—text, an image, audio, video, or a PDF—and returns probability scores for fixed questions in a single fast pass. No generated text. No output token charges.
+Most generative models write answers token by token. Gemini Decision 2 skips the writing. It reads your input once and returns calibrated probability scores for yes/no, multiple-choice, and rubric questions in a single forward pass.
 
-Google released Gemini Decision 2 on 15 December 2026. It ties for the top score of 79 on the Artificial Analysis Decision Index, improves on long-context and multimodal tasks, and keeps the same low price of $0.10 per million input tokens with zero cost for output. Latency drops to 120–170 ms end to end. This guide shows developers how to start using it for routing, grading, compliance checks, and visual verification.
+Google released Gemini Decision 2 on 15 December 2026. It scores 79 on the Artificial Analysis Decision Index, a 13-point gain over Gemini Decision 1, and delivers end-to-end latency of 120-170 ms. Pricing stays at $0.10 per million input tokens with $0 for output tokens. The model works on text, images, audio, video, and PDFs up to 262,144 tokens.
 
-For agentic workflows that still need generative models, see our earlier guide on [agentic Gemini Live](/blog/agentic-gemini-live-android-ios-guide/).
+You can ask up to 1,000 independent questions against one shared input. The shared input is billed once per request. This makes the Decisions API useful for routing, policy checks, content scoring, and agent tool selection without paying for generated text.
 
-## Why a decision model beats generative calls for closed questions
+![Abstract visualization of artificial intelligence neural networks](https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80)
 
-Generative models decode text token by token. That works for open answers but wastes time and money when you only need a yes/no, a choice among options, or a score on a rubric. Gemini Decision 2 evaluates up to 1,000 independent questions against one shared input in one forward pass. The shared input is billed once, regardless of how many questions you ask.
+## Why Use a Decision Model Instead of a Generative One
 
-Question types:
+Generative models excel at open-ended responses. When your code needs a branch, a score, or a classification, generating and then parsing text adds latency and failure points.
 
-- **noul** (yes/no): returns a probability between 0 and 1.
-- **choice**: picks from a list of options and returns probabilities.
-- **score**: grades against an ordered rubric and returns a weighted score plus confidence.
+A decision model evaluates fixed questions and returns numbers you can act on directly. Gemini Decision 2 supports three question types:
 
-Each answer includes a confidence value so your code can route uncertain cases to a human or a generative model. Google teams already use the Decisions API for YouTube content quality signals and Shopping offer ranking. External early adopters score long documents, audio calls, and visual severity without separate classifiers.
+- **noul** (yes/no): Returns a probability from 0 to 1 and a confidence score. Decision 2 covers the full range, unlike the narrower band in Decision 1.
+- **choice**: Selects one option from 2 to 255 candidates and returns per-option probabilities plus confidence.
+- **score**: Rates against an ordered rubric of 2 to 255 levels and returns a probability-weighted expected score, per-level probabilities, and spread-aware confidence.
 
-![Team reviewing documents on a laptop](https://images.unsplash.com/photo-1760346546839-aced24accdff?auto=format&fit=crop&w=800&q=80)
+Because the model generates zero output tokens, you avoid both the cost and the variability of text generation. Teams at Google already use it for YouTube content quality signals and Google Shopping offer ranking.
 
-## Get access and make your first call
+## Get Access and Set Up
 
-Gemini Decision 2 is available today in Google AI Studio (free tier for prototyping) and in public preview via Gemini for business on Google Cloud. The model ID is `gemini-decision-2`. It only works on the Decisions API endpoint—sending it to a normal generateContent call returns an error.
+1. Open [Google AI Studio](https://aistudio.google.com) and create an API key on the free tier.
+2. Install the Google GenAI SDK: `pip install -U google-genai` (version 3.2 or later) or the equivalent for JavaScript.
+3. Set the API version to v1beta when you create the client. Decision models run only on the Decisions API endpoint.
 
-Steps to start:
+The free tier supports prototyping. Paid tiers raise rate limits. Enterprise users can try the model in public preview through Gemini for business on Google Cloud.
 
-1. Create an API key in [Google AI Studio](https://aistudio.google.com/api-keys).
-2. Install or update the `google-genai` SDK (Python or JavaScript).
-3. Open the Decisions API Playground in AI Studio to test questions before writing code.
-4. Call `client.decisions.create` with the model, input content blocks, and a questions dictionary.
+Existing Decision 1 users should update the model ID to `gemini-decision-2` and review the calibration migration notes in the docs, because probability ranges and confidence behavior have changed.
 
-Here is a minimal Python example that scores a video for fire, format, and action intensity:
+## Step-by-Step: Make Your First Decision Request
+
+Create a client, pass the model, one shared input, and a map of questions.
 
 ```python
 from google import genai
@@ -47,74 +48,74 @@ client = genai.Client(http_options={"api_version": "v1beta"})
 
 result = client.decisions.create(
     model="gemini-decision-2",
-    input=[
-        {
-            "type": "video",
-            "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
-            "mime_type": "video/mp4",
-            "resolution": "low",
+    input="Customer message: I was charged twice for my monthly subscription. Can you refund the duplicate?",
+    questions={
+        "is_refund_request": {
+            "type": "noul",
+            "instructions": "Does the message request a refund?",
         },
-    ],
+        "category": {
+            "type": "choice",
+            "instructions": "Route this message to the correct team.",
+            "criteria": {
+                "billing": "Payment, invoice, or charge issues.",
+                "shipping": "Delivery or tracking questions.",
+                "other": "Anything else.",
+            },
+        },
+    },
+)
+
+print(result.answers["is_refund_request"].noul)
+print(result.answers["category"].choice)
+```
+
+The response contains one answer per question ID. You read the probability or selected choice directly. No text parsing is required.
+
+For multimodal input, pass a list of content blocks. The example in Google’s announcement evaluates a video for fire, format, and action intensity in one call:
+
+```python
+result = client.decisions.create(
+    model="gemini-decision-2",
+    input=[{
+        "type": "video",
+        "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
+        "mime_type": "video/mp4",
+        "resolution": "low",
+    }],
     questions={
         "has_fire": {
             "type": "noul",
             "instructions": "Does the video show fire or flames?",
         },
-        "format": {
-            "type": "choice",
-            "instructions": "Classify the video format.",
-            "criteria": {
-                "advertisement": "Product ad or commercial.",
-                "tutorial": "How-to guide or walkthrough.",
-                "news": "News report or interview.",
-            },
-        },
-        "action_intensity": {
-            "type": "score",
-            "instructions": "Rate the visual action intensity of the clip.",
-            "criteria": [
-                "Calm scene with minimal motion.",
-                "Moderate movement or cuts.",
-                "Fast-paced action with dramatic effects.",
-            ],
-        },
+        # additional choice and score questions
     },
 )
-
-print("has_fire:", round(result.answers["has_fire"].noul, 2))
-print("format:", result.answers["format"].choice)
-intensity = result.answers["action_intensity"]
-print(f"intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}")
 ```
 
-The same pattern works for text, images, audio, and PDFs. Upload files via the Files API or pass HTTPS URLs or inline bytes. Question instructions accept text only. The API rejects YouTube URLs and direct `gs://` Cloud Storage URIs.
+You can mix text, images, audio, video, and PDFs in the same input. The model processes them in one prefill pass.
 
-## Practical use cases
+![Close-up of a digital security interface with abstract elements](https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80)
 
-**Long-context document checks.** Feed a contract or multi-page PDF once and run dozens of compliance, signature, or policy questions in parallel. Gemini Decision 2 improved 256K long-context evaluation and multi-step reasoning. One reported example scanned 100 PDF agreements in under a second to flag signed versus unsigned contracts.
+## Practical Patterns for Production
 
-**Image and video verification.** Agents can confirm screen state before a click or score video frames for safety or relevance. The model handles native multimodal input without a separate transcription or description step.
+**Policy and compliance checks.** Send a long document or chat history once. Ask dozens of yes/no questions in parallel: Does it mention sensitive data? Is the tone professional? Does it violate a specific rule? High-confidence negatives can be auto-cleared; low-confidence cases go to review.
 
-**Agentic routing and tool selection.** Decide whether to call a tool, route to a faster Gemini model, or escalate to deeper reasoning. Better tool-use judgment reduces unnecessary generative calls.
+**Agent tool selection.** Before calling an expensive tool or a slower generative model, ask a choice question: which tool (or none) should run next? The low latency keeps the agent loop responsive.
 
-**Audio call scoring.** Operations teams score customer calls directly from recordings for quality, compliance, and routing without a speech-to-text pipeline first.
+**Visual and audio scoring.** Score product photos for quality, or rate call recordings for compliance, without a separate OCR or transcription step. Google’s early adopters already run quality and routing checks directly on audio and images.
 
-![Video conference on a laptop](https://images.unsplash.com/photo-1606770347238-77fcfd29906c?auto=format&fit=crop&w=800&q=80)
+**Ranking.** Present candidate documents or products as options in a choice or score question. The model returns calibrated probabilities you can sort on.
 
-## Tips for production use
+Always include a catch-all option such as “other” on choice questions so the model is not forced into a bad fit.
 
-- Batch as many independent questions as possible against one input. The shared input is billed only once.
-- Use confidence scores to set thresholds. Route low-confidence cases to a generative model or human review.
-- Keep question instructions clear and short. The model does not generate explanations unless you ask a generative model separately.
-- Test in the free AI Studio tier first. Paid pricing is $0.10 per million input tokens with $0 output.
-- For existing Gemini Decision 1 users, switch the model name to `gemini-decision-2` and review the migration notes for calibration changes.
-- Enterprise teams should check Google Cloud preview limits: no customer-managed encryption keys, no single-region endpoints, and no ITAR/IL5 projects.
+## Tips and Limitations
 
-Frameworks that already support the model include OpenRouter, LangChain, Vercel AI SDK, LiteLLM, Pydantic AI, Pipecat, LiveKit, and OpenCode.
-
-## Watch the official walkthrough
-
-Google published a short demo showing multimodal decisions with Gemini Decision 2.
+- Test thresholds on your own data. Decision 2 probabilities span the full 0–1 range, so older client-side clipping logic from Decision 1 may need adjustment.
+- Prefer short, clear instructions and criteria. The model evaluates the question text along with the shared input.
+- Context caching, the Batch API, and Flex/Priority inference are not supported. Repeated identical inputs are billed in full each time.
+- Rate limits apply. Check the current free and paid tier numbers in the AI Studio documentation before scaling.
+- For agent workflows that need open-ended reasoning after a decision, pair Decision 2 with a generative Gemini model. See our guide on [agentic Gemini Live](/blog/agentic-gemini-live-android-ios-guide/) for complementary patterns.
 
 <div class="video-embed">
   <iframe src="https://www.youtube.com/embed/UEAH--23bSs"
@@ -126,13 +127,14 @@ Google published a short demo showing multimodal decisions with Gemini Decision 
 
 ## Conclusion
 
-Gemini Decision 2 gives developers a fast, cheap way to turn multimodal inputs into calibrated scores without generating text. Use it for compliance checks, content ranking, visual verification, call scoring, and agent routing. The free tier in Google AI Studio lets you prototype immediately. Update your model ID, batch your questions, and measure the latency and cost savings against generative alternatives.
+Gemini Decision 2 gives developers a fast, low-cost way to turn multimodal inputs into actionable scores. One shared input, up to a thousand questions, zero output tokens, and 120-170 ms latency make it practical for routing, filtering, and grading at scale.
 
-Start with one high-volume closed-question workflow today. Check the official announcement and Decisions API docs for the latest limits and examples.
+Start in the Decisions API Playground inside Google AI Studio, export the code, and wire the probabilities into your existing logic. The same endpoint that powers internal Google systems for recommendations and shopping is available to you today.
 
 ## Sources
 
-- [Gemini Decision 2: A frontier decision model](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) — Google, 15 December 2026
-- [Gemini Decisions API documentation](https://aistudio.google.com/docs/decisions-api) — Google AI Studio
-- [Multimodal snap decisions with Gemini Decision 2](https://www.youtube.com/watch?v=UEAH--23bSs) — Google, YouTube
-- [Gemini Decision 2 model availability and pricing](https://aistudio.google.com/docs/models/gemini-decision-2) — Google AI Studio
+- Gemini Decision 2: A frontier decision model — Google Blog, 15 December 2026: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+- Gemini Decisions API documentation — Google AI Studio: https://aistudio.google.com/docs/decisions-api
+- Gemini Decision 2 model card — Google AI Studio: https://aistudio.google.com/docs/models/gemini-decision-2
+- Getting started with the Gemini Decisions API — Google AI Studio: https://aistudio.google.com/learn/getting-started-with-gemini-decisions-api
+- Multimodal snap decisions with Gemini Decision 2 — Google for Developers, YouTube: https://www.youtube.com/watch?v=UEAH--23bSs
