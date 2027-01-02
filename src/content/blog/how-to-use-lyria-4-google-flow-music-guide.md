@@ -1,78 +1,71 @@
 ---
-title: "How to Use Lyria 4 in Google Flow Music to Create and Edit Songs"
-description: "Practical guide to Lyria 4 in Google Flow Music: generate full tracks, upload stems, edit sections, translate lyrics, and export. Available for adults 18+."
-pubDate: 2026-12-30T17:30:00
-heroImage: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&h=630&q=80"
-tags: ["ai-tools", "tutorials", "how-to", "ai", "productivity", "google"]
+title: "How to Use Lyria 4 in Google Flow Music"
+description: "Step-by-step guide to creating, editing stems, and refining songs with Lyria 4 in Google Flow Music using audio references and prompts."
+pubDate: 2027-01-02T10:00:00
+heroImage: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&h=630&q=80"
+tags: ["ai-tools", "tutorials", "how-to", "google", "ai"]
 noindex: false
 ---
 
-Google released Lyria 4 on 15 December 2026. It is a music model that generates full songs up to five minutes long and lets you edit specific sections, stems, or lyrics without starting over. The full feature set is available in Google Flow Music.
+Google released Lyria 4 on December 15, 2026, as its newest music model for co-production. It plans a full song structure before generating audio and supports targeted edits to sections or individual stems without regenerating the entire track. You can start from a text prompt, a hummed melody, or an uploaded audio clip in Google Flow Music.<grok type="render_inline_citation" citation_id="175" />
 
-Lyria 4 works as a studio collaborator. It builds a structured plan before generating audio, accepts your own recordings as references, and supports stem isolation and multilingual lyric translation. This guide walks through the practical steps on the free plan.
+The model produces tracks from 45 seconds to five minutes at 48 kHz stereo. It works in Google Flow Music for full creation and editing, with additional access via the Gemini API, Google AI Studio, and a limited preview in the Gemini app for Google AI Ultra subscribers. Every generated or edited track includes a SynthID audio watermark.<grok type="render_inline_citation" citation_id="206" />
 
-## Open Google Flow Music and confirm Lyria 4
+## Access Google Flow Music
 
-Go to flowmusic.google (or the Flow Music app on Android or iOS) and sign in with a Google account. You must be 18 or older and in a supported region. The free plan requires no credit card.
+Open flowmusic.google in a web browser or install the Google Flow Music app on Android or iOS. Sign in with a Google account. You must be 18 or older and in a supported region. The free plan provides daily credits with no credit card required. Paid plans tied to Google AI Plus, Pro, or Ultra increase limits and concurrent generations.<grok type="render_inline_citation" citation_id="176" />
 
-Start a new session. Check the model selector and choose Lyria 4 if it is not already selected. The interface is simple: a prompt box at the bottom, a session list on the left, and an editor that appears after the first generation.
+Select New session or start in the Producer chat. Confirm Lyria 4 appears as the available model. The interface centers on a continuous conversation similar to the Gemini agent, so you can refine ideas across multiple turns.
 
-Free accounts receive daily credits. Higher-volume work or certain advanced exports may require a Google AI plan.
+![Music production studio with computer and audio equipment](https://images.unsplash.com/photo-1754435619365-ee0c7f638622?auto=format&fit=crop&w=800&q=80)
 
-## Generate your first track from a text prompt
+## Create Your First Track
 
-Describe the song in the prompt box. Include genre, mood, tempo, key instruments, and what the lyrics should be about. You can also paste your own lyrics.
+Describe the song in the prompt box. Include genre, mood, tempo, key instruments, and what the lyrics should cover. You can paste your own lyrics or let the model draft them. For example: "Make a high-energy synth-pop track with female vocals about a rainy night in Tokyo, around 2 minutes, 110 BPM."
 
-Example: “High-energy synth-pop track with female vocals about a rainy night in Tokyo. Tempo around 120 BPM. Include a catchy chorus and a short instrumental break.”
+Lyria 4 first maps a structured outline. It sets sections such as intro, build-up, verse, chorus, bridge, and outro, along with timestamps, tempo, instrumentation, style, and lyrics. Review this plan before full generation. You can request changes to the plan conversationally.<grok type="render_inline_citation" citation_id="175" />
 
-Submit the prompt. Lyria 4 first creates a timestamped song plan (intro, verses, chorus, bridge, outro) with tempo, instrumentation, and lyrics. Review the plan if the interface shows it, then let it generate the audio. Tracks range from about 45 seconds to five minutes at 48 kHz stereo.
+Add an audio reference if you have one. Upload a guitar riff, drum loop, synth line, or short vocal take (up to about 40 MB). You can also hum or sing a melody directly into the microphone. The model uses this as an anchor for melody, style, or instrumentation while generating the full arrangement. Vocal uploads face regional restrictions in some areas, including parts of the EEA.<grok type="render_inline_citation" citation_id="180" />
 
-Listen to the result. You can download it as MP3 or WAV, or open it in the editor for changes.
+Send the prompt. Listen to the results. Hover to play and select the version you prefer. Download in MP3, WAV, or M4A. Free and paid plans both support unlimited downloads of completed tracks.
 
-![Musician working at a studio desk with keyboard and laptop](https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80)
+## Edit Sections and Stems
 
-## Build around your own recording or hummed melody
+Open an existing song from the Songs list. Describe a precise change in the chat. Examples include "Shorten the intro to 4 bars," "Make the kick drum punchier," or "Change only the drums in the chorus to a brushed kit. Keep the vocal melody, chords, and tempo."
 
-Lyria 4 accepts audio references. Click the Add button in the prompt area. You can record directly with your microphone, upload a file (instrumental stem, guitar riff, drum loop, or vocal take), or hum a short melody.
+For surgical edits, use the Remix tools. Choose Extend or Replace, select the specific section of the waveform, describe the change, and generate. The rest of the track stays intact. You can isolate or replace a single instrument or vocal stem in one turn.<grok type="render_inline_citation" citation_id="182" />
 
-The model can layer new instruments around your clip, turn a hummed melody into a full arrangement, or generate a track that matches the style and rhythm of your upload. Vocal uploads are supported in Flow Music; pure instrumental references work in the API as well.
+Lyric edits work the same way. Rewrite a specific line or verse while the model preserves the original melody and rhythm. You can also request melody-preserving lyric translation into languages such as Spanish, French, Italian, Portuguese, or Japanese.
 
-Keep the reference short (a few seconds to about 20 seconds works well for style matching). After generation, open the editor to swap individual stems or adjust sections while keeping the parts you like.
+Genre shifts and restyles follow the same pattern. Ask to turn the arrangement into early-2000s jungle or a classical version while keeping core musical ideas. The model extracts or reimagines stems as needed.<grok type="render_inline_citation" citation_id="225" />
 
-## Edit sections, stems, and lyrics without regenerating the whole song
+![Home recording studio setup with keyboard, speakers, and guitar](https://images.unsplash.com/photo-1764669930307-4ba89f8469af?auto=format&fit=crop&w=800&q=80)
 
-Open a finished track in the editor. You can isolate or replace individual stems (drums, bass, guitar, keys, vocals). You can also select a specific time range and rewrite only that section.
+## Tips for Better Results
 
-Common edits include:
+Name the structure explicitly. A prompt that lists "soft piano intro, beat drops at 0:20, no vocals until chorus" produces more usable results than a vague "chill beat." Review the song plan and adjust it before committing to full audio.
 
-- Change the genre while preserving the melody and lyrics.
-- Rewrite a verse or chorus line and keep the original melody and rhythm.
-- Translate lyrics into English, Spanish, French, Italian, Portuguese, or Japanese while retaining the singer’s vocal timbre.
-- Extend or shorten a section.
+Start with your own recording when possible. A 5-to-20-second hummed melody or instrument loop gives the model a stronger anchor than text alone. Then layer additional parts one by one.
 
-Each edit turn is treated as a new request in the API (billed per request on the paid tier). In Flow Music the free plan covers a limited number of edits per day.
+Make one change at a time. After a stem swap or section edit, listen from a few bars before the change through a few bars after. Ask for a follow-up if the transition needs smoothing.
 
-![Audio waveform and music production interface on a laptop](https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80)
+Export stems if you plan to finish in a DAW. Flow Music supports stem isolation so you can bring individual tracks into other software.
 
-## Export and practical tips
+## Related Tools and Limitations
 
-Download finished tracks in MP3, WAV, or M4A. Flow Music also supports creating a simple video from the track if you need social content.
+Developers can call the lyria-4 model through the Gemini API or try it in the Music Playground inside Google AI Studio. The API charges a flat rate per request on the paid tier. In the Gemini app, eligible Google AI Ultra subscribers get an early preview with audio uploads; full editing arrives later.<grok type="render_inline_citation" citation_id="206" />
 
-Tips that improve results:
+If you already use the Gemini agent for everyday tasks, the continuous chat style in Flow Music will feel familiar. See our guide on [how to use the new Gemini agent app](/blog/how-to-use-new-gemini-agent-app/) for related productivity workflows.
 
-- Lead with the genre and mood. “Early 1990s boom-bap hip-hop” is clearer than “cool beat.”
-- Provide section structure or timestamps if you have a clear form in mind.
-- Use a short audio reference when you want a specific vocal style or instrumental feel.
-- Edit one element at a time. Stem swaps and section rewrites stay more consistent than asking for many changes at once.
-- All generated audio carries a SynthID watermark. You can verify it in the Gemini app if needed.
+Current limits include challenges with very short local edits inside dense mixes, fine mix adjustments, complex meter changes, and pronunciation in some languages. Google continues to improve these areas. All outputs carry SynthID watermarking and C2PA credentials for transparency.
 
-If you also work with Gemini’s text and image models, the same clear, structured prompting style carries over. For broader Gemini developer tips, see our guide on [5 developer tips for working with Gemini 4](/blog/5-developer-tips-for-working-with-gemini-4/).
+## Watch a Walkthrough
 
-## Watch a walkthrough
+Google DeepMind published a short series on practical workflows. This episode shows how to build a track from an audio reference and edit lyrics:
 
 <div class="video-embed">
-  <iframe src="https://www.youtube.com/embed/UTa6klmVhPU"
-    title="Google Lyria 4: The New King of AI Music Generation? (Flow Music)"
+  <iframe src="https://www.youtube.com/embed/kqsnjxIbCTg"
+    title="Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen loading="lazy"></iframe>
@@ -80,13 +73,11 @@ If you also work with Gemini’s text and image models, the same clear, structur
 
 ## Conclusion
 
-Lyria 4 turns music generation into an iterative studio process. Start with a clear prompt or a short recording in Google Flow Music, review the song plan, generate the track, then edit only the sections or stems you want to change. Free accounts can try the full workflow today.
-
-The model handles full-length songs, stem-level control, and lyric translation while keeping melody and vocal character intact. Open Flow Music, generate one short track, and test a single stem swap—that is the fastest way to see the difference from earlier music models.
+Lyria 4 shifts music generation from one-shot prompts to iterative co-production. You plan the structure, anchor it with your own audio when useful, then refine individual sections and stems while keeping what already works. Start at flowmusic.google, describe a clear idea, and iterate from there. The same principles apply whether you need a short loop or a full five-minute track.
 
 ## Sources
 
-- Google blog: Lyria 4 launches in Google Flow Music (15 December 2026)
-- Google DeepMind model page for Lyria 4
-- Google AI Studio documentation on music generation with Lyria 4
-- Google Flow Music help pages on audio references and stem editing
+- Google Labs: Introducing Lyria 4 in Google Flow Music (December 15, 2026)
+- Google DeepMind: Lyria 4: Evolving music generation into co-production (December 15, 2026)
+- Google DeepMind YouTube: Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)
+- Google Flow Music help and product pages
